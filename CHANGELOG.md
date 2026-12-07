@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.7.0 — Full 79-token palette, CJK fonts and refreshed screenshots
+
+- Upgraded both Warm Paper and Warm Night to full 79-token Orca coverage with brightened ink-blue links (`#2970AD` / `#6DA9DC`), softened borderless inline-code pills, recessed dark chat code blocks (`#1F1E1C`), warm terracotta active worktree borders and a 19-rule Cinnabar Seal syntax hierarchy (synced with Codex `.tmTheme` companions).
+- Bundled CJK-ready interface and code typography: `WenKai Paper` (a GB2312 Level-1 + repo WOFF2 subset of LXGW WenKai) alongside `IBM Plex Sans`, and `Maple Mono CN` alongside `IBM Plex Mono`, with OFL licenses and author credits in `fonts/README.md`.
+- Normalized the plugin name to `Claude Paper Theme`; plugin and contribution IDs remain unchanged.
+- Recaptured Chat, editor, diff (`Changes`) and Markdown/files scenes in both light and dark modes in Orca 1.4.292 (retaining the 2026-11-26 dual-agent split captures and cover) and rebuilt the bilingual showcase site.
+
+暖纸与暖夜双主题升级至完整 79 项 Orca 配色令牌，提亮书卷墨蓝链接（`#2970AD` / `#6DA9DC`）、改为无边框柔和行内代码药丸、加深暗色聊天代码块底色并建立 19 组「朱砂印章」语法分层（同步更新 Codex `.tmTheme`）。内置霞鹜文楷子集（`WenKai Paper`）与 `IBM Plex Sans` 界面字体，以及 `Maple Mono CN` 与 `IBM Plex Mono` 代码/终端字体，并补齐 OFL 许可与作者致谢。插件名称规范化为 `Claude Paper Theme`，在 Orca 1.4.292 中重拍了 Chat、编辑器、差异视图与文件浏览共 8 张明暗原生截图并同步更新双语网站。
+
 ## 0.6.5 — Community store screenshots
 
 - Updated the store cover and four native Orca screenshots. Chat, the side-by-side Claude Code and Codex sessions, the editor and Markdown preview now show the honey-kraft folders in the file tree.

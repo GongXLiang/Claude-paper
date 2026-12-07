@@ -35,11 +35,11 @@
     "details_title": "From the first question to the last line.",
     "details_intro": "One visual language for the places you move through every day.",
     "chat_title": "Clear content. Quiet surfaces.",
-    "chat_body": "73 app color tokens cover chat, sidebars, tabs, code and diffs. Paper tones separate surfaces; terracotta marks actions; blue highlights links and chat selections.",
+    "chat_body": "79 app color tokens cover chat, sidebars, tabs, floating menus, code and diffs. Paper tones separate surfaces; warm terracotta highlights actions and inline code; ink blue marks links.",
     "icons_title": "Give files a familiar shape.",
     "icons_body": "{icon_count} original SVGs and {mapping_count} mappings distinguish documents, code, tests and tools. {folder_count} folder categories include both closed and expanded states.",
     "terminal_title": "Keep the terminal in the picture.",
-    "terminal_body": "Warm Paper and Warm Night for coding agents, with matching Codex syntax themes and an optional IBM Plex Mono font. Claude Code can also follow the palette through Orca’s theme sync.",
+    "terminal_body": "Warm Paper and Warm Night for coding agents, with matching Codex syntax themes plus optional WenKai Paper, IBM Plex Sans, Maple Mono CN and IBM Plex Mono fonts. Claude Code can also follow the palette through Orca’s theme sync.",
     "folders_title": "Common names. Familiar colors.",
     "folders_intro": "{folder_name_count} common folder names are grouped by purpose, including skills, plugins, source code, data and output. Existing graphify aliases remain compatible; no particular project layout is required.",
     "folder_limit": "Every folder uses the same honey-kraft color, whatever its name. Open and closed states still show where you are.",
@@ -56,7 +56,7 @@
     "example_url": "https://github.com/GongXLiang/Claude-paper/blob/main/examples/README.md",
     "example_note": "The same instant can have a different calendar date in another time zone. Omitting the second argument uses the runtime's local zone.",
     "install_title": "A fresh sheet for Orca.",
-    "install_summary": "2 app themes · 2 terminal palettes · Paper Fold icons · Optional font",
+    "install_summary": "2 app themes · 2 terminal palettes · Paper Fold icons · Optional fonts",
     "store_install": "Install from the Orca community store",
     "step_one": "01 / RUN IN YOUR TERMINAL",
     "copy": "Copy",
@@ -68,14 +68,14 @@
     "step_three_body": "For the Chat colors shown here, keep Match Terminal Appearance off. Turn it on if you prefer chat in your terminal font; chat then uses Claude Paper’s terminal colors.",
     "step_optional": "OPTIONAL / CLAUDE CODE CLI",
     "step_optional_body": "In Settings → Appearance, search “Claude Code” and enable Match Claude Code to Terminal Theme. It follows the terminal palette, including outside Orca. Turning it off restores the previous Claude Code theme; choosing a theme inside Claude Code stops the sync. This plugin does not enable it automatically.",
-    "requirements": "Requires Orca 1.4.255+. IBM Plex Mono is optional; choose it in the terminal or editor font picker. Layout stays native.",
+    "requirements": "Requires Orca 1.4.255+. WenKai Paper (derived from LXGW WenKai), IBM Plex Sans, Maple Mono CN and IBM Plex Mono are optional; choose them manually in the interface, editor or terminal font picker. Layout stays native.",
     "scope_title": "Familiar Orca. A coherent finish.",
     "scope_intro": "App colors, file icons and optional fonts through public interfaces. No runtime entry point or extra capability permissions.",
     "scope_caption": "What the theme can control",
     "scope": "Area",
     "palette_label": "Key theme colors",
     "clay": "Terracotta",
-    "blue": "Mist blue",
+    "ink_blue": "Ink blue",
     "unofficial": "Unofficial community theme. Not affiliated with or endorsed by Anthropic or Stably.",
     "releases": "Releases",
     "lightbox_label": "Enlarged theme preview",
@@ -106,7 +106,7 @@
     "scope_rows": [
       [
         "App, chat, editor and diffs",
-        "73 color tokens and syntax colors"
+        "79 color tokens and extended editor syntax colors"
       ],
       [
         "Files and folders",
@@ -122,7 +122,7 @@
       ],
       [
         "Fonts",
-        "Optional IBM Plex Mono; select in Orca’s font picker"
+        "Optional WenKai Paper, IBM Plex Sans, Maple Mono CN & IBM Plex Mono; select in Orca’s font pickers"
       ],
       [
         "24-bit CLI truecolor",
@@ -143,7 +143,7 @@
     "integrations_title": "Agent CLI colors & optional typography",
     "codex_body": "For matching code blocks and diff syntax, install the two companion themes, then choose claude-paper-light or claude-paper-dark with /theme in Codex CLI. This is a separate opt-in step.",
     "codex_link": "Codex setup and theme files",
-    "font_body": "IBM Plex Mono adds a quiet, readable monospace option for code and terminals. It is bundled under the SIL Open Font License; Chinese characters use system fallback fonts.",
+    "font_body": "Includes WenKai Paper (derived from LXGW WenKai Lite by LXGW, based on Klee; 3,759 Simplified Chinese characters), IBM Plex Sans, Maple Mono CN (by subframe7536; 3,759 CJK chars, 2:1 alignment and ligatures), and IBM Plex Mono under SIL Open Font License 1.1; rare characters use system fallback fonts.",
     "ansi_comparison": "See ANSI colors versus program-controlled truecolor",
     "files_title": "Quiet folders. Distinct files.",
     "files_intro": "{icon_count} original file marks, drawn for the small sizes you actually use. Shape distinguishes the family; color helps you find the file.",
@@ -194,11 +194,11 @@
     "details_title": "从提问，到最后一行输出。",
     "details_intro": "为日常编程里的每一处切换，准备同一份温度。",
     "chat_title": "内容清楚，表面安静。",
-    "chat_body": "73 个应用色彩令牌，覆盖聊天、侧栏、标签、代码与差异。中性纸色区分层次，陶土强调动作，蓝色标记链接与聊天选区。",
+    "chat_body": "79 个应用色彩令牌，覆盖聊天、侧栏、标签、浮层菜单、代码与差异。中性纸色区分层次，暖陶土强调动作与行内代码，书卷墨蓝标记链接与路径。",
     "icons_title": "文件，也有自己的形状。",
     "icons_body": "{icon_count} 个原创 SVG、{mapping_count} 条映射，区分文档、代码、测试与工具。{folder_count} 类常用目录均配有关闭与展开状态。",
     "terminal_title": "把终端放进同一幅画面。",
-    "terminal_body": "为编码智能体准备暖纸与暖夜色板，附 Codex 语法主题与可选 IBM Plex Mono 字体。Claude Code 还可通过 Orca 的主题同步采用同一套配色。",
+    "terminal_body": "为编码智能体准备暖纸与暖夜色板，附 Codex 语法主题与可选 WenKai Paper、IBM Plex Sans、Maple Mono CN 及 IBM Plex Mono 字体。Claude Code 还可通过 Orca 的主题同步采用同一套配色。",
     "folders_title": "常用命名，熟悉的颜色。",
     "folders_intro": "按用途整理 {folder_name_count} 个常用目录名称，涵盖技能、插件、源码、数据和输出。保留 graphify 等既有别名兼容，不要求采用特定项目结构。",
     "folder_limit": "所有文件夹统一牛皮纸金棕色，不受命名影响；开合状态保留，方便辨认当前位置。",
@@ -215,7 +215,7 @@
     "example_url": "https://github.com/GongXLiang/Claude-paper/blob/main/examples/README.zh-CN.md",
     "example_note": "同一时刻在不同时区可能属于不同日期。省略第二个参数时，使用运行环境的本地时区。",
     "install_title": "给 Orca，换张纸。",
-    "install_summary": "2 款应用主题 · 2 套终端色板 · 纸折图标 · 可选字体",
+    "install_summary": "2 款应用主题 · 2 套终端色板 · 纸折图标 · 可选字体组",
     "store_install": "从 Orca 社区商店安装",
     "step_one": "01 / 在终端运行",
     "copy": "复制",
@@ -227,14 +227,14 @@
     "step_three_body": "想要本页展示的对话配色，请关闭「匹配终端外观」；如果更希望对话使用终端字体，可以打开，此时对话采用 Claude Paper 终端配色。",
     "step_optional": "可选 / CLAUDE CODE CLI",
     "step_optional_body": "在「设置 → 外观」搜索 Claude Code，开启 Match Claude Code to Terminal Theme。Claude Code 会跟随终端色板，在 Orca 外也生效。关闭后恢复原主题；在 Claude Code 内选其他主题会停止同步。插件不会自动开启此选项。",
-    "requirements": "需要 Orca 1.4.255+。IBM Plex Mono 为可选字体，可在终端或编辑器字体列表中选择；保留原生布局。",
+    "requirements": "需要 Orca 1.4.255+。WenKai Paper（派生自霞鹜文楷）、IBM Plex Sans、Maple Mono CN 与 IBM Plex Mono 为可选字体，可在界面、编辑器或终端字体列表中手动选择；保留原生布局。",
     "scope_title": "熟悉的 Orca，更连贯的观感。",
     "scope_intro": "通过公开接口提供应用颜色、文件图标与可选字体。无运行入口，无额外能力权限。",
     "scope_caption": "主题可控制的范围",
     "scope": "范围",
     "palette_label": "主题关键色",
     "clay": "陶土",
-    "blue": "雾蓝",
+    "ink_blue": "墨蓝",
     "unofficial": "非官方社区主题，与 Anthropic 或 Stably 无隶属或背书关系。",
     "releases": "版本记录",
     "lightbox_label": "放大查看主题效果",
@@ -265,7 +265,7 @@
     "scope_rows": [
       [
         "应用、聊天、编辑器与差异",
-        "73 个色彩令牌与语法配色"
+        "79 个色彩令牌与扩展语法配色"
       ],
       [
         "文件与目录",
@@ -281,7 +281,7 @@
       ],
       [
         "字体",
-        "可选 IBM Plex Mono，在 Orca 字体列表中选择"
+        "可选 WenKai Paper、IBM Plex Sans、Maple Mono CN 与 IBM Plex Mono，在 Orca 字体列表中选择"
       ],
       [
         "CLI 的 24 位真彩色",
@@ -302,7 +302,7 @@
     "integrations_title": "Agent CLI 配色与可选字体",
     "codex_body": "安装两份配套主题后，在 Codex CLI 中用 /theme 选择 claude-paper-light 或 claude-paper-dark，让代码块与差异语法配色保持一致。这是单独的可选安装步骤。",
     "codex_link": "Codex 配置说明与主题文件",
-    "font_body": "IBM Plex Mono 为代码与终端提供安静易读的等宽字体，随插件提供，采用 SIL 开源字体许可；中文字符使用系统后备字体。",
+    "font_body": "随插件提供 WenKai Paper（基于落霞孤鹜 @lxgw 霞鹜文楷 Lite 与 Klee，含 3,759 个简中汉字）、IBM Plex Sans、Maple Mono CN（subframe7536 制作，含 3,759 个简中汉字与 2:1 等宽连字）以及 IBM Plex Mono，均遵循 SIL OFL 1.1 开源协议；生僻字平滑回退系统字体。",
     "ansi_comparison": "查看 ANSI 色板与程序真彩色的区别",
     "files_title": "文件夹安静，文件有个性。",
     "files_intro": "{icon_count} 个原创文件图标，按实际使用的小尺寸绘制。用轮廓分清类别，再用颜色找到文件。",

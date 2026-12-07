@@ -6,7 +6,7 @@
 
 ![Claude Paper：完整 Orca 工作区中的 Claude Code 与 Codex 同屏协作](docs/assets/cover.png)
 
-两套应用主题、配套终端色板、**455 枚原创文件图标**、统一的牛皮纸金棕色文件夹，以及可选 IBM Plex Mono 字体。非官方社区主题，纯数据插件，无需额外能力权限。
+两套应用主题、配套终端色板、**455 枚原创文件图标**、统一的牛皮纸金棕色文件夹，以及内置可选 **WenKai Paper（霞鹜文楷派生）**、**IBM Plex Sans**、**Maple Mono CN** 与 **IBM Plex Mono** 字体组。非官方社区主题，纯数据插件，无需额外能力权限。
 
 ## 安装
 
@@ -16,7 +16,7 @@
 orca plugin install GongXLiang/Claude-paper --json
 ```
 
-在**设置 → 外观**选择浅色 **Claude Paper · 暖纸**、深色 **Claude Paper · 暖夜**、对应终端色板，以及 **Claude Paper · 纸折图标**。IBM Plex Mono 可在终端或编辑器字体选择器中手动选择；已有字体设置不会被插件覆盖。
+在**设置 → 外观**选择浅色 **Claude Paper · 暖纸**、深色 **Claude Paper · 暖夜**、对应终端色板，以及 **Claude Paper · 纸折图标**。由于 Orca 不会自动覆盖已有字体设置，可在界面字体中选择 **WenKai Paper**（或 **IBM Plex Sans**），在终端与编辑器中选择 **Maple Mono CN**（或 **IBM Plex Mono**）。
 
 若要使用图中的独立 Chat 配色，请关闭 **Match Terminal Appearance / 匹配终端外观**；喜欢对话跟随终端颜色和字体时也可以开启。
 
@@ -38,7 +38,7 @@ orca plugin install GongXLiang/Claude-paper --json
 
 - **Claude Code：**可在 Orca 外观设置开启 **Match Claude Code to Terminal Theme**。这是宿主的可选同步功能，会跟随 Orca 终端色板，也可能影响 Orca 外运行的 Claude Code；在 Claude Code 中另选主题会停止同步。安装本插件不会自动开启它。[宿主实现](https://github.com/stablyai/orca/blob/v1.4.255/src/main/claude/theme-sync/claude-code-theme.ts)
 - **Codex CLI：**另提供[可选配套语法主题](extras/codex/README.md)，通过 `/theme` 选择 `claude-paper-light` 或 `claude-paper-dark`，影响代码和差异高亮，不会自动随 Orca 明暗切换。终端背景变化后，运行中的 CLI 可能需要重新启动或恢复会话。
-- **字体：**可选 IBM Plex Mono，中文使用系统后备字体。[来源与 OFL 许可](fonts/README.md)
+- **字体：**内置 **WenKai Paper**（基于霞鹜文楷 Lite，保留 3,759 个常用简中汉字）、**IBM Plex Sans**、**Maple Mono CN**（保留 3,759 个简中汉字、中英 2:1 对齐与编程连字）及 **IBM Plex Mono**，生僻字平滑回退系统字体。[字体来源、子集说明与 OFL 许可](fonts/README.md)
 
 ## 文件夹安静，文件有个性
 
@@ -64,11 +64,11 @@ Orca **先匹配完整文件名，再匹配最长后缀**，不区分大小写�
 
 | 区域 | 范围 |
 | --- | --- |
-| 应用、Chat、编辑器、差异 | 73 个受支持颜色令牌及编辑器语法色 |
+| 应用、Chat、编辑器、差异 | 79 个受支持颜色令牌及扩展编辑器语法色 |
 | 文件与文件夹 | 455 枚文件图标、中性兜底、统一文件夹状态；共 458 条映射 |
 | 终端 | 前景、背景、光标、选区、16 色 ANSI 色板 |
 | CLI 真彩色 | CLI 显式输出的 24 位颜色仍由程序决定；宿主同步和 CLI 配套主题是独立选项 |
-| 字体 | 可选 IBM Plex Mono，手动选择 |
+| 字体 | 可选 WenKai Paper、IBM Plex Sans、Maple Mono CN 与 IBM Plex Mono，手动选择 |
 | 布局、应用动效、设置开关、智能体编排 | 由 Orca 和用户设置决定 |
 
 网页中的纸张动效用于产品展示，不会加入 Orca 应用界面。网页尊重“减少动态效果”；触屏设备使用普通滚动，同时保留场景按钮和键盘翻页。
@@ -92,6 +92,6 @@ formatDate(date, 'Asia/Shanghai');  // 10 Nov 2026
 
 [维护说明](DEVELOPMENT.md) · [设计历史](DESIGN.md) · [更新日志](CHANGELOG.md) · [版本下载](https://github.com/GongXLiang/Claude-paper/releases)
 
-主题代码与文件 SVG 独立制作。研究参考：[open-claude-ui](https://github.com/Caho1/open-claude-ui)、[HwFee DSH CDS](https://github.com/HwFee/HwFee-dsh)、[Claude Theme for Orca](https://github.com/jiangwanyutao/orca-claude-theme)、[Monospace Icons](https://github.com/faisalmuhammad/orca-monospace-icons)、[Orca Material Icons](https://github.com/stablyai/orca-plugins/tree/main/plugins/material-icons)、[ThreeUI](https://github.com/MengTo/threeui)、[oil-ui](https://github.com/oil-oil/oil-ui)。没有复制其截图或 SVG。折纸虎鲸标识使用 GPT 生成图片，见[标识来源](docs/IDENTITY.md)。
+主题代码与文件 SVG 独立制作。研究参考：[open-claude-ui](https://github.com/Caho1/open-claude-ui)、[HwFee DSH CDS](https://github.com/HwFee/HwFee-dsh)、[Monospace Icons](https://github.com/faisalmuhammad/orca-monospace-icons)、[Orca Material Icons](https://github.com/stablyai/orca-plugins/tree/main/plugins/material-icons)、[ThreeUI](https://github.com/MengTo/threeui)、[oil-ui](https://github.com/oil-oil/oil-ui)。字体致谢：**WenKai Paper** 派生自**落霞孤鹜 (LXGW)** 的开源字体 [LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite)（基于 [Klee](https://github.com/fontworks-fonts/Klee)），**Maple Mono CN** 来自 **subframe7536** 的 [maple-font](https://github.com/subframe7536/maple-font)，**IBM Plex Sans / Mono** 来自 [IBM Plex](https://github.com/IBM/plex)，均遵循 SIL OFL 1.1 开源协议。没有复制任何第三方截图或 SVG。折纸虎鲸标识使用 GPT 生成图片，见[标识来源](docs/IDENTITY.md)。
 
-插件代码使用 MIT 许可；IBM Plex Mono 保留 OFL 许可；网页的 GSAP/ScrollTrigger 使用[独立许可说明](docs/vendor/NOTICE.txt)。本项目与 Anthropic、Stably 无隶属或官方背书关系。社区目录异步扫描版本标签，更新可能晚于 GitHub。
+插件代码使用 MIT 许可；配套开源字体保留各自的 SIL OFL 1.1 许可；网页的 GSAP/ScrollTrigger 使用[独立许可说明](docs/vendor/NOTICE.txt)。本项目与 Anthropic、Stably 无隶属或官方背书关系。社区目录异步扫描版本标签，更新可能晚于 GitHub。

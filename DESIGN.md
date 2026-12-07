@@ -40,7 +40,7 @@ English and Chinese pages are generated from one template and parallel translati
 
 宣传采用一张暖纸上的实际工作场景：聊天和输入框占封面主体，旁边是深色文件树与终端。其余六个展示场景通过网页标签访问；封面不再将同一段回复切成明暗两半。原生截图按区域裁切、等比缩小并拼版，具体处理见 [MEDIA](docs/MEDIA.md)。
 
-设计方向经 Claude Opus 5.5 / medium 咨询；实现与验收独立进行。参考 Claude Theme for Orca 的场景优先信息层级，图标、页面与图像素材均独立制作。
+设计方向经 Claude Opus 5.5 / medium 咨询；实现与验收独立进行。采用场景优先信息层级，图标、页面与图像素材均独立制作。
 
 ### 当前宿主能力的选择
 

@@ -1,9 +1,9 @@
 {
   "manifestVersion": 2,
   "id": "claude-paper",
-  "name": "Claude Paper theme",
-  "version": "0.6.5",
-  "description": "Claude-inspired light and dark colors for Orca Chat and agent terminals, with 455 distinct file icons, calm honey-kraft folders and optional IBM Plex Mono.",
+  "name": "Claude Paper Theme",
+  "version": "0.7.0",
+  "description": "Claude-inspired light and dark colors for Orca Chat and agent terminals, with 455 distinct file icons, honey-kraft folders, and optional WenKai Paper, IBM Plex Sans, Maple Mono CN & IBM Plex Mono fonts.",
   "engines": {
     "orca": ">=1.4.255"
   },
@@ -41,6 +41,81 @@
       }
     ],
     "fonts": [
+      {
+        "family": "WenKai Paper",
+        "faces": [
+          {
+            "path": "fonts/WenKaiPaper-Regular.woff2",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/WenKaiPaper-Bold.woff2",
+            "weight": "700",
+            "style": "normal"
+          }
+        ]
+      },
+      {
+        "family": "IBM Plex Sans",
+        "faces": [
+          {
+            "path": "fonts/IBMPlexSans-Regular.woff2",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/IBMPlexSans-Italic.woff2",
+            "weight": "400",
+            "style": "italic"
+          },
+          {
+            "path": "fonts/IBMPlexSans-Medium.woff2",
+            "weight": "500",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/IBMPlexSans-SemiBold.woff2",
+            "weight": "600",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/IBMPlexSans-Bold.woff2",
+            "weight": "700",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/IBMPlexSans-BoldItalic.woff2",
+            "weight": "700",
+            "style": "italic"
+          }
+        ]
+      },
+      {
+        "family": "Maple Mono CN",
+        "faces": [
+          {
+            "path": "fonts/MapleMonoCN-Regular.woff2",
+            "weight": "400",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/MapleMono-Italic.woff2",
+            "weight": "400",
+            "style": "italic"
+          },
+          {
+            "path": "fonts/MapleMonoCN-Bold.woff2",
+            "weight": "700",
+            "style": "normal"
+          },
+          {
+            "path": "fonts/MapleMono-BoldItalic.woff2",
+            "weight": "700",
+            "style": "italic"
+          }
+        ]
+      },
       {
         "family": "IBM Plex Mono",
         "faces": [

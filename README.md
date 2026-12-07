@@ -6,7 +6,7 @@ Warm paper by day. Soft charcoal at night. One coherent space for Chat, coding a
 
 ![Claude Paper: Claude Code and Codex together in a complete native Orca workspace](docs/assets/cover.png)
 
-Two app themes, matching terminal palettes, **455 original file icons**, one quiet honey-kraft folder style, and optional IBM Plex Mono. An unofficial, data-only community theme; no extra capability permissions.
+Two app themes, matching terminal palettes, **455 original file icons**, one quiet honey-kraft folder style, and optional **WenKai Paper**, **IBM Plex Sans**, **Maple Mono CN**, and **IBM Plex Mono** fonts. An unofficial, data-only community theme; no extra capability permissions.
 
 ## Install
 
@@ -16,7 +16,7 @@ Requires **Orca 1.4.255+**. Install from the [community store](https://www.onorc
 orca plugin install GongXLiang/Claude-paper --json
 ```
 
-In **Settings → Appearance**, choose **Claude Paper · 暖纸** for light, **Claude Paper · 暖夜** for dark, their matching terminal palettes, and **Claude Paper · 纸折图标** for file icons. IBM Plex Mono is an optional terminal/editor font selection; existing font choices remain yours.
+In **Settings → Appearance**, choose **Claude Paper · 暖纸** for light, **Claude Paper · 暖夜** for dark, their matching terminal palettes, and **Claude Paper · 纸折图标** for file icons. Because Orca never overrides existing font choices automatically, pick **WenKai Paper** (or **IBM Plex Sans**) for the interface font and **Maple Mono CN** (or **IBM Plex Mono**) for terminals and editors.
 
 For the independent Chat palette shown here, keep **Match Terminal Appearance** off. Turn it on if you prefer Chat to follow your terminal colors and font.
 
@@ -38,7 +38,7 @@ These are genuine Claude Code and Codex CLI sessions in Orca's native left/right
 
 - **Claude Code:** optionally enable **Match Claude Code to Terminal Theme** in Orca's Appearance settings. This host feature follows Orca's terminal palette and can also affect Claude Code outside Orca. Choosing another theme inside Claude Code stops the sync. Installing the plugin does not enable it. [Host implementation](https://github.com/stablyai/orca/blob/v1.4.255/src/main/claude/theme-sync/claude-code-theme.ts)
 - **Codex CLI:** the [optional companion syntax themes](extras/codex/README.md) style code and diffs. Select `claude-paper-light` or `claude-paper-dark` with `/theme`; they do not automatically switch with Orca. A running CLI may need to be restarted/resumed when its terminal background changes.
-- **Typography:** optional IBM Plex Mono, with system fallback for Chinese. [Font source and OFL license](fonts/README.md)
+- **Typography:** bundled **WenKai Paper** (derived from LXGW WenKai Lite with 3,759 Simplified Chinese characters), **IBM Plex Sans**, **Maple Mono CN** (3,759 CJK chars, 2:1 alignment and ligatures), and **IBM Plex Mono** for interface, editor and terminal pickers. Rare characters use system fallback. [Font sources, subsets and OFL licenses](fonts/README.md)
 
 ## Quiet folders. Distinct files.
 
@@ -64,11 +64,11 @@ Orca matches **exact filenames first, then the longest suffix**, case-insensitiv
 
 | Area | Scope |
 | --- | --- |
-| App, Chat, editor and diffs | 73 supported color tokens and editor syntax colors |
+| App, Chat, editor and diffs | 79 supported color tokens and extended editor syntax colors |
 | Files and folders | 455 file marks, a neutral fallback and uniform folder states; 458 icon mappings total |
 | Terminal | Foreground, background, cursor, selection and 16 ANSI colors |
 | CLI truecolor | A CLI's explicit 24-bit colors remain program-controlled; optional host/CLI integrations are separate |
-| Font | Optional IBM Plex Mono; manually selected |
+| Font | Optional WenKai Paper, IBM Plex Sans, Maple Mono CN & IBM Plex Mono; manually selected |
 | Layout, app motion, settings switches and agent coordination | Orca and user settings control these |
 
 The website's paper motion is a presentation feature, not an app animation added by the plugin. It respects reduced motion; touch devices use ordinary scrolling. Scene buttons and keyboard paging remain available.
@@ -92,6 +92,6 @@ All current scenes were recaptured in an isolated public demo profile on Orca 1.
 
 [Development](DEVELOPMENT.md) · [Design history](DESIGN.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/GongXLiang/Claude-paper/releases)
 
-Theme code and file SVGs are original. Research references: [open-claude-ui](https://github.com/Caho1/open-claude-ui), [HwFee DSH CDS](https://github.com/HwFee/HwFee-dsh), [Claude Theme for Orca](https://github.com/jiangwanyutao/orca-claude-theme), [Monospace Icons](https://github.com/faisalmuhammad/orca-monospace-icons), [Orca Material Icons](https://github.com/stablyai/orca-plugins/tree/main/plugins/material-icons), [ThreeUI](https://github.com/MengTo/threeui), and [oil-ui](https://github.com/oil-oil/oil-ui). No third-party screenshots or SVGs were copied. The origami orca identity uses a GPT-generated image; see [identity provenance](docs/IDENTITY.md).
+Theme code and file SVGs are original. Research references: [open-claude-ui](https://github.com/Caho1/open-claude-ui), [HwFee DSH CDS](https://github.com/HwFee/HwFee-dsh), [Monospace Icons](https://github.com/faisalmuhammad/orca-monospace-icons), [Orca Material Icons](https://github.com/stablyai/orca-plugins/tree/main/plugins/material-icons), [ThreeUI](https://github.com/MengTo/threeui), and [oil-ui](https://github.com/oil-oil/oil-ui). Font credits: **WenKai Paper** is subsetted from [LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite) by **LXGW (落霞孤鹜)** (based on [Klee](https://github.com/fontworks-fonts/Klee)), **Maple Mono CN** by **subframe7536** ([maple-font](https://github.com/subframe7536/maple-font)), and **IBM Plex Sans / Mono** by [IBM Plex](https://github.com/IBM/plex) — all under SIL OFL 1.1. No third-party screenshots or SVGs were copied. The origami orca identity uses a GPT-generated image; see [identity provenance](docs/IDENTITY.md).
 
-Plugin code is MIT. IBM Plex Mono retains its OFL license. The website vendors GSAP/ScrollTrigger under their [separate license notice](docs/vendor/NOTICE.txt). Unofficial; not affiliated with Anthropic or Stably. The community catalogue indexes version tags asynchronously and may lag behind GitHub.
+Plugin code is MIT. Bundled fonts retain their SIL OFL 1.1 licenses. The website vendors GSAP/ScrollTrigger under their [separate license notice](docs/vendor/NOTICE.txt). Unofficial; not affiliated with Anthropic or Stably. The community catalogue indexes version tags asynchronously and may lag behind GitHub.
