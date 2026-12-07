@@ -1,97 +1,85 @@
-# Claude Paper for Orca
+# Claude Paper Theme for Orca
 
-Warm paper by day. Soft charcoal at night. One coherent space for Chat, coding agents and files.
+A warm light-and-dark theme pack for Orca, paired with 455 original file icons, uniform honey-kraft folders, and bundled CJK-friendly fonts.
 
 **English** · [简体中文](README.zh-CN.md) · [Live preview](https://gongxliang.github.io/Claude-paper/) · [Orca community store](https://www.onorca.dev/plugins/gongxliang/claude-paper)
 
-![Claude Paper: Claude Code and Codex together in a complete native Orca workspace](docs/assets/cover.png)
+![Claude Paper Theme in Orca](docs/assets/cover.png)
 
-Two app themes, matching terminal palettes, **455 original file icons**, one quiet honey-kraft folder style, and optional **WenKai Paper**, **IBM Plex Sans**, **Maple Mono CN**, and **IBM Plex Mono** fonts. An unofficial, data-only community theme; no extra capability permissions.
+## Installation
 
-## Install
-
-Requires **Orca 1.4.255+**. Install from the [community store](https://www.onorca.dev/plugins/gongxliang/claude-paper), or run:
+Requires Orca 1.4.255 or later. You can install directly from the [Orca community store](https://www.onorca.dev/plugins/gongxliang/claude-paper), or via the CLI:
 
 ```sh
 orca plugin install GongXLiang/Claude-paper --json
 ```
 
-In **Settings → Appearance**, choose **Claude Paper · 暖纸** for light, **Claude Paper · 暖夜** for dark, their matching terminal palettes, and **Claude Paper · 纸折图标** for file icons. Because Orca never overrides existing font choices automatically, pick **WenKai Paper** (or **IBM Plex Sans**) for the interface font and **Maple Mono CN** (or **IBM Plex Mono**) for terminals and editors.
+After installing, open **Settings → Appearance** and select:
 
-For the independent Chat palette shown here, keep **Match Terminal Appearance** off. Turn it on if you prefer Chat to follow your terminal colors and font.
+- Light theme & light terminal theme: `Claude Paper · 暖纸`
+- Dark theme & dark terminal theme: `Claude Paper · 暖夜`
+- Icon theme: `Claude Paper · 纸折图标`
+- Interface font: `WenKai Paper` (or `IBM Plex Sans`)
+- Terminal & editor font: `Maple Mono CN` (or `IBM Plex Mono`)
 
-The [website](https://gongxliang.github.io/Claude-paper/#install) shows the official installation count and its source date. Counts are periodically refreshed installations, not live or unique users.
+Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually. If you want Chat to use its own dedicated warm paper surface rather than mirroring your terminal background, keep **Match Terminal Appearance** turned off.
 
-## Your conversation, in its workspace
+## Preview
 
-[![Complete native Orca: public Chat, code and file tree in Warm Paper](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
+Click any screenshot below to view the full 2880 × 1800 capture.
 
-[View Warm Night](docs/assets/chat-dark-large.png). Every scene retains the complete Orca frame. Click any image for a **2880 × 1800** native-resolution capture.
+### Chat & split workspace
 
-## Two agents. One Orca window.
+[![Warm Paper native Chat beside code and file tree](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
 
-[![Claude Code and Codex reviewing the same public date-kit task in native Orca split panes](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
+Also available in [Warm Night](docs/assets/chat-dark-large.png).
 
-[The same workspace in Warm Paper](docs/assets/agents-light-large.png).
+### Dual-agent terminal split
 
-These are genuine Claude Code and Codex CLI sessions in Orca's native left/right split. Claude Code reviews the example; Codex checks the date boundary and runs the tests; the verified result is handed back to Claude Code. The screenshot shows the completed public task, not a staged terminal drawing. Orchestration belongs to Orca and the agents; this plugin coordinates their visual surroundings.
+[![Claude Code and Codex running side by side in Warm Night](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
 
-- **Claude Code:** optionally enable **Match Claude Code to Terminal Theme** in Orca's Appearance settings. This host feature follows Orca's terminal palette and can also affect Claude Code outside Orca. Choosing another theme inside Claude Code stops the sync. Installing the plugin does not enable it. [Host implementation](https://github.com/stablyai/orca/blob/v1.4.255/src/main/claude/theme-sync/claude-code-theme.ts)
-- **Codex CLI:** the [optional companion syntax themes](extras/codex/README.md) style code and diffs. Select `claude-paper-light` or `claude-paper-dark` with `/theme`; they do not automatically switch with Orca. A running CLI may need to be restarted/resumed when its terminal background changes.
-- **Typography:** bundled **WenKai Paper** (derived from LXGW WenKai Lite with 3,759 Simplified Chinese characters), **IBM Plex Sans**, **Maple Mono CN** (3,759 CJK chars, 2:1 alignment and ligatures), and **IBM Plex Mono** for interface, editor and terminal pickers. Rare characters use system fallback. [Font sources, subsets and OFL licenses](fonts/README.md)
+Also available in [Warm Paper](docs/assets/agents-light-large.png).
 
-## Quiet folders. Distinct files.
-
-All folder names now use the **same honey-kraft icon**, with separate closed/open states. A folder called `skills`, `src` or `my-notes` receives the same treatment. Color no longer competes with the files inside it.
-
-![Paper Fold 2: selected original file icons and one uniform folder style in both modes](docs/assets/icons.png)
-
-The sheet above renders the actual SVG assets. **340 suffixes + 115 exact filenames** each have a dedicated SVG. Shapes identify file families; color and small marks distinguish formats and variants. Python snakes, notebook cells, C/C++ hexagons, Office symbols, Markdown, JSON braces, YAML lines, TOML brackets, Git, Docker, shells, databases and media are all covered. Common configuration and tool files include `.gitignore`, `.env`, `package.json`, `Dockerfile`, `Cargo.toml` and `pyproject.toml`.
-
-[Browse all 455 associations](icons/COVERAGE.md) · [Machine-readable catalogue](icons/catalogue.json) · [Native Orca file tree](docs/assets/files-dark-large.png)
-
-Orca matches **exact filenames first, then the longest suffix**, case-insensitively. Thus `format.test.js` gets a test icon, `types.d.ts` a declaration icon, and ordinary `.js`/`.ts` files their language icons. Suffix variants such as `.yaml`/`.yml` retain a shared family but have distinct marks. Unlisted types use a neutral file icon; this is broad curated coverage, not a claim to recognize every possible extension. Ambiguous suffix choices are listed in the coverage document.
-
-## Code and changes, in context
+### Editor & diff review
 
 | Editor · Warm Paper | Diff · Warm Night |
 | --- | --- |
-| [![Native Orca JavaScript editor](docs/assets/editor-light.png)](docs/assets/editor-light-large.png) | [![Native Orca diff review](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
+| [![Native Orca editor in Warm Paper](docs/assets/editor-light.png)](docs/assets/editor-light-large.png) | [![Native Orca diff review in Warm Night](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
 
-[Dark editor](docs/assets/editor-dark-large.png) · [Light diff](docs/assets/diff-light-large.png) · [Files in Warm Paper](docs/assets/files-light-large.png)
+More views: [Dark editor](docs/assets/editor-dark-large.png) · [Light diff](docs/assets/diff-light-large.png) · [Warm Paper files](docs/assets/files-light-large.png) · [Warm Night files](docs/assets/files-dark-large.png)
 
-## What the theme controls
+## File icons
 
-| Area | Scope |
+Every folder uses the same muted honey-kraft icon with distinct closed and open states, keeping directory names quiet so the files inside stand out.
+
+![Paper Fold 2 file icons and honey-kraft folders in light and dark modes](docs/assets/icons.png)
+
+The icon pack includes 340 file extensions and 115 exact filenames (`package.json`, `Dockerfile`, `.gitignore`, `.env`, `Cargo.toml`, `pyproject.toml`, and more), each drawn as a dedicated SVG. Orca matches exact filenames before the longest extension, so `format.test.js` and `types.d.ts` receive dedicated marks while regular `.js` and `.ts` files keep their language icons. Unmapped types fall back to a neutral page icon.
+
+[All 455 icon mappings](icons/COVERAGE.md) · [JSON catalogue](icons/catalogue.json)
+
+## Fonts & CLI companions
+
+- **Bundled fonts:** `WenKai Paper` is a WOFF2 subset of LXGW WenKai Lite covering 3,759 common Simplified Chinese characters for readable UI prose, paired with `IBM Plex Sans` as a clean sans-serif alternative. For code and terminals, `Maple Mono CN` provides 2:1 CJK/Latin alignment and programming ligatures alongside `IBM Plex Mono`. Rare characters fall back cleanly to system fonts. See [fonts/README.md](fonts/README.md) for subset details, checksums, and OFL notices.
+- **Claude Code:** You can optionally enable **Match Claude Code to Terminal Theme** in Orca's Appearance settings so Claude Code follows the terminal palette (picking another theme inside Claude Code stops the sync).
+- **Codex CLI:** Optional syntax themes (`claude-paper-light` and `claude-paper-dark`) are included under [extras/codex](extras/codex/README.md) for code blocks and diffs via `/theme`.
+
+## What the plugin styles
+
+| Area | Included |
 | --- | --- |
-| App, Chat, editor and diffs | 79 supported color tokens and extended editor syntax colors |
-| Files and folders | 455 file marks, a neutral fallback and uniform folder states; 458 icon mappings total |
-| Terminal | Foreground, background, cursor, selection and 16 ANSI colors |
-| CLI truecolor | A CLI's explicit 24-bit colors remain program-controlled; optional host/CLI integrations are separate |
-| Font | Optional WenKai Paper, IBM Plex Sans, Maple Mono CN & IBM Plex Mono; manually selected |
-| Layout, app motion, settings switches and agent coordination | Orca and user settings control these |
+| App, Chat, editor & diffs | 79 Orca color tokens and 19 editor syntax highlight rules |
+| File icons | 455 file icons, neutral fallback, and closed/open honey-kraft folders (458 mappings) |
+| Terminal | Background, foreground, cursor, selection, and 16 ANSI colors |
+| Bundled fonts | `WenKai Paper`, `IBM Plex Sans`, `Maple Mono CN`, and `IBM Plex Mono` |
+| Out of scope | Explicit 24-bit CLI truecolor, window layout, and Orca host behaviors |
 
-The website's paper motion is a presentation feature, not an app animation added by the plugin. It respects reduced motion; touch devices use ordinary scrolling. Scene buttons and keyboard paging remain available.
+## Docs & credits
 
-## A public example, in two languages
+[Changelog](CHANGELOG.md) · [Development](DEVELOPMENT.md) · [Design notes](DESIGN.md) · [Screenshot notes](docs/MEDIA.md) · [Releases](https://github.com/GongXLiang/Claude-paper/releases)
 
-[English walkthrough](examples/README.md) · [中文示例](examples/README.zh-CN.md)
+- **Fonts (SIL OFL 1.1):** `WenKai Paper` is subsetted from [LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite) by LXGW (落霞孤鹜), based on [Klee](https://github.com/fontworks-fonts/Klee); `Maple Mono CN` is derived from [maple-font](https://github.com/subframe7536/maple-font) by subframe7536; `IBM Plex Sans` and `IBM Plex Mono` come from [IBM Plex](https://github.com/IBM/plex).
+- **Palette reference:** Early surface and contrast token hierarchy took inspiration from [open-claude-ui](https://github.com/Caho1/open-claude-ui).
+- **Showcase site:** Uses GSAP and ScrollTrigger under their [separate notice](docs/vendor/NOTICE.txt). The app icon provenance is noted in [docs/IDENTITY.md](docs/IDENTITY.md).
 
-> Use the local time zone by default; retain an explicit time-zone argument. / 默认使用本地时区，并保留显式时区参数。
-
-```js
-import { formatDate } from './examples/date-kit/format.mjs';
-const date = new Date('2026-11-09T23:30:00Z');
-formatDate(date, 'UTC');            // 09 Nov 2026
-formatDate(date, 'Asia/Shanghai');  // 10 Nov 2026
-```
-
-All current scenes were recaptured in an isolated public demo profile on Orca 1.4.255. No personal chats, accounts, device names, quotas or private projects are published. The visible `D:/paper-demo/date-kit` path is a disposable public fixture. [Capture details](docs/MEDIA.md)
-
-## Development and credits
-
-[Development](DEVELOPMENT.md) · [Design history](DESIGN.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/GongXLiang/Claude-paper/releases)
-
-Theme code and file SVGs are original. Research references: [open-claude-ui](https://github.com/Caho1/open-claude-ui), [HwFee DSH CDS](https://github.com/HwFee/HwFee-dsh), [Monospace Icons](https://github.com/faisalmuhammad/orca-monospace-icons), [Orca Material Icons](https://github.com/stablyai/orca-plugins/tree/main/plugins/material-icons), [ThreeUI](https://github.com/MengTo/threeui), and [oil-ui](https://github.com/oil-oil/oil-ui). Font credits: **WenKai Paper** is subsetted from [LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite) by **LXGW (落霞孤鹜)** (based on [Klee](https://github.com/fontworks-fonts/Klee)), **Maple Mono CN** by **subframe7536** ([maple-font](https://github.com/subframe7536/maple-font)), and **IBM Plex Sans / Mono** by [IBM Plex](https://github.com/IBM/plex) — all under SIL OFL 1.1. No third-party screenshots or SVGs were copied. The origami orca identity uses a GPT-generated image; see [identity provenance](docs/IDENTITY.md).
-
-Plugin code is MIT. Bundled fonts retain their SIL OFL 1.1 licenses. The website vendors GSAP/ScrollTrigger under their [separate license notice](docs/vendor/NOTICE.txt). Unofficial; not affiliated with Anthropic or Stably. The community catalogue indexes version tags asynchronously and may lag behind GitHub.
+Plugin code and original SVGs are released under the MIT License. Bundled fonts retain their SIL OFL 1.1 licenses. This is an independent community theme, not affiliated with Anthropic or Stably.
