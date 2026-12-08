@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.1 — Origami orca logo and refreshed store cover
+
+- Replaced the plugin icon (`docs/assets/icon.png` and `docs/assets/identity-master.png`) with a terracotta-ground origami orca featuring a 6-petal botanical eye motif, with provenance documented in `docs/IDENTITY.md`.
+- Refreshed the store cover (`docs/assets/cover.png` via `scripts/media-cover.html`) with a new 2880 × 1800 native Warm Night split capture (`docs/assets/cover-scene-large.png`: Claude Code CLI on the left, Antigravity native Orca Chat with `#6DA9DC` file links, borderless inline-code pills and expanded changed-files review card on the right, Explorer far right) plus an 8-card core theme color swatch strip at the bottom.
+- Kept application/terminal palettes, fonts, `458` icon mappings, and the data-only execution boundary unchanged.
+
+替换为陶土色底面的折纸虎鲸图标（眼部保留六瓣植物星芒徽记，来源说明写入 `docs/IDENTITY.md`）；重构商店首图 `docs/assets/cover.png`（来自 `2880 × 1800` 暖夜模式原生实拍 `docs/assets/cover-scene-large.png`，左侧为 Claude Code CLI、右侧为展示墨蓝文件链接与「2 changed files」卡片的 Antigravity 原生 Orca Chat、最右侧为资源管理器），并在底部新增 8 张核心配色色卡条。应用/终端配色、内置字体、`458` 项文件图标映射及纯数据权限边界保持不变。
+
 ## 0.7.0 — Full 79-token palette, CJK fonts and refreshed screenshots
 
 - Upgraded both Warm Paper and Warm Night to full 79-token Orca coverage with brightened ink-blue links (`#2970AD` / `#6DA9DC`), softened borderless inline-code pills, recessed dark chat code blocks (`#1F1E1C`), warm terracotta active worktree borders and a 19-rule Cinnabar Seal syntax hierarchy (synced with Codex `.tmTheme` companions).

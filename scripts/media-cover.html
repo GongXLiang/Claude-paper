@@ -1,3 +1,167 @@
-<!doctype html><meta charset="utf-8"><style>
-*{box-sizing:border-box}body{margin:0;width:1600px;height:1000px;overflow:hidden;background:#F3F2EF;color:#262522;font-family:'Segoe UI','Microsoft YaHei',sans-serif}.head{height:108px;display:flex;align-items:center;justify-content:space-between;padding:0 76px}.brand{display:flex;align-items:center;gap:20px}.brand img{width:54px;height:54px;border-radius:14px}h1{font:48px Georgia;margin:0;letter-spacing:-1.5px}.head p{font-size:19px;margin:0;color:#69655F}.head small{font-size:11px;display:block;text-align:right;margin-top:5px;letter-spacing:.1em}.frame{width:1408px;height:880px;margin:0 auto;border:1px solid #D8D4CB;box-shadow:0 18px 38px #26221a26;border-radius:8px;overflow:hidden}.frame img{width:100%;height:100%;display:block;object-fit:contain}
-</style><header class="head"><div class="brand"><img src="../docs/assets/icon.png"><h1>Claude Paper</h1></div><div><p>One Orca workspace. Two agents. Two lights.</p><small>CHAT · CODE · DIFFS · TERMINALS · FILES / UNOFFICIAL COMMUNITY THEME</small></div></header><div class="frame"><img src="../docs/assets/agents-dark-large.png"></div>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude Paper Cover</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    width: 1600px;
+    height: 1000px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #F6F4EF 0%, #EFECE5 100%);
+    color: #262522;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .head {
+    width: 1600px;
+    height: 82px;
+    padding: 8px 136px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: block;
+    box-shadow: 0 3px 10px rgba(38, 34, 26, 0.14);
+  }
+  .brand h1 {
+    font: 40px/1 Georgia, 'Times New Roman', serif;
+    margin: 0;
+    letter-spacing: -1.1px;
+    color: #23211E;
+  }
+  .pill {
+    margin-left: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(217, 119, 87, 0.12);
+    border: 1px solid rgba(217, 119, 87, 0.34);
+    color: #AC4B2B;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .tagline {
+    text-align: right;
+  }
+  .tagline p {
+    margin: 0;
+    font-size: 17px;
+    color: #5C5852;
+    font-weight: 500;
+  }
+  .tagline small {
+    display: block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: #777269;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .frame {
+    width: 1328px;
+    height: 830px;
+    margin: 4px auto 0;
+    border-radius: 10px;
+    border: 1px solid #D5D0C6;
+    box-shadow: 0 18px 38px rgba(38, 34, 26, 0.18), 0 4px 12px rgba(38, 34, 26, 0.08);
+    overflow: hidden;
+    background: #201F1D;
+  }
+  .frame img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .swatches {
+    width: 1328px;
+    height: 58px;
+    margin: 12px auto 0;
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .swatch {
+    height: 58px;
+    padding: 0 11px;
+    background: #FAF9F6;
+    border: 1px solid #DDD8CE;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(38, 34, 26, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .chip {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    flex: none;
+    box-shadow: inset 0 0 0 1px rgba(38, 34, 26, 0.15);
+  }
+  .meta {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .name {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #262522;
+    white-space: nowrap;
+  }
+  .hex {
+    margin-top: 2px;
+    font-family: 'Cascadia Mono', 'JetBrains Mono', Consolas, monospace;
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: #6B665E;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <img src="../docs/assets/icon.png" alt="Claude Paper">
+      <h1>Claude Paper</h1>
+      <span class="pill">Warm Paper &amp; Night · 458 Icons</span>
+    </div>
+    <div class="tagline">
+      <p>One Orca workspace. CLI &amp; Native Chat. Two lights.</p>
+      <small>CHAT · CODE · DIFFS · TERMINALS · FILES / UNOFFICIAL COMMUNITY THEME</small>
+    </div>
+  </header>
+
+  <div class="frame">
+    <img src="../docs/assets/cover-scene-large.png" alt="Claude Paper Warm Night workspace with Claude Code CLI and Antigravity Chat">
+  </div>
+
+  <footer class="swatches" aria-label="Claude Paper Core Palette">
+    <div class="swatch"><span class="chip" style="background:#F8F7F4"></span><div class="meta"><span class="name">Warm Paper</span><span class="hex">#F8F7F4</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#201F1D"></span><div class="meta"><span class="name">Warm Night</span><span class="hex">#201F1D</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#D97757"></span><div class="meta"><span class="name">Terracotta</span><span class="hex">#D97757</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#AC4B2B"></span><div class="meta"><span class="name">Cinnabar</span><span class="hex">#AC4B2B</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#6DA9DC"></span><div class="meta"><span class="name">Ink Blue</span><span class="hex">#6DA9DC</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#A0C98B"></span><div class="meta"><span class="name">Sage Green</span><span class="hex">#A0C98B</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#EA8C8D"></span><div class="meta"><span class="name">Warm Rose</span><span class="hex">#EA8C8D</span></div></div>
+    <div class="swatch"><span class="chip" style="background:#A3763A"></span><div class="meta"><span class="name">Honey Kraft</span><span class="hex">#A3763A</span></div></div>
+  </footer>
+</body>
+</html>

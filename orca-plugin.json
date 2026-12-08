@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "claude-paper",
   "name": "Claude Paper Theme",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Claude-inspired light and dark colors for Orca Chat and agent terminals, with 455 distinct file icons, honey-kraft folders, and optional WenKai Paper, IBM Plex Sans, Maple Mono CN & IBM Plex Mono fonts.",
   "engines": {
     "orca": ">=1.4.255"
@@ -152,7 +152,7 @@
   "homepage": "https://GongXLiang.github.io/Claude-paper/",
   "cover": {
     "path": "docs/assets/cover.png",
-    "alt": "Claude Paper: a complete Orca workspace with Claude Code and Codex side by side, original file icons and warm charcoal colors."
+    "alt": "Claude Paper: Warm Night Orca workspace with Claude Code CLI, Antigravity Chat, changed-files card, Paper Fold 2 icons, and core swatches."
   },
   "screenshots": [
     {

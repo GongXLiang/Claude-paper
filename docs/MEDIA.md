@@ -16,7 +16,7 @@ On 2026-12-07 the Chat, editor, diff (`Changes`) and files scenes were recapture
 
 ## Cover and specimen sheets
 
-`cover.png` places one intact native agent-workspace image inside a branded paper margin. Only the outside title, caption, frame and shadow are presentation design. Reproduce it with `scripts/media-cover.html` at 1600 × 1000.
+`cover.png` places one intact native agent-workspace image (`cover-scene-large.png`, captured at 2880 × 1800 in Warm Night with Claude Code CLI on the left split, Antigravity native Orca Chat with file links, inline code pills and changed-files review on the right split, and Explorer on the far right) inside a branded paper frame with an 8-swatch core theme palette bar below. Only the outside header, palette strip, frame and shadow are presentation design. Reproduce it with `scripts/media-cover.html` at 1600 × 1000.
 
 `icons.png` and `icons-zh.png` are clearly labeled SVG specimen sheets, not Orca screenshots. `scripts/build-gallery.py` uses the shipped SVGs; render `docs/icons-gallery.svg` and `docs/icons-gallery-zh.svg` at 1600 × 1000. The website additionally displays true 16/20 px specimens.
 
@@ -28,7 +28,7 @@ Never publish personal chats, real project names, account information, email add
 
 2026-12-07 在同一公开 `date-kit` 演示环境中基于 Orca 1.4.292 重拍了 Chat、编辑器、差异视图（Changes）与文件浏览四组亮/暗共 8 张截图，呈现更新后的 79 项配色令牌、无边框行内代码药丸、提亮后的书卷墨蓝链接（`#2970AD` / `#6DA9DC`）、霞鹜文楷（`WenKai Paper`）界面字体与 `Maple Mono CN` 代码字体，以及右侧文件树展开/收起的蜂蜜牛皮纸色文件夹。双智能体实时终端分屏图（`agents-{light,dark}`）与封面（`cover.png`）继续保留 2026-11-26 Orca 1.4.274 的实拍原图（原 Claude Code + Codex 终端标签页在当时拍摄后已关闭，不人工伪造或合成补拍）。禁止公开个人聊天、真实项目、设备名、账户和额度；演示路径属于专门创建的公开内容。网页里的纸张动效不会改变插件本身的应用布局。
 
-The identity asset is unchanged; see [IDENTITY.md](IDENTITY.md). App palette, ANSI palette, CLI syntax theme and each program's explicit truecolor are separate layers. A screenshot is evidence of its pictured configuration, not universal control over every CLI.
+The identity asset, `cover-scene-large.png` and `cover.png` (header icon plus 8-card palette bar) were updated on 2026-12-08; see [IDENTITY.md](IDENTITY.md). Existing `agents-dark-large.png` / `agents-dark.png` captures remain intact for multi-agent showcase views. App palette, ANSI palette, CLI syntax theme and each program's explicit truecolor are separate layers. A screenshot is evidence of its pictured configuration, not universal control over every CLI.
 
 ## Verification
 
