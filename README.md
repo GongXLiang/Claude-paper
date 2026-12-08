@@ -1,8 +1,21 @@
-# Claude Paper Theme for Orca
+<div align="center">
 
-A warm light-and-dark theme pack for Orca, paired with 455 original file icons, uniform honey-kraft folders, and bundled CJK-friendly fonts.
+<img src="docs/assets/readme-logo.png" width="112" height="112" alt="Claude Paper Theme origami orca logo" />
 
-**English** · [简体中文](README.zh-CN.md) · [Live preview](https://gongxliang.github.io/Claude-paper/) · [Orca community store](https://www.onorca.dev/plugins/gongxliang/claude-paper)
+# Claude Paper Theme
+
+**Warm Paper & Warm Night Themes, 455 Original File Icons & Bundled CJK Fonts for Orca**
+
+[![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
+[![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/GongXLiang/Claude-paper?label=release&color=D97757)](https://github.com/GongXLiang/Claude-paper/releases)
+[![Orca](https://img.shields.io/badge/Orca-%3E%3D1.4.255-2970AD)](https://www.onorca.dev/plugins/gongxliang/claude-paper)
+
+[Orca Community Store](https://www.onorca.dev/plugins/gongxliang/claude-paper) · [Live Preview](https://gongxliang.github.io/Claude-paper/) · [Installation](#installation) · [Changelog](CHANGELOG.md)
+
+**English** | [简体中文](README.zh-CN.md)
+
+</div>
 
 ![Claude Paper Theme in Orca](docs/assets/cover.png)
 

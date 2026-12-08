@@ -1,8 +1,21 @@
-# Claude Paper Theme for Orca
+<div align="center">
 
-一套面向 Orca 的暖纸与暖夜双模式主题，包含 455 枚原创文件图标、统一的牛皮纸色文件夹，以及四组内置中英文字体。
+<img src="docs/assets/readme-logo.png" width="112" height="112" alt="Claude Paper Theme 折纸虎鲸图标" />
 
-[English](README.md) · **简体中文** · [在线预览](https://gongxliang.github.io/Claude-paper/zh-CN.html) · [Orca 社区商店](https://www.onorca.dev/plugins/gongxliang/claude-paper)
+# Claude Paper Theme
+
+**面向 Orca 的暖纸与暖夜双模式主题、455 枚原创文件图标与四组内置中英文字体**
+
+[![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
+[![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/GongXLiang/Claude-paper?label=release&color=D97757)](https://github.com/GongXLiang/Claude-paper/releases)
+[![Orca](https://img.shields.io/badge/Orca-%3E%3D1.4.255-2970AD)](https://www.onorca.dev/plugins/gongxliang/claude-paper)
+
+[Orca 社区商店](https://www.onorca.dev/plugins/gongxliang/claude-paper) · [在线预览](https://gongxliang.github.io/Claude-paper/zh-CN.html) · [安装与设置](#安装与设置) · [更新日志](CHANGELOG.md)
+
+[English](README.md) | **简体中文**
+
+</div>
 
 ![Claude Paper Theme 在 Orca 中的整体效果](docs/assets/cover.png)
 
