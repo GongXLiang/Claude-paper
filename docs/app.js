@@ -356,9 +356,31 @@
 
   const iconSize = document.querySelector('#icon-size');
   const grid = document.querySelector('.specimen-grid');
-  const setIconSize = () => {grid.dataset.size = iconSize.value;};
+  const styleStats = document.querySelector('#icon-style-stats');
+  const viewButtons = [...document.querySelectorAll('[data-specimen-view]')];
+  const filterButtons = [...document.querySelectorAll('[data-style-filter]')];
+  const styleCards = styleStats ? [...styleStats.querySelectorAll('.style-card')] : [];
+  const setIconSize = () => {
+    grid.dataset.size = iconSize.value;
+    if (styleStats) styleStats.dataset.size = iconSize.value;
+  };
   iconSize.parentElement.parentElement.hidden = false;
   iconSize.addEventListener('change', setIconSize); setIconSize();
+  for (const button of viewButtons) {
+    button.addEventListener('click', () => {
+      const showStyles = button.dataset.specimenView === 'styles';
+      for (const b of viewButtons) b.setAttribute('aria-pressed', String(b === button));
+      grid.hidden = showStyles;
+      if (styleStats) styleStats.hidden = !showStyles;
+    });
+  }
+  for (const button of filterButtons) {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.styleFilter;
+      for (const b of filterButtons) b.setAttribute('aria-pressed', String(b === button));
+      for (const card of styleCards) card.hidden = filter !== 'all' && card.dataset.bucket !== filter;
+    });
+  }
 
   let touchStart, wasSwipe = false;
   link.addEventListener('pointerdown', event => {
