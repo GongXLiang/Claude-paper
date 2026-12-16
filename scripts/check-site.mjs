@@ -1,3 +1,5 @@
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve,dirname} from 'node:path';
@@ -58,7 +60,14 @@ for(const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
   assert.ok(existsSync(resolve(root,'docs',link.split('?')[0])),link);
 }
 for(const match of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(match[0]),'Image missing alt');
-assert.equal([...html.matchAll(/<script\b/g)].length,5);
+assert.equal([...html.matchAll(/<script\b/g)].length,4);
+assert.equal([...html.matchAll(/class="style-card"/g)].length,144,page);
+assert.equal([...html.matchAll(/class="style-pill"/g)].length,455,page);
+assert.ok(!html.includes('id="icon-stage"')&&!html.includes('class="specimen"'),page);
+const runtime=new Set(['i','label','n','p','pattern','q']);
+const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
+for(const [,key] of markup.matchAll(/\{(\w+)\}/g))assert.ok(runtime.has(key),page+' unresolved field '+key);
+assert.ok(html.includes('assets/chat-dark-large.png 2880w'),'Missing high-density night source');
 assert.ok(!/https?:\/\/[^"'\s]+\.(?:js|css|woff)(?![a-z])/i.test(html),'Unexpected external resource');
 assert.ok(html.includes('<noscript>'),'Missing static navigation fallback');
 assert.ok(html.includes('assets/chat-light-large.png 2880w'),'Missing high-density chat source');
@@ -85,6 +94,67 @@ const theme=JSON.parse(readFileSync(resolve(root,'icons/theme.json'),'utf8'));
 const catalogue=JSON.parse(readFileSync(resolve(root,'icons/catalogue.json'),'utf8'));
 const copy=JSON.parse(readFileSync(resolve(root,'scripts/site-copy.json'),'utf8'));
 assert.deepEqual(Object.keys(copy.en).sort(),Object.keys(copy.zh).sort());
+assert.deepEqual(Object.keys(copy.en.categories).sort(), Object.keys(copy.zh.categories).sort());
+assert.equal(Object.keys(copy.en.categories).length, 25);
+
+// Use Python's stdlib HTML parser for entities and quoted attributes, without fontTools.
+const python = process.platform === 'win32' ? 'python' : 'python3';
+const points = JSON.parse(execFileSync(python, ['-I','-S','-B','-X','utf8','-c', `
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+
+class SiteText(HTMLParser):
+    skip = False
+    points = set(range(32, 127)) | set(map(ord, "—–‘’“”·…×→↗↓←‹›•°※纸"))
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip = True
+        for _, value in attrs:
+            if value:
+                self.handle_data(value)
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style"):
+            self.skip = False
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.points.update(map(ord, data))
+
+text = SiteText()
+for path in ("index.html", "zh-CN.html", "assets/craft-layers.svg", "assets/craft-boundary.svg"):
+    text.feed(Path(path).read_text(encoding="utf-8"))
+text.close()
+print(json.dumps(sorted(text.points)))
+`], {cwd:resolve(root,'docs'), encoding:'utf8'}));
+const fontDir = resolve(root,'docs/assets/fonts');
+const subsets = JSON.parse(readFileSync(resolve(fontDir,'site-subsets.json'),'utf8'));
+assert.equal(subsets.schemaVersion,1);
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+function expand(ranges) {
+  const result = new Set();
+  for (const [lo,hi] of ranges) {
+    assert.ok(Number.isInteger(lo) && Number.isInteger(hi) && 0 <= lo && lo <= hi && hi <= 0x10ffff);
+    for (let cp = lo; cp <= hi; cp++) result.add(cp);
+  }
+  return result;
+}
+for (const name of ['WenKaiPaper-Site-Regular.woff2','WenKaiPaper-Site-Bold.woff2','MapleMonoCN-Site-Regular.woff2']) {
+  const record = subsets.files[name], source = name.replace('-Site-', '-');
+  assert.ok(record && css.includes('assets/fonts/' + name), name);
+  assert.ok(!existsSync(resolve(fontDir,source)), 'Stale full font ' + source);
+  const bytes = readFileSync(resolve(fontDir,name));
+  assert.equal(bytes.toString('ascii',0,4),'wOF2',name);
+  assert.equal(bytes.length,record.bytes,name);
+  assert.equal(sha(bytes),record.sha256,name);
+  assert.equal(record.source,'fonts/' + source);
+  assert.equal(sha(readFileSync(resolve(root,record.source))),record.sourceSha256,source);
+  const available = expand(record.sourceRanges);
+  assert.ok(available.has(0x7eb8),source + ' missing base character');
+  assert.deepEqual(expand(record.ranges),new Set(points.filter(cp => available.has(cp))),name + ' subset coverage');
+}
 assert.deepEqual(Object.keys(theme.folderNames),[]);
 assert.deepEqual(Object.keys(theme.folderNamesExpanded),[]);
 assert.equal(catalogue.length,Object.keys(theme.fileExtensions).length+Object.keys(theme.fileNames).length);

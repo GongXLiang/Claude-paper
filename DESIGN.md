@@ -1,8 +1,43 @@
+# Current direction · Orca 1.4.310+ & Round 3 (2026-12)
+
+## E′ capsule tabs and rounded split panes
+
+The outer frame (`--sidebar`, `--worktree-sidebar`, `--tab-bar`, and `--tab-inactive`) uses `#F1F0EC` in Warm Paper and `#1B1A18` in Warm Night so the left sidebar and tab bar meet cleanly at the top-left corner in Default mode without a color step. The rounded editor and chat panes sit gently lifted at `#F8F7F4` and `#201F1D` (where Warm Night anchors `--background` at `#161513` so Orca's `+5%` dark `--chat-canvas` mix derives `#201F1D`, matching Warm Paper's `~2.5 L*` sidebar-to-center cadence), and the active capsule tab (`--tab-active`) rises to `#FFFFFF` and `#292724`. Quiet hairline borders (`#E4E1DB` / `#E7E4DE` in Warm Paper; `#262522` / `#23221F` in Warm Night) keep corners calm. Both palettes retain all 79 tokens, including `--tab-active-indicator` for older Orca releases.
+
+## Editor and Chat code
+
+The 26 `tokenColors` rules distinguish control flow from declarations, custom JSX/TSX components from native tags, and escapes from surrounding strings. Property keys also stand out in JSON.
+
+| Syntax role | Warm Paper | Warm Night |
+| --- | --- | --- |
+| Control flow, imports and native tags | `#A64728` | `#E08B6C` |
+| Declarations and arrows | `#785288` | `#C6AADC` |
+| Custom JSX/TSX components | `#256B6C` | `#84C4BE` |
+| Primitive types | `#8F6012` | `#DFB86C` |
+| Property keys | `#5E4B3C` | `#D1BEA8` |
+| Booleans and null | `#9B4A62` | `#E49CB2` |
+| Escapes | `#226A58` | `#7EC7A8` |
+| `markup.strikethrough` | `#706D66` | `#9A968E` |
+
+Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks these colors against both `--editor-surface` and `--chat-code-block`, along with tab, chat, diff, cursor, and icon surface pairs. Minimum WCAG contrast ratios were `4.56:1` / `5.28:1` for syntax (solid and paper variants), `5.67:1` / `8.05:1` for tab text, `4.68:1` / `5.12:1` for diff text, and `4.55:1` / `5.12:1` across all checked pairs (`3.06:1` minimum for file icons).
+
+## Paper grain
+
+暖纸 and 暖夜 remain solid by default. The optional `themes/light-paper.json` and `themes/dark-paper.json` variants mirror their base palettes (`#F1F0EC` / `#F8F7F4` in light; `#1B1A18` frame / `#201F1D` pane in dark) and set `background.size = "tile"` on `960 × 960` toroidal seamless artwork at `opacity: 1.0`: `light-paper.json` pairs `#C6BFB0..#FEFDFA` (`gamma 0.56`) ~4 px laid ribs with antique champagne-gold bamboo strokes (`#A87618` / `#C69532`), while `dark-paper.json` pairs denser silky *kōzo* cotton fibres (`#0C0B09..#4A443B`) with antique champagne-gold bamboo strokes (`#CFA95B` / `#E3C57E`, `max [154, 128, 78]`). Note that Orca 1.4.310 clamps Native Chat translucency at `max(user_bg_opacity, 0.80)`, whereas Terminal follows **Background opacity** directly (`0.75–0.80` recommended sweet spot).
+
+## Fonts and showcase
+
+WenKai Paper now uses LXGW WenKai GB v1.530 with 6,765 Han characters. Maple Mono CN v7.9 covers 3,764. The site uses dedicated `WenKaiPaper-Site` and `MapleMonoCN-Site` subsets.
+
+The icon sheet displays all 144 families directly, with a brass optical loupe for inspecting small marks. *Folded Light* compares pixel-aligned Chat captures along a 103° crease. Bookmark Hop restores the reader’s place when switching between English and Chinese.
+
+---
+
 # Current direction · 0.6.0
 
 The whole real Orca workspace is the top sheet of a paper stack. Chat leads; native Claude Code + Codex split panes, diff, editor and files follow. Screenshots remain transform/filter-free at rest. The page retains the warm-paper and charcoal palette, with stronger entrances and a short desktop scroll sequence; manual input, reduced motion, mobile and no-JS take precedence.
 
-Paper Fold 2 uses one honey-kraft folder, independent of its name. Files use family silhouettes, luminance-balanced color and individual suffix/name marks. Common formats are visually checked at 16/20 px. The active source is `scripts/build-icons.py`; old colored-folder aliases below are historical.
+Paper Fold 2 uses one honey-kraft folder, independent of its name. Files use family silhouettes, luminance-balanced color and individual suffix/name marks. The most common file of a family carries no tag; its variants carry a bottom-right letter tag, cut back from the glyph by a 0.6 px gap baked into the path data, and glyphs whose identity sits near that corner (waveform, camera, cube, …) first shrink toward the top-left. Families follow purpose, not syntax: solid C-family hexagons are sources and outlined ones headers; tooling uses sliders for plain settings, a wrench for tool configs, a broom for lint/format rules and a pin for pinned versions; Office variants keep the full document composite. Languages, well-known tools, template engines and agent instruction files take the motif most open-source icon sets already share (Nim's crown, OCaml's camel, Vite's bolt, Terraform's blocks, Jinja's torii, Claude's spark), redrawn in the paper palette rather than copied from logos; generic purpose families (archives, lockfiles, packages) keep one picture with letter tags. Images split by purpose: JPEG-like photos keep the picture, PNG gets a checkerboard sky, GIF a play corner, BMP block pixels, ICO the favicon star, TIFF a page behind the picture and PSD stacked layers. Tests use lab glass per runtime (TypeScript flask, JavaScript round flask, Python tube) beside Cucumber's dotted bubble; community files take a shield, heart, people, user and quote marks; logs add a clock and bibliographies a leaning book; science saves join MATLAB/R or take a globe (NetCDF), hierarchy (HDF), jar (pickle), telescope (FITS), boxes (Zarr) or a data grid (Stata/SPSS); Lisps use Clojure's split circle and a λ, GitLab CI a fox, Protobuf/IDL chevrons and binaries a window, cog or 0/1 bits. Markdown fuses the M and ↓ of its mark into one solid arrow that stays calm on dark sidebars. JSON uses round braces left open, HTML a shield carrying `<>`, and `.mjs`/`.cjs` (like `.mts`/`.cts`) keep the JS (TS) seal with a corner tag instead of new letters. Common formats are visually checked at 16/20 px. The active source is `scripts/build-icons.py`; old colored-folder aliases below are historical.
 
 This version uses one bounded Opus 5.5 Medium consultation for visual direction and an independent implementation review. All product screenshots are genuine public native app captures. See [MEDIA.md](docs/MEDIA.md) for exact provenance and limits.
 

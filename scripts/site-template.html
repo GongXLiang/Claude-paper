@@ -2,47 +2,301 @@
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{description}}"><meta name="theme-color" content="#F9F8F5">
-<script>(()=>{let saved;try{saved=localStorage.getItem('claude-paper-theme')}catch{}const query=new URLSearchParams(location.search).get('theme');const choice=[query,saved].find(v=>v==='light'||v==='dark');const mode=choice||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=mode;if(choice)document.documentElement.dataset.preference=choice;document.querySelector('meta[name="theme-color"]').content=mode==='dark'?'#2A2927':'#F9F8F5'})();</script>
-<title>{{page_title}}</title><meta property="og:title" content="{{page_title}}"><meta property="og:description" content="{{description}}"><meta property="og:image" content="https://gongxliang.github.io/Claude-paper/assets/cover.png"><meta property="og:url" content="https://gongxliang.github.io/Claude-paper/{{filename}}"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" hreflang="en" href="https://gongxliang.github.io/Claude-paper/"><link rel="alternate" hreflang="zh-CN" href="https://gongxliang.github.io/Claude-paper/zh-CN.html">
-<link rel="icon" href="assets/icon.png" type="image/png"><link rel="stylesheet" href="style.css?v={{asset_version}}">
+<meta name="description" content="{{description}}"><meta name="theme-color" content="#F8F7F4">
+<script>(()=>{const r=document.documentElement,ok=v=>v==='light'||v==='dark';let s=null;try{s=localStorage.getItem('claude-paper:theme')}catch{}const q=new URLSearchParams(location.search).get('theme'),m=ok(q)?q:ok(s)?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.dataset.theme=m;if(ok(q)){r.dataset.preference=q;r.dataset.preferenceSource='url'}else if(ok(s)){r.dataset.preference=s;r.dataset.preferenceSource='saved'}document.querySelector('meta[name="theme-color"]').content=m==='dark'?'#201F1D':'#F8F7F4';try{const h=JSON.parse(sessionStorage.getItem('claude-paper:hop')||'null'),here=location.pathname.split('/').pop()||'index.html',age=h?Date.now()-h.at:-1;if(h&&h.v===1&&h.to===here&&age>=0&&age<15000&&!location.hash){r.dataset.hop='';history.scrollRestoration='manual'}else if(h)sessionStorage.removeItem('claude-paper:hop')}catch{}})();</script>
+<title>{{page_title}}</title><meta property="og:title" content="{{page_title}}"><meta property="og:description" content="{{description}}"><meta property="og:image" content="https://gongxliang.github.io/Claude-paper/assets/cover.png"><meta property="og:url" content="https://gongxliang.github.io/Claude-paper/{{canonical_path}}"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://gongxliang.github.io/Claude-paper/{{canonical_path}}">
+<link rel="alternate" hreflang="en" href="https://gongxliang.github.io/Claude-paper/"><link rel="alternate" hreflang="zh-CN" href="https://gongxliang.github.io/Claude-paper/zh-CN.html"><link rel="alternate" hreflang="x-default" href="https://gongxliang.github.io/Claude-paper/">
+<link rel="icon" href="assets/icon.png" type="image/png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/{{hero_font_1}}">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/{{hero_font_2}}">
+<link rel="stylesheet" href="style.css?v={{asset_version}}">
 <script src="vendor/gsap.min.js" defer></script><script src="vendor/ScrollTrigger.min.js" defer></script><script src="app.js?v={{asset_version}}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{{skip}}</a>
-<header class="wrap header"><a class="brand" href="#main"><img src="assets/icon.png" width="32" height="32" alt="">Claude Paper <small>FOR ORCA</small></a><nav aria-label="{{navigation}}"><a href="#files">{{icons_nav}}</a><a href="https://github.com/GongXLiang/Claude-paper">GitHub ↗</a><a class="language-switch" data-language-link href="{{other_page}}" lang="{{other_lang}}" hreflang="{{other_lang}}" aria-label="{{switch_label}}">{{other_language}}</a><a class="header-install" href="#install">{{install}} ↓</a></nav></header>
-<main id="main">
-<section class="wrap hero" aria-labelledby="title"><div><h1 id="title">{{title_one}}<em>{{title_two}}</em></h1><p class="lead">{{lead}}</p></div><div class="hero-action"><a class="button primary" href="#install">{{install_product}} <span aria-hidden="true">↓</span></a><p>v{{version}} · {{version_note}}</p>{{stats_html}}</div></section>
-<section class="showcase" id="gallery" aria-label="{{gallery_label}}">
- <div class="proof-pin">
-  <div class="stage-bar" data-enhanced hidden><div class="scene-tabs" role="tablist" aria-label="{{scenes_label}}">{{tabs_html}}</div><div class="view-tools"><div class="mode" role="group" aria-label="{{mode_label}}"><button data-mode="light" aria-pressed="true">{{light}}</button><button data-mode="dark" aria-pressed="false">{{dark}}</button></div><button type="button" id="compare-toggle" aria-controls="comparison" aria-pressed="false" hidden>{{compare}}</button></div></div>
-  <div class="paper-stack"><span class="lamp" aria-hidden="true"></span><span class="back-sheet back-far" aria-hidden="true"></span><span class="back-sheet back-near" aria-hidden="true"></span><div class="sheet"><div class="stage" id="scene-panel" data-load-error="{{load_error}}" role="tabpanel" aria-labelledby="tab-chat" tabindex="0">
-   <a href="assets/chat-light-large.png" data-lightbox id="scene-link"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/chat-dark.png 1600w, assets/chat-dark-large.png 2880w" sizes="(max-width:1023px) calc(100vw - 40px), 1184px"><img id="scene-image" src="assets/chat-light.png" srcset="assets/chat-light.png 1600w, assets/chat-light-large.png 2880w" sizes="(max-width:1023px) calc(100vw - 40px), 1184px" width="1600" height="1000" fetchpriority="high" alt="{{chat_alt}}"></picture><script>document.currentScript.previousElementSibling.querySelector('source').media=document.documentElement.dataset.theme==='dark'?'all':'not all';document.currentScript.remove()</script></a>
-   <div id="comparison" hidden>
-    <div class="compare-image"></div>
-    <span class="compare-rule" aria-hidden="true"><b>‹ ›</b></span>
-    <input type="range" min="0" max="100" value="50" aria-label="{{compare_range}}">
-    <span class="compare-label paper" aria-hidden="true">{{light}}</span>
-    <span class="compare-label night" aria-hidden="true">{{dark}}</span>
-   </div>
-  </div></div></div>
-  <div class="stage-foot"><p><span class="plate-number" aria-hidden="true">01 / 05</span><span id="scene-caption">{{chat_caption}}</span></p>
-   <a class="enlarge" data-enlarge data-lightbox href="assets/chat-light-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a>
+<header class="nav" id="nav">
+ <div class="nav-bar">
+  <a class="brand" href="#main"><img src="assets/icon.png" width="26" height="26" alt=""><span>Claude Paper</span><small>THEME</small></a>
+  <nav class="nav-links" aria-label="{{navigation}}"><a href="#focus-story">{{nav_details}}</a><a href="#files">{{icons_nav}}</a><a href="#craft">{{nav_craft}}</a><a href="#gallery">{{preview}}</a></nav>
+  <div class="nav-actions">
+   <a class="nav-chip language-switch" data-language-link href="{{other_page}}" lang="{{other_lang}}" hreflang="{{other_lang}}" aria-label="{{switch_label}}">{{other_language}}</a>
+   <button type="button" class="icon-btn" id="nav-theme-toggle" data-theme-toggle data-label-light="{{theme_toggle_light}}" data-label-dark="{{theme_toggle_dark}}" aria-label="{{theme_toggle_dark}}" hidden><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+   <a class="btn btn-primary btn-sm nav-cta" href="#install">{{install}}</a>
+   <button type="button" class="icon-btn nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-drawer" aria-label="{{nav_menu}}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <p class="scroll-cue" data-enhanced hidden><span aria-hidden="true">↓</span> {{scroll_hint}} <a href="#install" class="skip-sequence">{{skip_sequence}} ↓</a></p>
+ </div>
+ <nav class="nav-drawer" id="nav-drawer" aria-label="{{nav_menu}}" hidden>
+  <a href="#focus-story">{{nav_details}}</a>
+  <a href="#files">{{icons_nav}}</a>
+  <a href="#craft">{{nav_craft}}</a>
+  <a href="#gallery">{{preview}}</a>
+  <a href="#install">{{install}}</a>
+ </nav>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+ <div class="wrap hero-grid">
+  <div class="hero-copy">
+   <div class="hero-brand hero-enter">
+    <img src="assets/icon.png" width="48" height="48" alt="">
+    <div class="wordmark-lockup">
+     <div class="wordmark-row"><span class="wordmark">Claude Paper</span><span class="wordmark-kind">Theme</span></div>
+     <p class="wordmark-sub"><span class="wordmark-rule" aria-hidden="true"></span><span>{{wordmark_sub}}</span></p>
+    </div>
+   </div>
+   <h1 id="title" class="hero-enter">{{title_one}}<em class="brush-em">{{title_two}}</em></h1>
+   <p class="lead hero-enter">{{lead}}</p>
+   <div class="hero-action">
+    <div class="hero-cta hero-enter">
+     <a class="button primary" href="#install"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>{{install_product}}</span></a>
+     <a class="button button-ghost github-btn" href="https://github.com/GongXLiang/Claude-paper" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>{{github_label}}</span><span class="gh-stars" data-gh-stars>{{gh_stars_snapshot}}</span></a>
+    </div>
+    <div class="hero-meta-row hero-enter">{{stats_html}}<span class="meta-sep" aria-hidden="true">·</span><p class="hero-meta">v{{version}} · {{hero_badge}}</p></div>
+   </div>
+  </div>
+  <div class="hero-visual">
+   <div class="hero-sheets">
+    <button type="button" class="hero-sheet hero-sheet-light" data-hero-sheet="light" aria-label="{{light}} · {{hero_sheet_toggle}}">
+     <img src="assets/cover-scene-light-large.png" width="2880" height="1800" fetchpriority="high" alt="{{hero_alt_light}}">
+    </button>
+    <button type="button" class="hero-sheet hero-sheet-dark" data-hero-sheet="dark" aria-label="{{dark}} · {{hero_sheet_toggle}}">
+     <img src="assets/cover-scene-large.png" width="2880" height="1800" alt="{{hero_alt_dark}}">
+    </button>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="fold-gate" data-gate="focus" data-dir="1" data-from=".hero-action" data-to="#focus-story .eyebrow" aria-hidden="true">
+ <div class="gate-band"></div>
+ <span class="gate-emboss">{{gate_1_num}}</span>
+ <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
+</div>
+<article class="focus-story sheet-plane-alt" id="focus-story" aria-labelledby="focus-title">
+ <svg class="gate-trail" data-trail-for="focus" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ <div class="wrap focus-pin">
+  <div class="focus-head">
+   <div class="focus-title-col">
+    <p class="eyebrow">{{focus_eyebrow}}</p>
+    <h2 id="focus-title">{{focus_title_one}}<em class="ink-em">{{focus_title_two}}</em></h2>
+   </div>
+   <div class="focus-meta-col">
+    <div class="focus-caps" aria-live="polite">
+     <p data-focus-cap="0" class="is-active">{{focus_cap_0}}</p>
+     <p data-focus-cap="1">{{focus_cap_1}}</p>
+     <p data-focus-cap="2">{{focus_cap_2}}</p>
+     <p data-focus-cap="3">{{focus_cap_3}}</p>
+     <p data-focus-cap="4">{{focus_cap_4}}</p>
+    </div>
+    <div class="focus-toolbar">
+     <div class="focus-stops" role="group" aria-label="{{focus_eyebrow}}">
+      <button type="button" data-focus-stop="0" aria-pressed="true">{{focus_stop_0}}</button>
+      <button type="button" data-focus-stop="1" aria-pressed="false">{{focus_stop_1}}</button>
+      <button type="button" data-focus-stop="2" aria-pressed="false">{{focus_stop_2}}</button>
+      <button type="button" data-focus-stop="3" aria-pressed="false">{{focus_stop_3}}</button>
+      <button type="button" data-focus-stop="4" aria-pressed="false">{{focus_stop_4}}</button>
+     </div>
+     <div class="focus-mode" role="group" aria-label="{{mode_label}}">
+      <button type="button" data-mode="light" data-focus-mode="light" aria-pressed="true" aria-label="{{light}}" title="{{light}}">{{light_short}}</button>
+      <button type="button" data-mode="dark" data-focus-mode="dark" aria-pressed="false" aria-label="{{dark}}" title="{{dark}}">{{dark_short}}</button>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="focus-stage-wrap">
+   <div class="lens-frame">
+    <div class="lens-canvas">
+     <div class="lens-world">
+      <img id="focus-image" src="assets/cover-scene-light-large.png" width="2880" height="1800" fetchpriority="high" alt="{{focus_alt}}">
+      <svg class="lens-reticle-svg" viewBox="0 0 1200 750" aria-hidden="true">
+       <rect class="lens-box" x="184" y="220" width="398" height="360" rx="10"/>
+      </svg>
+     </div>
+     <div class="lens-overlay" aria-hidden="true">
+      <div class="lens-callout" data-active-note="0">
+       <svg class="lens-arrows" viewBox="0 0 1200 750">
+        <path data-arrow="1" d="M 804 422 C 778 416, 760 406, 745 398"/>
+        <path data-arrow="2" d="M 336 335 C 358 335, 374 340, 392 346"/>
+        <path data-arrow="3" d="M 336 482 C 354 480, 368 480, 381 480"/>
+        <path data-arrow="4" d="M 864 205 C 888 205, 908 212, 926 222"/>
+       </svg>
+       <div class="lens-note lens-note-1" data-note="1">
+        <span class="lens-note-kicker">{{focus_note_1_title}}</span>
+        <span class="ink-line">{{focus_note_1_l1}}</span>
+        <span class="ink-line">{{focus_note_1_l2}}</span>
+       </div>
+       <div class="lens-note lens-note-2" data-note="2">
+        <span class="lens-note-kicker">{{focus_note_2_title}}</span>
+        <span class="ink-line">{{focus_note_2_l1}}</span>
+        <span class="ink-line">{{focus_note_2_l2}}</span>
+       </div>
+       <div class="lens-note lens-note-3" data-note="3">
+        <span class="lens-note-kicker">{{focus_note_3_title}}</span>
+        <span class="ink-line">{{focus_note_3_l1}}</span>
+        <span class="ink-line">{{focus_note_3_l2}}</span>
+       </div>
+       <div class="lens-note lens-note-4" data-note="4">
+        <span class="lens-note-kicker">{{focus_note_4_title}}</span>
+        <span class="ink-line">{{focus_note_4_l1}}</span>
+        <span class="ink-line">{{focus_note_4_l2}}</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</article>
+<div class="fold-gate" data-gate="files" data-dir="-1" data-from="#focus-story .lens-frame" data-to="#files .eyebrow" aria-hidden="true">
+ <div class="gate-band"></div>
+ <span class="gate-emboss">{{gate_2_num}}</span>
+ <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
+</div>
+<section class="specimens" id="files" aria-labelledby="files-title">
+ <svg class="gate-trail" data-trail-for="files" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ <div class="wrap">
+  <div class="section-heading"><div><p class="eyebrow">{{files_eyebrow}}</p><h2 id="files-title">{{files_title_one}}<em class="ink-em">{{files_title_two}}</em></h2></div><p>{{files_intro}}</p></div>
+  <div class="specimen-sheet">
+   <div class="folder-line">{{folder_summary_html}}<p>{{folder_limit}}</p></div>
+   <div class="specimen-controls">
+    {{style_filters_html}}
+    <div class="specimen-tools">
+     <div id="icon-size" class="size-seg" role="group" aria-label="{{icon_size}}"><button type="button" data-icon-size="16" aria-pressed="false">16 px</button><button type="button" data-icon-size="20" aria-pressed="true">20 px</button></div>
+     <button type="button" class="loupe-toggle" id="loupe-toggle" aria-pressed="false" aria-controls="loupe"><svg class="loupe-glyph" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg><span>{{loupe_label}}</span></button>
+     <span class="loupe-hint" data-fine="{{loupe_hint}}" data-coarse="{{loupe_hint_touch}}" aria-hidden="true" hidden></span>
+    </div>
+   </div>
+   <div class="style-stats" id="icon-style-stats" data-size="20"><div class="style-stats-head"><p>{{style_stats_summary}}</p></div>{{style_stats_grid_html}}</div>
+   <div class="loupe" id="loupe" data-state="hidden" data-layout="float" aria-hidden="true" data-files="{{loupe_files}}" data-announce="{{loupe_announce}}" data-announce-single="{{loupe_announce_single}}" data-label-vector="{{loupe_vector}}" data-label-pixels="{{loupe_pixels}}">
+    <div class="loupe-lens-wrap">
+     <span class="loupe-handle"></span>
+     <span class="loupe-rim"></span>
+     <div class="loupe-glass"><div class="loupe-specimen"></div><span class="loupe-pixel-grid"></span><div class="loupe-ruler"><span>0</span><span>8</span><span>16 px</span></div></div>
+    </div>
+    <div class="loupe-tag">
+     <code class="loupe-pattern"></code>
+     <p class="loupe-label"></p>
+     <p class="loupe-meta"></p>
+     <div class="loupe-tiles"><span class="lt-tile" data-tone="paper" data-px="16"></span><span class="lt-tile" data-tone="paper" data-px="20"></span><span class="lt-tile" data-tone="night" data-px="16"></span><span class="lt-tile" data-tone="night" data-px="20"></span></div>
+     <p class="loupe-also-row"><span class="loupe-also-label">{{loupe_also}}</span><span class="loupe-also"></span></p>
+     <button type="button" class="loupe-close" aria-label="{{loupe_close}}" hidden>×</button>
+    </div>
+   </div>
+   <div class="specimen-note"><span>{{specimen_note}}</span><a href="https://github.com/GongXLiang/Claude-paper/blob/main/icons/COVERAGE.md">{{coverage_link}} ↗</a></div>
+  </div>
+ </div>
+</section>
+<div class="fold-gate" data-gate="craft" data-dir="1" data-from="#files .specimen-sheet" data-to="#craft .eyebrow" aria-hidden="true">
+ <div class="gate-band"></div>
+ <span class="gate-emboss">{{gate_3_num}}</span>
+ <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
+</div>
+<section class="craft-section sheet-plane-alt" id="craft" aria-labelledby="craft-heading">
+ <svg class="gate-trail" data-trail-for="craft" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ <div class="wrap craft-showcase">
+  <div class="craft-hero">
+   <div class="craft-copy">
+    <p class="eyebrow">{{craft_eyebrow}}</p>
+    <h2 id="craft-heading">{{craft_title_one}}<em class="ink-em">{{craft_title_two}}</em></h2>
+    <p class="craft-lead">{{craft_body}}</p>
+    <dl class="craft-metrics">
+     <div><dt>{{craft_stat_tokens}}</dt><dd>79</dd></div>
+     <div><dt>{{craft_stat_icons}}</dt><dd>{{mapping_count}}</dd></div>
+     <div><dt>{{craft_stat_fonts}}</dt><dd>4</dd></div>
+     <div><dt>{{craft_stat_scripts}}</dt><dd>0</dd></div>
+    </dl>
+   </div>
+   <div class="craft-stage">{{craft_layers_svg}}</div>
+  </div>
+  <div class="craft-bento">
+   <article class="craft-card craft-type-card">
+    <p class="eyebrow">{{type_eyebrow}}</p>
+    <h3>{{type_title}}</h3>
+    <p>{{type_body}}</p>
+    <div class="type-specimen" aria-hidden="true">
+     <div class="type-specimen-top ink-line"><span>{{type_specimen_fonts}}</span><span>2:1 Maple Mono CN</span></div>
+     <p class="type-specimen-title ink-line">{{type_sample_title}}</p>
+     <p class="type-specimen-body ink-line">{{type_sample_prose}}</p>
+     <div class="type-specimen-row ink-line"><span class="type-link-sample">{{type_sample_link}}</span><code class="type-code-sample">{{type_sample_code}}</code></div>
+    </div>
+    <a class="craft-text-link" href="https://github.com/GongXLiang/Claude-paper/blob/main/fonts/README.md">{{type_link}} ↗</a>
+   </article>
+   <article class="craft-card craft-safety-card">
+    <p class="eyebrow">{{safety_eyebrow}}</p>
+    <h3>{{safety_title}}</h3>
+    <p>{{safety_body}}</p>
+    <div class="craft-diagram">{{craft_boundary_svg}}</div>
+    <div class="craft-card-links"><a class="craft-text-link" href="{{example_url}}">{{example_link}} ↗</a><a class="craft-text-link" href="https://github.com/GongXLiang/Claude-paper/blob/main/docs/MEDIA.md">{{media_record}} ↗</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+<div class="fold-gate" data-gate="gallery" data-dir="-1" data-from="#craft .craft-bento" data-to="#gallery .eyebrow" aria-hidden="true">
+ <div class="gate-band"></div>
+ <span class="gate-emboss">{{gate_4_num}}</span>
+ <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
+</div>
+<section class="showcase" id="gallery" aria-label="{{gallery_label}}">
+ <svg class="gate-trail" data-trail-for="gallery" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ <div class="wrap section-heading showcase-heading"><div><p class="eyebrow">{{gallery_eyebrow}}</p><h2>{{gallery_heading_one}}<em class="ink-em">{{gallery_heading_two}}</em></h2></div><p>{{gallery_intro}}</p></div>
+ <div class="wrap folded-layout">
+  <div class="plate-index scene-tabs" role="tablist" aria-label="{{scenes_label}}">{{tabs_html}}</div>
+  <figure id="scene-panel" class="plate-frame" role="tabpanel" aria-labelledby="tab-chat" data-scene="chat" data-mode="light" data-load-error="{{load_error}}" data-crease-fmt="{{crease_valuetext}}" data-plate-status="{{plate_status}}" data-alt-suffix="{{plate_alt_suffix}}" tabindex="0">
+   <div class="plate" style="--crease:56">
+    <a id="scene-link" class="plate-day" data-lightbox data-side="light" href="assets/chat-light-large.png"><img id="scene-image" src="assets/chat-light.png" srcset="assets/chat-light.png 1600w, assets/chat-light-large.png 2880w" sizes="(max-width:1023px) calc(100vw - 40px), 940px" width="1600" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="{{chat_alt}} — {{plate_alt_suffix}}"></a>
+    <a id="scene-link-night" class="plate-night" data-lightbox data-side="dark" href="assets/chat-dark-large.png" tabindex="-1" aria-hidden="true"><img id="scene-image-night" src="assets/chat-dark.png" srcset="assets/chat-dark.png 1600w, assets/chat-dark-large.png 2880w" sizes="(max-width:1023px) calc(100vw - 40px), 940px" width="1600" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt=""></a>
+    <span class="plate-tag plate-tag-day" data-short="{{light_short}}" aria-hidden="true">{{light}}</span>
+    <span class="plate-tag plate-tag-night" data-short="{{dark_short}}" aria-hidden="true">{{dark}}</span>
+    <div class="crease" aria-hidden="true"></div><span class="crease-tab" aria-hidden="true"><b>‹ ›</b></span>
+    <input id="crease-range" class="crease-range" type="range" min="0" max="100" value="56" aria-label="{{compare_range}}" aria-valuetext="{{crease_init_valuetext}}">
+   </div>
+   <figcaption class="stage-foot"><p><span class="plate-number" aria-hidden="true">01 / 05</span><span id="scene-caption">{{chat_caption}}</span></p><a class="enlarge" data-enlarge data-lightbox href="assets/chat-light-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>
  </div>
  <noscript><div class="static-scenes"><p>{{static_gallery}}</p>{{static_links_html}}</div></noscript>
 </section>
-<section class="wrap specimens" id="files" aria-labelledby="files-title"><div class="section-heading"><div><p class="eyebrow">PAPER FOLD 2 / FILE ICONS</p><h2 id="files-title">{{files_title}}</h2></div><p>{{files_intro}}</p></div>
- <div class="specimen-sheet"><div class="folder-line">{{folder_summary_html}}<p>{{folder_limit}}</p></div><div class="specimen-controls" hidden><div class="specimen-views" role="group" aria-label="{{specimen_view_label}}"><button type="button" data-specimen-view="featured" aria-pressed="true">{{specimen_view_featured}}</button><button type="button" data-specimen-view="styles" aria-pressed="false">{{specimen_view_styles}}</button></div><label>{{icon_size}} <select id="icon-size"><option value="16">16 px</option><option value="20" selected>20 px</option></select></label></div><div class="specimen-grid">{{specimen_html}}</div><div class="style-stats" id="icon-style-stats" hidden>{{style_stats_html}}</div><div class="specimen-note"><span>{{specimen_note}}</span><a href="https://github.com/GongXLiang/Claude-paper/blob/main/icons/COVERAGE.md">{{coverage_link}} ↗</a></div></div>
+<div class="fold-gate fold-gate--short" data-gate="install" data-dir="1" data-from="#gallery .plate-frame" data-to="#install .eyebrow" aria-hidden="true">
+ <div class="gate-band"></div>
+ <span class="gate-emboss">{{gate_5_num}}</span>
+ <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
+</div>
+<section class="install-band sheet-plane-alt" id="install" aria-labelledby="install-title">
+ <svg class="gate-trail" data-trail-for="install" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ <div class="wrap install-layout">
+  <div class="install-intro">
+   <p class="eyebrow">{{install_eyebrow}}</p>
+   <h2 id="install-title">{{install_title}}</h2>
+   <p>{{install_summary}}</p>
+   <a class="store-link" href="{{store_url}}">{{store_install}} ↗</a>{{stats_html}}
+   <div class="palette" role="group" aria-label="{{palette_label}}">
+    <span><i aria-hidden="true" style="background:#F8F7F4"></i><span class="swatch-label">{{light}}<code>#F8F7F4</code></span></span>
+    <span><i aria-hidden="true" style="background:#201F1D"></i><span class="swatch-label">{{dark}}<code>#201F1D</code></span></span>
+    <span><i aria-hidden="true" style="background:#D97757"></i><span class="swatch-label">{{clay}}<code>#D97757</code></span></span>
+    <span><i aria-hidden="true" style="background:#6DA9DC"></i><span class="swatch-label">{{ink_blue}}<code>#6DA9DC</code></span></span>
+   </div>
+  </div>
+  <div class="install-card">
+   <p class="step-label">{{step_one}}</p>
+   <div class="command"><code id="install-command">orca plugin install GongXLiang/Claude-paper --json</code><button data-copy-command data-copied="{{copied}}" data-copied-short="{{copied_short}}" data-copy-error="{{copy_error}}" hidden>{{copy}}</button></div>
+   <p class="step-label">{{step_two}}</p><p>{{step_two_body}}</p>
+   <p class="step-label">{{step_three}}</p><p>{{step_three_body}}</p>
+   <details class="integration-notes" id="integrations"><summary>{{integrations_title}}</summary><p>{{claude_body}}</p><p>{{codex_body}} <a href="https://github.com/GongXLiang/Claude-paper/tree/main/extras/codex">{{codex_link}} ↗</a></p><p>{{font_body}}</p></details>
+   <small>{{requirements}}</small>
+   <div class="paper-seal" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52"><rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="9" y="9" width="46" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><text x="32" y="42" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700">{{seal_char}}</text></svg></div>
+  </div>
+ </div>
 </section>
-<section class="install-band" id="install" aria-labelledby="install-title"><div class="wrap install-layout"><div><p class="eyebrow">MAKE IT YOURS</p><h2 id="install-title">{{install_title}}</h2><p>{{install_summary}}</p><a class="store-link" href="{{store_url}}">{{store_install}} ↗</a>{{stats_html}}
-  <div class="palette" role="group" aria-label="{{palette_label}}"><span><i aria-hidden="true" style="background:#F8F7F4"></i><span class="swatch-label">{{light}}<code>#F8F7F4</code></span></span><span><i aria-hidden="true" style="background:#2A2927"></i><span class="swatch-label">{{dark}}<code>#2A2927</code></span></span><span><i aria-hidden="true" style="background:#D97757"></i><span class="swatch-label">{{clay}}<code>#D97757</code></span></span><span><i aria-hidden="true" style="background:#6DA9DC"></i><span class="swatch-label">{{ink_blue}}<code>#6DA9DC</code></span></span></div>
- </div><div class="install-card"><p class="step-label">{{step_one}}</p><div class="command"><code id="install-command">orca plugin install GongXLiang/Claude-paper --json</code><button data-copy-command data-copied="{{copied}}" data-copied-short="{{copied_short}}" data-copy-error="{{copy_error}}" hidden>{{copy}}</button></div><p class="step-label">{{step_two}}</p><p>{{step_two_body}}</p><p class="step-label">{{step_three}}</p><p>{{step_three_body}}</p><details class="integration-notes"><summary>{{integrations_title}}</summary><p>{{claude_body}}</p><p>{{codex_body}} <a href="https://github.com/GongXLiang/Claude-paper/tree/main/extras/codex">{{codex_link}} ↗</a></p><p>{{font_body}}</p></details><small>{{requirements}}</small></div></div></section>
-<section class="wrap appendix"><details id="scope"><summary>{{scope_title}}</summary><p>{{scope_intro}}</p><div class="table-scroll"><table><caption class="sr-only">{{scope_caption}}</caption><thead><tr><th>{{scope}}</th><th>Claude Paper</th></tr></thead><tbody>{{scope_rows_html}}</tbody></table></div></details><details id="example"><summary>{{example_title}}</summary><p>{{example_body}}</p><blockquote>{{example_prompt}}</blockquote><a href="{{example_url}}">{{example_link}} ↗</a><p>{{provenance}}</p><p><a href="https://github.com/GongXLiang/Claude-paper/blob/main/docs/MEDIA.md">{{media_record}} ↗</a></p></details></section>
+<section class="appendix" aria-labelledby="refs-title">
+ <div class="wrap appendix-refs">
+  <p class="eyebrow refs-eyebrow" id="refs-title">{{refs_eyebrow}}</p>
+  <details id="scope"><summary>{{scope_title}}</summary><p>{{scope_intro}}</p><div class="table-scroll"><table><caption class="sr-only">{{scope_caption}}</caption><thead><tr><th>{{scope}}</th><th>Claude Paper</th></tr></thead><tbody>{{scope_rows_html}}</tbody></table></div></details>
+  <details id="example"><summary>{{example_title}}</summary><div class="example-grid"><div class="example-panel"><span class="example-tag">{{example_panel_demo}}</span><p>{{example_body}}</p><blockquote>{{example_prompt}}</blockquote><a class="craft-text-link" href="{{example_url}}">{{example_link}} ↗</a></div><div class="example-panel"><span class="example-tag">{{example_panel_media}}</span><p>{{provenance}}</p><a class="craft-text-link" href="https://github.com/GongXLiang/Claude-paper/blob/main/docs/MEDIA.md">{{media_record}} ↗</a></div></div></details>
+ </div>
+</section>
 </main>
-<footer class="wrap footer"><a class="brand" href="#main"><img src="assets/icon.png" width="28" height="28" alt="">Claude Paper</a><p>{{unofficial}}</p><a href="https://github.com/GongXLiang/Claude-paper/releases">{{releases}} ↗</a><a href="https://github.com/GongXLiang/Claude-paper/blob/main/LICENSE">MIT ↗</a></footer>
+<footer class="wrap footer"><a class="brand" href="#main"><img src="assets/icon.png" width="26" height="26" alt="">Claude Paper</a><p>{{footer_colophon}} {{unofficial}}</p><a href="https://github.com/GongXLiang/Claude-paper/releases">{{releases}} ↗</a><a href="https://github.com/GongXLiang/Claude-paper/blob/main/LICENSE">MIT ↗</a></footer>
 <dialog id="lightbox" aria-label="{{lightbox_label}}"><div class="lightbox-tools"><button id="zoom-preview" data-fit="{{fit_image}}" data-detail="{{detail_image}}">{{detail_image}}</button><a id="original-preview" href="assets/chat-light-large.png" target="_blank" rel="noopener">{{original_image}} ↗</a><button id="close-lightbox" aria-label="{{close_label}}">{{close}} ×</button></div><button id="previous-preview" class="preview-arrow" aria-label="{{previous_preview}}" hidden>‹</button><button id="next-preview" class="preview-arrow" aria-label="{{next_preview}}" hidden>›</button><div class="lightbox-image"><img width="1600" height="1000" alt=""></div><p></p></dialog>
 <p id="status" role="status" aria-live="polite"></p>
+<p id="announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+<div class="light-sweep" aria-hidden="true"></div>
 </body></html>

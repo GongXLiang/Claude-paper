@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="none" role="img" aria-labelledby="cl-title cl-description" font-family="var(--sans, 'Plex Sans', 'WenKai Paper', system-ui, sans-serif)">
+  <title id="cl-title">Claude Paper — four layers of the theme</title>
+  <desc id="cl-description">Four stacked sheets: 79 color tokens, 26 syntax rules, 458 file and folder icon mappings, and Chat text set in OFL fonts.</desc>
+  <defs>
+    <linearGradient id="cl-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="var(--ink, #262522)" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="var(--ink, #262522)" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g class="craft-layer" data-depth="0">
+    <path d="M130 30H546L562 46V164H130Z" fill="var(--under, #F2F0EB)" stroke="var(--line, #DDDBD4)" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M546 30V46H562M138 158H554" stroke="var(--line, #DDDBD4)" stroke-width="1"/>
+    <path d="M146 42V50M142 46H150M538 74V82M534 78H542" stroke="var(--muted, #6B6962)" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="160" y="57" fill="var(--ink, #262522)" font-size="13" font-weight="600" letter-spacing="0.8">01 · SURFACE HIERARCHY</text>
+    <text x="160" y="76" fill="var(--muted, #6B6962)" font-size="12.5">79 tokens</text>
+    <path d="M258 75H502M258 71V79M502 71V79" stroke="var(--line, #DDDBD4)" stroke-width="1"/>
+    <rect x="370" y="68" width="20" height="12" rx="1" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)"/>
+    <rect x="396" y="68" width="20" height="12" rx="1" fill="var(--canvas, #F8F7F4)" stroke="var(--line, #DDDBD4)"/>
+    <rect x="422" y="68" width="20" height="12" rx="1" fill="var(--under, #F2F0EB)" stroke="var(--line, #DDDBD4)"/>
+  </g>
+
+  <g class="craft-layer" data-depth="1" transform="translate(0 8)">
+    <path d="M98 92H514L530 108V226H98Z" fill="var(--canvas, #F8F7F4)" stroke="var(--line, #DDDBD4)" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M514 92V108H530M106 220H522" stroke="var(--line, #DDDBD4)" stroke-width="1"/>
+    <text x="122" y="118" fill="var(--ink, #262522)" font-size="13" font-weight="600" letter-spacing="0.8">02 · SYNTAX &amp; ACCENTS</text>
+    <text x="503" y="118" fill="var(--muted, #6B6962)" font-size="12.5" text-anchor="end">26 rules</text>
+    <path d="M122 133H147" stroke="#D97757" stroke-width="7"/>
+    <path d="M154 133H179" stroke="#6DA9DC" stroke-width="7"/>
+    <path d="M186 133H211" stroke="#A0C98B" stroke-width="7"/>
+    <path d="M218 133H243" stroke="#EA8C8D" stroke-width="7"/>
+    <path d="M250 133H275" stroke="#DEB870" stroke-width="7"/>
+    <path d="M310 133H337M344 133H389M396 133H416M310 141H326M333 141H371M378 141H442" stroke="var(--muted, #6B6962)" stroke-width="2" stroke-opacity="0.35"/>
+    <path d="M310 133H337" stroke="#D97757" stroke-width="2"/>
+    <path d="M344 133H389M378 141H410" stroke="#6DA9DC" stroke-width="2"/>
+  </g>
+
+  <g class="craft-layer" data-depth="2" transform="translate(0 18)">
+    <path d="M66 154H482L498 170V288H66Z" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M482 154V170H498M74 282H490" stroke="var(--line, #DDDBD4)" stroke-width="1"/>
+    <text x="90" y="180" fill="var(--ink, #262522)" font-size="13" font-weight="600" letter-spacing="0.8">03 · FILE ICONS</text>
+    <text x="471" y="180" fill="var(--muted, #6B6962)" font-size="12.5" text-anchor="end">458 marks</text>
+    <svg x="90" y="192" width="20" height="20" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 1.5H9L13 5.5V14.5H3Z" fill="var(--canvas, #F8F7F4)" stroke="var(--muted, #6B6962)" stroke-linejoin="round"/>
+      <path d="M9 1.5V5.5H13M5.5 8H10.5M5.5 10.5H9" stroke="var(--muted, #6B6962)" stroke-linejoin="round"/>
+    </svg>
+    <path d="M128 197V193H136L139 196H149V209H128Z" fill="#A3763A" fill-opacity="0.22" stroke="#A3763A" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M165 197V193H173L176 196H186V209H165Z" fill="#A3763A" fill-opacity="0.16" stroke="#A3763A" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M165 209L168 199H189L186 209Z" fill="#A3763A" fill-opacity="0.4" stroke="#A3763A" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M211 192V212" stroke="var(--line, #DDDBD4)"/>
+    <rect x="233" y="190" width="38" height="24" rx="3" fill="#7CA86B" fill-opacity="0.16"/>
+    <text x="252" y="207" fill="var(--ink, #262522)" font-family="var(--mono, 'Maple Mono CN', 'Plex Mono', monospace)" font-size="13" text-anchor="middle">py</text>
+    <path d="M234 213H270" stroke="#7CA86B"/>
+    <rect x="283" y="190" width="38" height="24" rx="3" fill="#6DA9DC" fill-opacity="0.16"/>
+    <text x="302" y="207" fill="var(--ink, #262522)" font-family="var(--mono, 'Maple Mono CN', 'Plex Mono', monospace)" font-size="13" text-anchor="middle">ts</text>
+    <path d="M284 213H320" stroke="#6DA9DC"/>
+    <rect x="333" y="190" width="38" height="24" rx="3" fill="#D97C7E" fill-opacity="0.16"/>
+    <text x="352" y="207" fill="var(--ink, #262522)" font-family="var(--mono, 'Maple Mono CN', 'Plex Mono', monospace)" font-size="13" text-anchor="middle">md</text>
+    <path d="M334 213H370" stroke="#D97C7E"/>
+  </g>
+
+  <g class="craft-layer" data-depth="3" transform="translate(0 26)">
+    <rect x="38" y="346" width="428" height="4" rx="2" fill="url(#cl-shadow)"/>
+    <rect x="34" y="226" width="432" height="120" rx="3" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)" stroke-width="1.2"/>
+    <path d="M58 244H74" stroke="var(--accent, #AE4D2D)" stroke-width="1.5"/>
+    <text x="85" y="248" fill="var(--muted, #6B6962)" font-size="12.5" font-weight="600" letter-spacing="0.7">04 · CHAT &amp; CJK FONTS</text>
+    <text x="443" y="248" fill="var(--muted, #6B6962)" font-size="12.5" text-anchor="end">OFL 1.1</text>
+    <text x="58" y="279" fill="var(--ink, #262522)" font-family="var(--display, 'WenKai Paper', Georgia, serif)" font-size="25">Midnight bug, fixed <tspan font-size="21">· 跨午夜修复</tspan></text>
+    <rect x="58" y="291" width="98" height="23" rx="4" fill="#D97757" fill-opacity="0.16"/>
+    <text x="69" y="307" fill="var(--ink, #262522)" font-family="var(--mono, 'Maple Mono CN', 'Plex Mono', monospace)" font-size="12.5">paper.md</text>
+    <path d="M169 303H297M306 303H360M58 325H166" stroke="var(--muted, #6B6962)" stroke-opacity="0.35" stroke-width="1.5"/>
+    <text x="187" y="329" fill="var(--link, #295E90)" font-size="13">Read the source</text>
+    <path d="M187 332H281M291 323H299M295 319L299 323L295 327" stroke="var(--link, #295E90)" stroke-width="1" stroke-linejoin="round"/>
+  </g>
+</svg>

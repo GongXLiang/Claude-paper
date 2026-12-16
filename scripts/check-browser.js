@@ -2,92 +2,181 @@
   const results=[];
   const check=(ok,label)=>{if(!ok)throw new Error(label);results.push(label);};
   const waitFor=async(test,label)=>{const until=Date.now()+16000;while(!test()){if(Date.now()>until)throw new Error('Timed out: '+label);await new Promise(r=>setTimeout(r,20));}};
-  const stage=document.querySelector('#scene-panel');
-  const ready=(scene,mode)=>waitFor(()=>stage.dataset.scene===scene&&stage.dataset.mode===mode&&stage.getAttribute('aria-busy')==='false',`${scene}/${mode}`);
-  const zh=document.documentElement.lang==='zh-CN';
-  check(document.title===(zh?'Claude Paper — 一张纸，两种光':'Claude Paper — One paper, two lights'),'localized title');
-  check(document.querySelector('[data-copy-command]').textContent===(zh?'复制':'Copy'),'localized controls');
-  for(const tab of document.querySelectorAll('.scene-tabs [data-scene]')) {
-    for(const mode of ['light','dark']) {
-      tab.click();document.querySelector(`[data-mode=${mode}]`).click();await ready(tab.dataset.scene,mode);
-      const shot=document.querySelector('#scene-image');await shot.decode();
-      const file=tab.dataset.file+(tab.dataset.paired==='true'?'':'-'+mode)+'.png';
-      check(shot.src.endsWith('/'+file),`${tab.dataset.scene}/${mode} asset`);
-      check(document.documentElement.dataset.theme===mode,`${tab.dataset.scene}/${mode} theme`);
-      check(shot.alt.includes(tab.dataset.caption),`${tab.dataset.scene}/${mode} translated caption`);
-      if(tab.dataset.large==='true') {
-        check(document.querySelector('#scene-link').href.endsWith('-large.png'),`${mode} native lightbox source`);
-        const raw=new Image();raw.src=shot.currentSrc;await raw.decode();
-        check(raw.naturalWidth>=Math.min(2880,shot.getBoundingClientRect().width*devicePixelRatio),`${mode} native pixel density`);
-      } else check(!shot.hasAttribute('srcset'),'nonlarge scene clears high-density sources');
+  const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  const key = (el,key) => el.dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+  const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
+  const root = document.documentElement, stage = $('#scene-panel'), plate = $('.plate');
+  const ready = scene => waitFor(() => stage.dataset.scene === scene && stage.ariaBusy === 'false' && !$('.plate-next'),scene);
+  const tabs = all('.plate-index button[data-scene]');
+  const zh = root.lang === 'zh-CN', mobile = innerWidth <= 700;
+  const theme = mode => $('.focus-mode button[data-mode=' + mode + ']').click();
+  const pair = [$('#scene-image'), $('#scene-image-night')];
+  const range = $('#crease-range');
+  const setRange = v => {range.value = v; range.dispatchEvent(new Event('input'));};
+  const crease = () => Number(getComputedStyle(plate).getPropertyValue('--crease'));
+  check(document.title === (zh ? 'Claude Paper — 一张纸，两种光' : 'Claude Paper — One paper, two lights'), 'localized title');
+  check($('[data-copy-command]').textContent === (zh ? '复制' : 'Copy'), 'localized controls');
+  theme('light');
+  plate.scrollIntoView({behavior:'instant',block:'center'});
+  for (const tab of tabs) {
+    tab.click();
+    await ready(tab.dataset.scene);
+    for (const [i,side] of ['light','dark'].entries()) {
+      const img = pair[i], file = tab.dataset.file + '-' + side;
+      await img.decode();
+      check(img.src.endsWith('/' + file + '.png') && img.parentElement.href.endsWith('/' + file + '-large.png'), file + ' pair');
+      const raw = new Image();
+      raw.src = img.currentSrc;
+      await raw.decode();
+      check(raw.naturalWidth >= Math.min(2880, img.getBoundingClientRect().width * devicePixelRatio), file + ' native density');
+    }
+    check(root.dataset.theme === 'light' && stage.dataset.mode === 'light', 'tab preserves theme');
+    check(pair[0].alt.includes(tab.dataset.caption) && pair[0].alt.includes(stage.dataset.altSuffix) &&
+      pair[1].alt === '' && $('#scene-caption').textContent === tab.dataset.caption, 'translated caption and alt');
+  }
+  for (let i=0; i<9; i++) $('#nav-theme-toggle').click();
+  await sleep(400);
+  check(all('.plate img').length === 2 && root.dataset.theme === 'dark' && crease() === (mobile ? 50 : 44), 'theme burst and rest value');
+  await waitFor(() => $('#focus-image').src.endsWith('cover-scene-large.png'), 'focus image follows theme');
+  for (let i=0; i<10; i++) {
+    tabs[i%5].click();
+    await sleep(35);
+    check(all('.plate img').length <= 4, 'bounded layers');
+  }
+  await ready('files');
+  check(all('.plate img').length === 2 && !$('.showcase.scroll-enabled'), 'manual gallery settles');
+  setRange(72);
+  check(plate.style.getPropertyValue('--crease') === '72' && range.getAttribute('aria-valuetext').includes('72') &&
+    $('[data-enlarge]').href.endsWith('files-light-large.png'), 'crease follows range');
+  check($('#scene-link-night').tabIndex === -1 && !$('#scene-link').inert, 'night link is pointer-only');
+  $('#tab-chat').click();
+  await ready('chat');
+  check(new URL(location.href).searchParams.get('scene') === 'chat', 'explicit chat in URL');
+  $('#tab-chat').focus({preventScroll:true});
+  key($('#tab-chat'),'End');
+  await ready('files');
+  check(document.activeElement.id === 'tab-files', 'keyboard tabs');
+  theme('dark');
+  const url = new URL($('[data-language-link]').href);
+  check(url.searchParams.get('scene') === 'files' && url.searchParams.get('theme') === 'dark' &&
+    url.pathname.endsWith(zh ? 'index.html' : 'zh-CN.html'), 'language destination and query');
+
+  const dialog = $('#lightbox'), preview = $('#lightbox img');
+  const close = async anchor => {
+    $('#close-lightbox').click();
+    await waitFor(() => !dialog.open && document.activeElement === anchor, 'restore focus');
+  };
+  const night = $('#scene-link-night');
+  const rect = plate.getBoundingClientRect();
+  const hit = document.elementFromPoint(rect.left + rect.width * .9, rect.top + rect.height * .5);
+  check(hit?.closest('a') === night, 'right side hit test');
+  hit.click();
+  await waitFor(() => dialog.open && preview.src.endsWith('files-dark-large.png'), 'night lightbox');
+  if (mobile) {
+    check(preview.getBoundingClientRect().width > innerWidth*2,'mobile detail');
+    $('#zoom-preview').click();
+    check(preview.getBoundingClientRect().width <= innerWidth,'fit entire image');
+  }
+  check(preview.alt === pair[0].alt && !$('#previous-preview').hidden, 'localized lightbox');
+  key(dialog,'ArrowRight');
+  await ready('chat');
+  await waitFor(() => preview.src.endsWith('chat-dark-large.png'), 'night paging');
+  $('#previous-preview').click();
+  await ready('files');
+  await waitFor(() => preview.src.endsWith('files-dark-large.png'), 'reverse paging');
+  await close(night);
+  for (const [anchor,side] of [[$('#scene-link'),'light'],[$('[data-enlarge]'),'dark']]) {
+    setRange(50);
+    anchor.focus({preventScroll:true});
+    anchor.click();
+    await waitFor(() => dialog.open && preview.src.endsWith('files-' + side + '-large.png'), 'lightbox ' + side);
+    await close(anchor);
+  }
+  for (const swatch of all('.palette>span')) {
+    const gap = swatch.querySelector('.swatch-label').getBoundingClientRect().left - swatch.querySelector('i').getBoundingClientRect().right;
+    check(gap >= 0 && gap <= 10, 'swatch gap');
+  }
+  $('#scope').open = true;
+  check(all('#scope tbody tr').length === 7 && root.scrollWidth <= innerWidth, 'scope table fits');
+  $('#scope').open = false;
+  for (const [filter,count] of [['unique',49],['multi',95],['all',144]]) {
+    $('[data-style-filter=' + filter + ']').click();
+    check(all('.style-card:not([hidden])').length === count, filter + ' families');
+  }
+  const summary = $('.style-card summary'), row = $('.style-row'), list = $('.style-pills');
+  summary.parentElement.open = true;
+  for (const size of [16,20]) {
+    $('[data-icon-size="' + size + '"]').click();
+    for (const selector of ['.style-row>svg','.style-pill>svg']) {
+      check(getComputedStyle($(selector)).width === size + 'px', selector + ' at ' + size);
     }
   }
-  document.querySelector('#tab-chat').click();await ready('chat','dark');
-  for(let i=0;i<10;i++)document.querySelector(`[data-mode=${i%2?'light':'dark'}]`).click();
-  await ready('chat','light');await new Promise(r=>setTimeout(r,320));
-  check(document.querySelectorAll('#scene-link img').length===1,'rapid mode switches clean up layers');
-  const tabs=[...document.querySelectorAll('.scene-tabs [data-scene]')];
-  for(let i=0;i<10;i++)tabs[i%tabs.length].click();
-  await ready(tabs[9%tabs.length].dataset.scene,'light');
-  check(document.querySelectorAll('#scene-link img').length<=3,'rapid scene switching bounds layers');
-  const compare=document.querySelector('#compare-toggle'), overlay=document.querySelector('#comparison');
-  compare.click();await waitFor(()=>!overlay.hidden,'comparison visible');
-  check(overlay.querySelector('img').src.endsWith('files-dark.png'),'comparison matches current file scene');
-  check(!document.querySelector('.showcase.scroll-enabled'),'manual preview releases pinned scrolling');
-  const range=overlay.querySelector('input');
-  range.value=72;range.dispatchEvent(new Event('input'));
-  check(overlay.style.getPropertyValue('--split')==='72%','comparison range moves the split');
-  const size=document.querySelector('#icon-size');
-  size.value='16';size.dispatchEvent(new Event('change'));
-  check(getComputedStyle(document.querySelector('.specimen>svg')).width==='16px','actual-size icon switch');
-  size.value='20';size.dispatchEvent(new Event('change'));
-  for(const swatch of document.querySelectorAll('.palette>span')) {
-    const color=swatch.querySelector('i').getBoundingClientRect(),label=swatch.querySelector('.swatch-label').getBoundingClientRect();
-    check(label.left-color.right>=0&&label.left-color.right<=10,'swatch and label stay together');
+  const toggle = $('#loupe-toggle'), lens = $('#loupe'), live = $('#announcer');
+  const dock = matchMedia('(hover: none), (max-width: 700px)').matches;
+  toggle.click();
+  check(toggle.ariaPressed === 'true' && lens.dataset.layout === (dock ? 'dock' : 'float'), 'enable loupe');
+  await sleep(100);
+  summary.scrollIntoView({behavior:'instant', block:'center'});
+  await sleep(100);
+  if (dock) summary.focus({preventScroll:true});
+  else row.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));
+  await waitFor(() => live.textContent.includes(row.dataset.k), 'loupe announcement');
+  check(lens.dataset.state === 'shown' && $('.loupe-specimen svg').getAttribute('width') === (dock ? '56' : '64'), 'loupe specimen');
+  check(all('.lt-tile svg').length === 4 && $('.loupe-pattern').textContent === row.dataset.k, 'loupe contents');
+  if (dock) {
+    const b = lens.getBoundingClientRect();
+    check(b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight && root.scrollWidth <= innerWidth,'visible dock');
   }
-  document.querySelector('#tab-chat').click();await ready('chat','light');
-  check(new URL(location.href).searchParams.get('scene')==='chat','returning to chat updates URL');
-  check(overlay.hidden&&!document.querySelector('#scene-link').inert,'changing scenes restores normal preview');
-  const tab=document.querySelector('#tab-chat');tab.focus();tab.dispatchEvent(new KeyboardEvent('keydown',{key:'End',bubbles:true}));
-  await ready('files','light');check(document.activeElement.id==='tab-files','keyboard tabs');
-  document.querySelector('[data-mode=dark]').click();document.querySelector('#tab-files').click();await ready('files','dark');
-  const url=new URL(document.querySelector('[data-language-link]').href);
-  check(url.searchParams.get('scene')==='files'&&url.searchParams.get('theme')==='dark','language link preserves state');
-  check(url.pathname.endsWith(zh?'index.html':'zh-CN.html'),'language destination');
-  const details=document.querySelector('#scope');details.open=true;
-  check(details.querySelectorAll('tbody tr').length===7,'theme scope table');
-  check(document.documentElement.scrollWidth<=innerWidth,'no horizontal page overflow');details.open=false;
-  const imageLink=document.querySelector('#scene-link');imageLink.focus();imageLink.click();
-  const dialog=document.querySelector('#lightbox');check(dialog.open,'lightbox opens');
-  if(innerWidth<=700){
-    const img=dialog.querySelector('img');
-    check(img.getBoundingClientRect().width>innerWidth*2,'mobile opens on a readable detail');
-    document.querySelector('#zoom-preview').click();
-    check(img.getBoundingClientRect().width<=innerWidth,'fit restores the complete screenshot');
-  }
-  check(dialog.querySelector('img').alt===document.querySelector('#scene-image').alt,'lightbox localized alt');
-  dialog.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));await ready('chat','dark');
-  await waitFor(()=>dialog.querySelector('p').textContent.includes(document.querySelector('#tab-chat').dataset.caption),'lightbox page label');
-  check(!document.querySelector('#previous-preview').hidden,'stage lightbox supports paging');
-  document.querySelector('#close-lightbox').click();await waitFor(()=>!dialog.open,'lightbox exit');
-  check(document.activeElement===imageLink,'lightbox restores focus');
-  const button=document.querySelector('[data-copy-command]'),original=navigator.clipboard.writeText;
+  const pill = all('.style-pill').find(p => p.dataset.k !== row.dataset.k);
+  pill.click();
+  check($('.loupe-pattern').textContent === pill.dataset.k && pill.classList.contains('is-pinned'),'pin pill');
+  key(document,'Escape');
+  check(lens.dataset.state === 'hidden' && !$('.is-pinned'), 'escape loupe');
+  if (toggle.ariaPressed === 'false') toggle.click();
+  summary.focus({preventScroll:true});
+  check(lens.dataset.state === 'shown', 'summary focus');
+  key(summary,'ArrowDown');
+  check(document.activeElement === list && list.getAttribute('aria-activedescendant') === list.firstElementChild.id, 'listbox focus');
+  key(list,'End');
+  check(list.lastElementChild.ariaSelected === 'true', 'listbox selection');
+  key(list,'Escape');
+  check(!list.hasAttribute('aria-activedescendant') && lens.dataset.state === 'hidden', 'clear active option');
+  if (toggle.ariaPressed === 'true') toggle.click();
+  summary.parentElement.open = false;
+  const button = $('[data-copy-command]'), original = navigator.clipboard.writeText;
   try {
-    navigator.clipboard.writeText=async()=>{};button.click();await new Promise(r=>setTimeout(r,25));
+    navigator.clipboard.writeText=async()=>{};button.click(); await sleep(25);
     check(button.textContent===button.dataset.copiedShort,'copy success shown in place');
-    check(!document.querySelector('#status').classList.contains('is-error'),'no success toast');
-    navigator.clipboard.writeText=async()=>{throw new Error('simulated denial')};button.click();await new Promise(r=>setTimeout(r,25));
-    check(document.querySelector('#status').textContent===button.dataset.copyError,'copy failure explained');
+    check($('#status').textContent===button.dataset.copied&&!$('#status').classList.contains('is-error'),'copy success toast');
+    navigator.clipboard.writeText=async()=>{throw new Error('simulated denial')};button.click(); await sleep(25);
+    check(document.querySelector('#status').textContent===button.dataset.copyError&&$('#status').classList.contains('is-error'),'copy failure explained');
   } finally {navigator.clipboard.writeText=original;}
   const stats=document.querySelector('[data-install-stats]');
   await waitFor(()=>!stats.hidden,'statistics');check(/^\d/.test(stats.querySelector('[data-install-count]').textContent)&&!!stats.querySelector('time').dateTime,'official install count has date');
-  // A broken target must preserve the rendered image and recover the controls.
-  const badTab=tabs.find(t=>t.dataset.scene==='editor'),originalFile=badTab.dataset.file;
-  const oldImage=document.querySelector('#scene-image').src;
-  badTab.dataset.file='missing-preview-test';badTab.click();
-  await waitFor(()=>stage.getAttribute('aria-busy')==='false','missing image fallback');
-  check(document.querySelector('#scene-image').src===oldImage,'missing image retains visible content');badTab.dataset.file=originalFile;
-  check(document.querySelector('#status').classList.contains('is-error'),'missing image feedback');
-  window.scrollTo(0,0);
+
+  // Reject exactly one side without generating network errors in the browser console.
+  const originalDecode = HTMLImageElement.prototype.decode;
+  const old = pair.map(img => img.src);
+  try {
+    for (const side of ['light','dark']) {
+      let failed = false;
+      HTMLImageElement.prototype.decode = function() {
+        if (this.src.endsWith('editor-' + side + '.png')) {
+          failed = true;
+          return Promise.reject(Error('Simulated missing image'));
+        }
+        return originalDecode.call(this);
+      };
+      $('#tab-editor').click();
+      await waitFor(() => failed && stage.ariaBusy === 'false','failed ' + side);
+      check(pair.every((img,i) => img.src === old[i]) && stage.dataset.scene === 'files' &&
+        $('#tab-files').ariaSelected === 'true' && stage.classList.contains('load-error') &&
+        $('#status').classList.contains('is-error') && $('#status').textContent === stage.dataset.loadError, side + ' error feedback');
+    }
+  } finally {HTMLImageElement.prototype.decode = originalDecode;}
+  $('#tab-chat').click();
+  await ready('chat');
+  check(!stage.classList.contains('load-error') && root.scrollWidth <= innerWidth,'recovery and no overflow');
+  window.scrollTo({top:0,behavior:'instant'});
   return {language:document.documentElement.lang,width:innerWidth,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches,checks:results.length,results};
 })()
