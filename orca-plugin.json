@@ -3,7 +3,7 @@
   "id": "claude-paper",
   "name": "Claude Paper Theme",
   "version": "0.7.1",
-  "description": "Claude-inspired light and dark colors for Orca Chat and agent terminals, with 455 distinct file icons, honey-kraft folders, and optional WenKai Paper, IBM Plex Sans, Maple Mono CN & IBM Plex Mono fonts.",
+  "description": "Warm Paper & Warm Night themes (solid + optional paper grain), 455 original file icons, and 4 bundled OFL fonts for Orca. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"
   },
@@ -16,9 +16,19 @@
         "path": "themes/light.json"
       },
       {
+        "id": "claude-paper-light-paper",
+        "title": "Claude Paper · 暖纸（纸纹）",
+        "path": "themes/light-paper.json"
+      },
+      {
         "id": "claude-paper-dark",
         "title": "Claude Paper · 暖夜",
         "path": "themes/dark.json"
+      },
+      {
+        "id": "claude-paper-dark-paper",
+        "title": "Claude Paper · 暖夜（纸纹）",
+        "path": "themes/dark-paper.json"
       }
     ],
     "terminalThemes": [
@@ -149,41 +159,41 @@
     "url": "https://github.com/GongXLiang",
     "name": "GongXLiang"
   },
-  "homepage": "https://GongXLiang.github.io/Claude-paper/",
+  "homepage": "https://gongxliang.github.io/Claude-paper/",
   "cover": {
     "path": "docs/assets/cover.png",
-    "alt": "Claude Paper: Warm Night Orca workspace with Claude Code CLI, Antigravity Chat, changed-files card, Paper Fold 2 icons, and core swatches."
+    "alt": "Claude Paper Folded Light cover: Warm Paper and Warm Night split diagonally across Orca Chat and code, with eight core swatches."
   },
   "screenshots": [
     {
       "path": "docs/assets/chat-light.png",
-      "alt": "Complete native Orca: public Chat response, composer, code and file tree in Warm Paper.",
-      "caption": "暖纸 · Chat 与代码 / Chat & code"
+      "alt": "Complete native Orca 1.4.310 workspace in Warm Paper: JS editor, native Chat with file links and inline code, and Explorer.",
+      "caption": "暖纸 · 对话与分屏工作区 / Warm Paper · Chat & split"
     },
     {
-      "path": "docs/assets/agents-dark.png",
-      "alt": "Complete native Orca: real Claude Code and Codex sessions reviewing the same public task side by side.",
-      "caption": "暖夜 · 双智能体同屏 / Agents together"
+      "path": "docs/assets/chat-dark.png",
+      "alt": "Complete native Orca 1.4.310 workspace in Warm Night: capsule tabs, JS editor, native Chat, and Paper Fold file icons.",
+      "caption": "暖夜 · 对话与分屏工作区 / Warm Night · Chat & split"
     },
     {
       "path": "docs/assets/icons.png",
-      "alt": "Light/dark Paper Fold comparison: 36 file types and honey-kraft folders, closed and open. Rendered SVG specimens, not an Orca screenshot.",
-      "caption": "图标明暗对照 · 36 种示例 / Icons in light & dark"
-    },
-    {
-      "path": "docs/assets/diff-dark.png",
-      "alt": "Complete native Orca: a public input-validation change and its tests in the native diff view.",
-      "caption": "暖夜 · 原生差异审阅 / Diff review"
-    },
-    {
-      "path": "docs/assets/editor-light.png",
-      "alt": "Complete native Orca: JavaScript tests in the editor and current file icons.",
-      "caption": "暖纸 · 原生编辑器 / Editor"
+      "alt": "Light/dark Paper Fold specimen sheet: 36 file icons across 144 families with closed and open honey-kraft folders (rendered SVGs).",
+      "caption": "纸折图标 · 455 枚文件标明暗对照 / Paper Fold · Icons"
     },
     {
       "path": "docs/assets/files-dark.png",
-      "alt": "Warm Night in Orca: a Markdown preview beside the file tree, with honey-kraft folders shown open and closed.",
-      "caption": "暖夜 · 文件与文档 / Files & documents"
+      "alt": "Warm Night in Orca: rendered Markdown preview beside the file tree, with honey-kraft folders shown open and closed.",
+      "caption": "暖夜 · 文档与文件树 / Warm Night · Files & Markdown"
+    },
+    {
+      "path": "docs/assets/diff-dark.png",
+      "alt": "Complete native Orca 1.4.310 diff review in Warm Night showing public date-kit changes alongside Source Control.",
+      "caption": "暖夜 · 原生差异审阅 / Warm Night · Diff review"
+    },
+    {
+      "path": "docs/assets/agents-dark.png",
+      "alt": "Complete native Orca: real Claude Code and Codex CLI sessions reviewing the same public task side by side.",
+      "caption": "暖夜 · Claude Code 与 Codex 同屏 / Agents split"
     }
   ],
   "icon": "docs/assets/icon.png"

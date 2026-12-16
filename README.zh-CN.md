@@ -29,6 +29,8 @@ orca plugin install GongXLiang/Claude-paper --json
 
 安装完成后，打开「设置 → 外观」依次选好即可：浅色主题与浅色终端选 `Claude Paper · 暖纸`，深色主题与深色终端选 `Claude Paper · 暖夜`，文件图标选 `Claude Paper · 纸折图标`。因为 Orca 不会自动改动你原本的字体配置，界面字体需要手动切到 `WenKai Paper` 或 `IBM Plex Sans`，终端与编辑器字体选 `Maple Mono CN` 或 `IBM Plex Mono`。
 
+暖纸和暖夜默认使用纯色背景；建议将**左侧边栏外观**保持为**默认**（若改为「色调」，Orca 宿主混色会让浅色侧栏偏灰）。想看纸张纹理与淡金竹叶点缀，可选 `Claude Paper · 暖纸（纸纹）`（细密横条竹帘宣纸 + 淡香槟金竹叶，图层透明度 `1.0`）或 `Claude Paper · 暖夜（纸纹）`（丝绒楮皮棉纤维 + 乌金描金竹叶，协调深墨炭 `#1B1A18` 侧栏 / `#201F1D` 主面板，图层透明度 `1.0`），再将**背景透明度**调至 `0.75–0.80` 甜点区间，对话与终端就能呈现接近一致的均衡纸纹质感（Orca 原生对话最低会保持 `0.80` 不透明度，继续降到 `0.20–0.70` 主要增强终端纹理浓度）。侧栏、编辑器、卡片与输入框仍保持不透明。
+
 如果想保留截图里那套独立的暖纸对话配色，保持「匹配终端外观」关闭即可；偏爱聊天区域直接跟随终端底色时，再按需打开。
 
 ## 界面预览
@@ -67,7 +69,7 @@ orca plugin install GongXLiang/Claude-paper --json
 
 ## 字体与终端适配
 
-插件内置四组开源字体，均采用 SIL OFL 1.1 协议，生僻字会自动回退到系统字体。界面字体推荐 `WenKai Paper`，它基于霞鹜文楷 Lite 裁剪而成，保留了 3,759 个常用简体汉字，也同时附带 `IBM Plex Sans` 供偏爱无衬线风格的用户切换。代码与终端字体推荐 `Maple Mono CN`，支持中英 2:1 等宽对齐和编程连字，另附 `IBM Plex Mono` 可选。完整的子集说明、校验值与许可原文见 [fonts/README.md](fonts/README.md)。
+插件内置四组开源字体，均采用 SIL OFL 1.1 协议，生僻字会自动回退到系统字体。界面字体推荐 `WenKai Paper`，它裁剪自霞鹜文楷 GB（LXGW WenKai GB v1.530），收录 6,765 个汉字，覆盖 GB2312 一、二级汉字、《通用规范汉字表》一级字和项目用字。另附 `IBM Plex Sans` 供偏爱无衬线风格的用户切换。代码与终端字体推荐 `Maple Mono CN`（v7.9，收录 3,764 个汉字），支持中英 2:1 等宽对齐和编程连字，另附 `IBM Plex Mono` 可选。完整的子集说明、校验值与许可原文见 [fonts/README.md](fonts/README.md)。
 
 在终端配合方面，使用 Claude Code 时可以在 Orca 外观设置中开启「Match Claude Code to Terminal Theme」，让它同步跟随终端色板。如果使用 Codex CLI，可以按 [extras/codex/README.md](extras/codex/README.md) 安装配套语法主题，再通过 `/theme` 手动选择 `claude-paper-light` 或 `claude-paper-dark`。
 
@@ -75,7 +77,8 @@ orca plugin install GongXLiang/Claude-paper --json
 
 | 范围 | 说明 |
 | --- | --- |
-| 应用、对话、编辑器与差异 | 79 项 Orca 配色令牌与 19 组编辑器语法高亮规则 |
+| 应用、对话、编辑器与差异 | 79 项 Orca 配色令牌，适配 Orca 1.4.310+ 的 E′ 胶囊标签与圆角分屏卡片，可选棉纸纹理 |
+| 代码高亮 | 26 组编辑器语法高亮规则，细分 JS、TS、JSX、TSX 和 JSON 语法 |
 | 文件与文件夹图标 | 455 枚文件图标、中性默认图标与统一开合文件夹，共 458 条映射 |
 | 终端色板 | 背景、前景、光标、选区与 16 色 ANSI 色板 |
 | 内置字体 | `WenKai Paper`、`IBM Plex Sans`、`Maple Mono CN`、`IBM Plex Mono` |
@@ -85,7 +88,7 @@ orca plugin install GongXLiang/Claude-paper --json
 
 [更新日志](CHANGELOG.md) · [维护说明](DEVELOPMENT.md) · [设计记录](DESIGN.md) · [截图说明](docs/MEDIA.md) · [历史版本](https://github.com/GongXLiang/Claude-paper/releases)
 
-- 字体来源：`WenKai Paper` 裁剪自落霞孤鹜（LXGW）的开源字体 [LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite)，其上游基于 [Klee](https://github.com/fontworks-fonts/Klee)；`Maple Mono CN` 来自 subframe7536 的 [maple-font](https://github.com/subframe7536/maple-font)；`IBM Plex Sans` 与 `IBM Plex Mono` 来自 [IBM Plex](https://github.com/IBM/plex)，均遵循 SIL OFL 1.1 协议。
+- 字体来源：`WenKai Paper` 裁剪自落霞孤鹜（LXGW）的开源字体 [LXGW WenKai GB](https://github.com/lxgw/LxgwWenkaiGB)，其上游基于 [Klee](https://github.com/fontworks-fonts/Klee)；`Maple Mono CN` 来自 subframe7536 的 [maple-font](https://github.com/subframe7536/maple-font)；`IBM Plex Sans` 与 `IBM Plex Mono` 来自 [IBM Plex](https://github.com/IBM/plex)，均遵循 SIL OFL 1.1 协议。
 - 配色参考：早期明暗层次与令牌整理参考了社区项目 [open-claude-ui](https://github.com/Caho1/open-claude-ui)。
 - 展示网页与图标：在线展示页使用 GSAP 与 ScrollTrigger，许可说明见 [docs/vendor/NOTICE.txt](docs/vendor/NOTICE.txt)；折纸虎鲸标识来源见 [docs/IDENTITY.md](docs/IDENTITY.md)。
 

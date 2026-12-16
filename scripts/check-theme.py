@@ -1,7 +1,29 @@
-"""Check shipped theme contrast and the safety/completeness of icon assets."""
+"""Check shipped theme contrast, syntax/tab rules, optional paper-grain variants and icon assets."""
 from pathlib import Path
-import json,re,xml.etree.ElementTree as ET
+import json,re,struct,zlib,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
+HEX6=re.compile(r'#[0-9A-Fa-f]{6}')
+FONT_STYLE=re.compile(r'(?:(?:italic|bold|underline|strikethrough)(?: (?:italic|bold|underline|strikethrough))*)?')
+PNG_SIGNATURE=b'\x89PNG\r\n\x1a\n'
+METADATA_CHUNKS={b'tEXt',b'zTXt',b'iTXt',b'eXIf',b'acTL'}
+def load_theme(name):
+    data=(ROOT/'themes'/name).read_bytes();assert len(data)<=16384,(name,len(data))
+    return json.loads(data.decode('utf-8'))
+def check_png(rel):
+    """Static, metadata-free PNG inside themes/: valid chunks/CRCs, 640..4096 px, at most 2 MiB."""
+    path=(ROOT/rel).resolve()
+    assert rel.startswith('themes/') and '..' not in rel and path.is_relative_to(ROOT/'themes') and path.is_file(),rel
+    data=path.read_bytes();assert data[:8]==PNG_SIGNATURE and len(data)<=2*1024*1024,(rel,len(data))
+    pos,kinds=8,[]
+    while pos<len(data):
+        length,kind=struct.unpack('>I4s',data[pos:pos+8]);body=data[pos+8:pos+8+length]
+        assert len(body)==length and data[pos+8+length:pos+12+length]==struct.pack('>I',zlib.crc32(kind+body)),(rel,kind)
+        kinds.append(kind);pos+=12+length
+    assert kinds[0]==b'IHDR' and kinds[-1]==b'IEND' and kinds.count(b'IHDR')==kinds.count(b'IEND')==1,(rel,kinds)
+    assert not METADATA_CHUNKS.intersection(kinds),(rel,'metadata/animation chunk',kinds)
+    width,height=struct.unpack('>II',data[16:24])
+    assert 640<=width<=4096 and 640<=height<=4096,(rel,width,height)
+    return width,height,len(data)
 def parse_color(value):
     value=value.strip()
     if value.startswith('#'):
@@ -22,22 +44,75 @@ def lum(value):
     return sum(w*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for c,w in zip(rgb,(.2126,.7152,.0722)))
 def contrast(a,b):
     a,b=sorted((lum(a),lum(b)));return (b+.05)/(a+.05)
-for mode in ('light','dark'):
-    theme=json.loads((ROOT/f'themes/{mode}.json').read_text(encoding='utf-8'))
-    t=theme['tokens'];assert len(t)==79
-    chat='#F8F7F4' if mode=='light' else '#2A2927'
+def check_palette(name,theme,mode,base_rules,base_tokens):
+    """Validate structural parity and WCAG >= 4.5 contrast for one theme (base or variant)."""
+    assert theme.get('schemaVersion')==1 and theme.get('base')==mode,(name,theme.get('schemaVersion'),theme.get('base'))
+    t=theme['tokens'];assert len(t)==79 and t.keys()==base_tokens.keys(),(name,len(t))
+    assert t['--sidebar']==t['--worktree-sidebar']==t['--tab-bar']==t['--tab-inactive'],(name,'sidebar/tab-bar frame mismatch')
+    chat=t['--editor-surface']
     pairs=[(t['--chat-bold-foreground'],b) for b in (chat,t['--chat-user-message'],t['--chat-code-block'])]
     pairs += [(t['--chat-muted-foreground'],b) for b in (chat,t['--chat-code-block'],t['--chat-inline-code'])]
     pairs += [(t['--chat-inline-code-foreground'],t['--chat-inline-code']),(t['--text-link'],t['--chat-inline-code']),(t['--chat-selection-foreground'],t['--chat-selection'])]
     pairs += [(t['--theme-accent-foreground'],t['--text-link']),(t['--text-link'],t['--editor-surface']),(t['--text-link'],chat),(t['--foreground'],t['--chat-code-block']),(t['--foreground'],composite(t['--editor-selection'],t['--editor-surface']))]
     assert t['--chat-inline-code-border']=='transparent' or parse_color(t['--chat-inline-code-border'])
-    for rule in theme['tokenColors']:
-        fg=rule['settings'].get('foreground')
-        if fg: pairs += [(fg,t['--editor-surface']),(fg,t['--chat-code-block'])]
+    theme_rules=theme['tokenColors']
+    assert len(theme_rules)==len(base_rules)==26,(name,len(theme_rules))
+    syntax=[]
+    for rule,base_rule in zip(theme_rules,base_rules):
+        assert rule['scope']==base_rule['scope'],(name,rule['scope'],base_rule['scope'])
+        assert rule['settings'].keys()==base_rule['settings'].keys(),(name,rule['scope'])
+        assert rule['settings'].get('fontStyle')==base_rule['settings'].get('fontStyle'),(name,rule['scope'])
+        scope,settings=rule['scope'],rule['settings']
+        assert isinstance(scope,list) and 1<=len(scope)<=64 and all(isinstance(s,str) and 1<=len(s)<=512 for s in scope),scope
+        assert settings and set(settings)<={'foreground','fontStyle'} and FONT_STYLE.fullmatch(settings.get('fontStyle','')),scope
+        fg=settings.get('foreground')
+        if fg:
+            assert HEX6.fullmatch(fg),(name,scope,fg)
+            syntax += [(fg,t['--editor-surface']),(fg,t['--chat-code-block'])]
+    # Orca 1.4.310 capsule tabs: sidebar, worktree-sidebar, tab-bar and tab-inactive form one continuous frame.
+    tabs=[(t['--tab-inactive-foreground'],t['--tab-bar']),(t['--tab-inactive-foreground'],t['--tab-inactive']),
+          (t['--tab-active-foreground'],t['--tab-active']),(t['--foreground'],t['--tab-bar'])]
+    diff_pairs=[(t['--diff-added'],b) for b in (t['--diff-added-background'],t['--diff-added-gutter'],t['--diff-added-emphasis'])]
+    diff_pairs += [(t['--diff-removed'],b) for b in (t['--diff-removed-background'],t['--diff-removed-gutter'],t['--diff-removed-emphasis'])]
+    diff_pairs += [(t['--foreground'],t['--diff-added-background']),(t['--foreground'],t['--diff-removed-background'])]
     terminal=json.loads((ROOT/f'themes/terminal-{mode}.json').read_text())['terminal']
-    pairs += [(terminal['cursorAccent'],terminal['cursor'])]
-    for fg,bg in pairs: assert contrast(fg,bg)>=4.5,(mode,fg,bg,contrast(fg,bg))
-    print(mode,'chat/cursor minimum contrast',round(min(contrast(*p) for p in pairs),2))
+    all_pairs=pairs+syntax+tabs+diff_pairs+[(terminal['cursorAccent'],terminal['cursor'])]
+    for fg,bg in all_pairs: assert contrast(fg,bg)>=4.5,(name,fg,bg,contrast(fg,bg))
+    low=lambda group:round(min(contrast(*p) for p in group),2)
+    print(name,'minimum contrast: all',low(all_pairs),'| syntax',low(syntax),'| tabs',low(tabs),'| diff',low(diff_pairs))
+    return [t['--sidebar'],t['--sidebar-accent'],t['--worktree-sidebar-active'],t['--editor-surface'],t['--tab-bar']]
+themes={mode:load_theme(f'{mode}.json') for mode in ('light','dark')}
+rules={mode:theme['tokenColors'] for mode,theme in themes.items()}
+assert len(rules['light'])==len(rules['dark'])==26,{mode:len(r) for mode,r in rules.items()}
+for light_rule,dark_rule in zip(rules['light'],rules['dark']):
+    assert light_rule['scope']==dark_rule['scope'],(light_rule['scope'],dark_rule['scope'])
+    assert light_rule['settings'].keys()==dark_rule['settings'].keys(),light_rule['scope']
+    assert light_rule['settings'].get('fontStyle')==dark_rule['settings'].get('fontStyle'),light_rule['scope']
+icon_surfaces=[]
+for mode,theme in themes.items():
+    assert 'background' not in theme,'Base themes stay solid colour; textures live in *-paper.json'
+    icon_surfaces += check_palette(mode,theme,mode,rules[mode],theme['tokens'])
+manifest=json.loads((ROOT/'orca-plugin.json').read_text(encoding='utf-8'))
+manifest_theme_paths={entry['path'] for entry in manifest['contributes']['themes']}
+assert {'themes/light.json','themes/dark.json'}<=manifest_theme_paths,manifest_theme_paths
+variant_slugs=sorted({p.stem.split('-',1)[1] for p in (ROOT/'themes').glob('light-*.json')}|{p.stem.split('-',1)[1] for p in (ROOT/'themes').glob('dark-*.json')})
+checked_themes={'themes/light.json','themes/dark.json'}
+for slug in variant_slugs:
+    pair=[mode for mode in ('light','dark') if (ROOT/f'themes/{mode}-{slug}.json').exists()]
+    assert pair==['light','dark'],(slug,'variants must ship as a light/dark pair')
+    for mode in pair:
+        rel=f'themes/{mode}-{slug}.json'
+        checked_themes.add(rel)
+        variant=load_theme(f'{mode}-{slug}.json');background=variant.get('background')
+        assert set(variant)<=set(themes[mode])|{'background'},(mode,slug,'unexpected keys',set(variant)-set(themes[mode]))
+        icon_surfaces += check_palette(f'{mode}-{slug}',variant,mode,rules[mode],themes[mode]['tokens'])
+        assert isinstance(background,dict) and set(background)<={'path','size','opacity','position'},background
+        opacity=background.get('opacity')
+        assert background.get('size') in ('cover','contain','tile') and type(opacity) in (int,float) and 0<opacity<=1,background
+        assert background.get('position','center') in ('center','top','bottom','left','right'),background
+        width,height,size=check_png(background['path'])
+        print(f'{mode}-{slug}:',background['path'],f'{width}x{height},',size,'bytes,',background['size'],'at opacity',opacity)
+assert manifest_theme_paths==checked_themes,(manifest_theme_paths,checked_themes)
 icons=json.loads((ROOT/'icons/theme.json').read_text())
 catalogue=json.loads((ROOT/'icons/catalogue.json').read_text())
 maps=[icons[k] for k in ('icons','fileNames','fileExtensions','folderNames','folderNamesExpanded')]
@@ -71,7 +146,7 @@ for key in ('py','ipynb','cpp','f90','js','json','yaml','yml','toml','docx','xls
     assert key in icons['fileExtensions'],key
 for key in ('.gitignore','.env','package.json','cargo.lock','uv.lock'):
     assert key in icons['fileNames'],key
-backgrounds=['#F1F0EC','#E6E4DF','#E3E1DB','#F8F7F4','#201F1D','#31302D','#353330','#2A2927']
+backgrounds=list(dict.fromkeys(['#F1F0EC','#E6E4DF','#E3E1DB','#F8F7F4','#201F1D','#31302D','#353330','#2A2927']+icon_surfaces))
 colors=['#A3763A','#817E77','#6D8190','#4D83B5','#6083A0','#2E88A7','#A97416','#578B46','#3C8B87','#996FA9','#C6605D','#C26540','#7F8332','#A07650','#BE5F8F','#7677C4']
 minimum=min(contrast(c,b) for c in colors for b in backgrounds)
 assert minimum>=3,(minimum)

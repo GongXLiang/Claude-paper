@@ -2,7 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-Two optional syntax themes share Claude Paper’s editor palette. They color fenced code and file diffs in Codex CLI. The terminal still controls its base palette; the CLI controls its layout, message styling and any hardcoded truecolor.
+Both optional `.tmTheme` files use the same 26 syntax rules as the Claude Paper editor palette. They color fenced code and file diffs in Codex CLI. The terminal still controls its base palette; the CLI controls its layout, message styling and any hardcoded truecolor.
+
+Codex CLI 0.177.4 embeds syntect 5.3.0, which supports `bold`, `italic` and `underline`. Its best-effort parser is expected to skip the `markup.strikethrough` rule because it uses `fontStyle: "strikethrough"`, leaving the other syntax colors intact.
 
 ## Install
 

@@ -36,11 +36,20 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword, storage, storage.type, storage.modifier, variable.language</string>
+			<string>keyword, storage, storage.type, storage.modifier, storage.type.function, storage.type.class, storage.type.interface, storage.type.type, storage.type.enum, storage.type.namespace, storage.type.function.arrow, variable.language</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
 				<string>#785288</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
+			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#A64728</string>
 			</dict>
 		</dict>
 		<dict>
@@ -63,6 +72,15 @@
 		</dict>
 		<dict>
 			<key>scope</key>
+			<string>constant.character.escape</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#226A58</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
 			<string>string.regexp, constant.regexp</string>
 			<key>settings</key>
 			<dict>
@@ -72,11 +90,20 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>constant.numeric, constant.language, constant.character, constant.other</string>
+			<string>constant.numeric, constant.character, constant.other</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
 				<string>#8F6012</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
+			<string>constant.language, constant.language.boolean, constant.language.null, constant.language.undefined</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#9B4A62</string>
 			</dict>
 		</dict>
 		<dict>
@@ -99,11 +126,38 @@
 		</dict>
 		<dict>
 			<key>scope</key>
+			<string>support.type.primitive</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#8F6012</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
+			<string>support.type.property-name, support.type.property-name.json</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#5E4B3C</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
 			<string>entity.name.tag</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
 				<string>#A64728</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
+			<string>entity.name.tag.component, support.class.component</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#256B6C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -182,6 +236,17 @@
 			<dict>
 				<key>fontStyle</key>
 				<string>italic</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>scope</key>
+			<string>markup.strikethrough</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#706D66</string>
+				<key>fontStyle</key>
+				<string>strikethrough</string>
 			</dict>
 		</dict>
 		<dict>
