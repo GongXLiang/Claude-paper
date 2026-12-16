@@ -5,13 +5,13 @@ Four optional font families distributed under **SIL Open Font License 1.1** (not
 ## Families & Credits / 字体族与作者致谢
 
 - **WenKai Paper** (Recommended interface font / 推荐界面字体):
-  - Derived by subsetting **LXGW WenKai Lite** (`v1.530`, `LXGWWenKaiLite-Regular.ttf` & `LXGWWenKaiLite-Medium.ttf`) by **LXGW (落霞孤鹜)** ([lxgw/LxgwWenKai-Lite](https://github.com/lxgw/LxgwWenKai-Lite)), based on **Klee** by **The Klee Project Authors** ([fontworks-fonts/Klee](https://github.com/fontworks-fonts/Klee)).
-  - To respect the SIL OFL 1.1 Reserved Font Name (`霞鹜` / `落霞孤鹜` / `LXGW`) for subsetted distributions and fit Orca's 2 MiB per-file WOFF2 limit (`924,620 B` Regular / `941,632 B` Bold), the OpenType name table uses the non-reserved name **WenKai Paper**, retaining all **3,759 Simplified Chinese characters** (100% of GB2312 Level-1 + repository chars), full Latin/punctuation/symbols, and full attribution in [OFL-LXGWWenKai.txt](OFL-LXGWWenKai.txt). Rare glyphs fall back smoothly to the system font.
+  - [LXGW WenKai GB v1.530](https://github.com/lxgw/LxgwWenkaiGB/releases/tag/v1.530) by **LXGW (落霞孤鹜)** adapts [Klee](https://github.com/fontworks-fonts/Klee) by **The Klee Project Authors** toward mainland China's G-source glyph forms. WenKai Paper uses `LXGWWenKaiGB-Regular.ttf` for Regular (400, `1,632,980 B`) and `LXGWWenKaiGB-Medium.ttf` for Bold (700, `1,661,168 B`). The subsets use a new family name to respect the [reserved font names](OFL-LXGWWenKai.txt).
+  - Both faces cover the same [6,765 Han characters](charset-wenkai.txt). They include all 6,763 GB2312 characters from levels 1 and 2, all 3,500 entries in [《通用规范汉字表》一级字表](https://github.com/jaywcjlove/table-of-general-standard-chinese-characters/blob/ea539bfb164946a7aa71048954ac2bd4833098e7/data/characters.txt), and the Han characters in the project documentation, manifest, site copy and examples. The two characters beyond GB2312 are 啰 and 瞭.
 - **IBM Plex Sans** (Optional clean sans-serif UI alternative / 可选现代无衬线界面字体):
   - Unmodified WOFF2 faces from [IBM/plex](https://github.com/IBM/plex/tree/48e8676114c04f29033b4b53da4ec579f8846297/packages/plex-sans), commit `48e8676114c04f29033b4b53da4ec579f8846297`, [OFL.txt](OFL.txt). Latin/Greek/Cyrillic; Chinese uses system fallback.
 - **Maple Mono CN** (Recommended terminal & editor font / 推荐终端与代码字体):
   - Derived from **Maple Mono** (`v7.9`) by **subframe7536** ([subframe7536/maple-font](https://github.com/subframe7536/maple-font)), [OFL-MapleMono.txt](OFL-MapleMono.txt).
-  - `MapleMonoCN-Regular.woff2` (`970,844 B`) and `MapleMonoCN-Bold.woff2` (`994,260 B`) retain all **3,759 Simplified Chinese characters** (2:1 CJK/Latin width alignment), rounded corners, and programming ligatures (`*` OpenType features). `MapleMono-Italic.woff2` and `MapleMono-BoldItalic.woff2` are unmodified upstream italic faces.
+  - `MapleMonoCN-Regular.woff2` (`971,436 B`) and `MapleMonoCN-Bold.woff2` (`995,448 B`) cover **3,764 Han characters** (2:1 CJK/Latin width alignment) and retain rounded corners and programming ligatures. `MapleMono-Italic.woff2` and `MapleMono-BoldItalic.woff2` are unmodified upstream italic faces.
 - **IBM Plex Mono** (Optional monospace alternative / 可选等宽字体):
   - Unmodified WOFF2 faces from [IBM/plex](https://github.com/IBM/plex/tree/48e8676114c04f29033b4b53da4ec579f8846297/packages/plex-mono), commit `48e8676114c04f29033b4b53da4ec579f8846297`, [OFL.txt](OFL.txt).
 
@@ -21,7 +21,14 @@ Orca does not allow plugins to overwrite existing user font settings automatical
 - **Interface font / 界面字体**: **WenKai Paper** (or **IBM Plex Sans**)
 - **Terminal & Editor font / 终端与编辑器字体**: **Maple Mono CN** (or **IBM Plex Mono**)
 
-Total bundled size across all 16 WOFF2 files: `4,603,020` bytes (`4.39 MiB`).
+The 16 bundled WOFF2 files total **6,032,696 bytes** (5.75 MiB).
+
+## Rebuilding / 重新生成
+
+Run [the font builder](../scripts/build-fonts.py) from the repository root with Python, fontTools and Brotli (this build used Python 3.13.13, fontTools 4.63.0 and Brotli 1.2.0).
+
+- `python scripts/build-fonts.py` verifies SHA-256 hashes of upstream inputs cached in `tmp/font-src/`, downloads missing inputs and rebuilds the four upright CJK faces, the WenKai character list and its OFL notice. Compare the printed checksums with the table below after rebuilding.
+- After regenerating both HTML pages, run `python scripts/build-fonts.py --site-only` to create three web subsets and `site-subsets.json` in `docs/assets/fonts/`. This offline step uses the bundled fonts, both pages and the two craft SVGs. The manifest records each file's actual Unicode coverage and its source coverage as inclusive ranges.
 
 ## SHA-256 Checksums
 
@@ -39,7 +46,7 @@ Total bundled size across all 16 WOFF2 files: `4,603,020` bytes (`4.39 MiB`).
 | `IBMPlexSans-SemiBold.woff2` | `f78048030eab62e860efa39a0df79e2e5581bf122eb95b9bc42c0b8a4988d205` | 67,060 |
 | `MapleMono-BoldItalic.woff2` | `7e6fab54d7a34886745e387ff8cc0f05c5a7c658883ba1954314dd5488ed7553` | 86,820 |
 | `MapleMono-Italic.woff2` | `6017607745733b64b023105ea593b5d0b9f7a98743694e79b6ab674210634e6d` | 84,096 |
-| `MapleMonoCN-Bold.woff2` | `38127a84f0da35b73f5b8c36bae7ea290b8df2040884e32ad8a920c11dc0d69d` | 994,260 |
-| `MapleMonoCN-Regular.woff2` | `6e16cfcdf3fefe20b37f3b4f1aa61b127af1cd89175bf6d31462529ce84482fa` | 970,844 |
-| `WenKaiPaper-Bold.woff2` | `e3d0ce59ed2f7500637b58cda597fdc311d7d47b27f8906fee9958aac0a1e5e8` | 941,632 |
-| `WenKaiPaper-Regular.woff2` | `3e194873c8555cd923912f97b59765ed30c0442fc8a9ad996083772a7617db6a` | 924,620 |
+| `MapleMonoCN-Bold.woff2` | `a6fe0b30af47e9318d4b81945d81273c6de87b1d1ec0349dc85fafd999365b31` | 995,448 |
+| `MapleMonoCN-Regular.woff2` | `4db01c6b087284b54745517dc6f81c6466de59cb3e010d5de33c3044f726a101` | 971,436 |
+| `WenKaiPaper-Bold.woff2` | `6e33a878b99c91d4ace6df87435b78e243c16de0ec5bd459e14960cfc7796567` | 1,661,168 |
+| `WenKaiPaper-Regular.woff2` | `5dee4246c9065ac54bff5ef1347a85de4365a6121438dcf5d047e469c0afc8ea` | 1,632,980 |
