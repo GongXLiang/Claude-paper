@@ -14,9 +14,9 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.pyx` | Cython | [SVG](../icons/files/extension-pyx.svg) |
 | `*.pxd` | Cython declaration | [SVG](../icons/files/extension-pxd.svg) |
 | `*.ipynb` | Jupyter notebook | [SVG](../icons/files/extension-ipynb.svg) |
-| `*.qmd` | Quarto | [SVG](../icons/files/extension-qmd.svg) |
 | `*.rmd` | R Markdown | [SVG](../icons/files/extension-rmd.svg) |
 | `*.jl` | Julia | [SVG](../icons/files/extension-jl.svg) |
+| `*.qmd` | Quarto | [SVG](../icons/files/extension-qmd.svg) |
 | `*.c` | C | [SVG](../icons/files/extension-c.svg) |
 | `*.h` | C header | [SVG](../icons/files/extension-h.svg) |
 | `*.cpp` | C++ | [SVG](../icons/files/extension-cpp.svg) |
@@ -24,9 +24,8 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.cc` | C++ cc | [SVG](../icons/files/extension-cc.svg) |
 | `*.cxx` | C++ cxx | [SVG](../icons/files/extension-cxx.svg) |
 | `*.hxx` | C++ hxx | [SVG](../icons/files/extension-hxx.svg) |
-| `*.cs` | C sharp | [SVG](../icons/files/extension-cs.svg) |
-| `*.m` | MATLAB | [SVG](../icons/files/extension-m.svg) |
 | `*.mm` | Objective C++ | [SVG](../icons/files/extension-mm.svg) |
+| `*.cs` | C sharp | [SVG](../icons/files/extension-cs.svg) |
 | `*.cu` | CUDA | [SVG](../icons/files/extension-cu.svg) |
 | `*.cuh` | CUDA header | [SVG](../icons/files/extension-cuh.svg) |
 | `*.f` | Fortran fixed | [SVG](../icons/files/extension-f.svg) |
@@ -71,38 +70,37 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.ex` | Elixir | [SVG](../icons/files/extension-ex.svg) |
 | `*.exs` | Elixir script | [SVG](../icons/files/extension-exs.svg) |
 | `*.r` | R | [SVG](../icons/files/extension-r.svg) |
+| `*.m` | MATLAB | [SVG](../icons/files/extension-m.svg) |
 | `*.pl` | Perl | [SVG](../icons/files/extension-pl.svg) |
 | `*.pm` | Perl module | [SVG](../icons/files/extension-pm.svg) |
-| `*.clj` | Clojure | [SVG](../icons/files/extension-clj.svg) |
-| `*.cljs` | ClojureScript | [SVG](../icons/files/extension-cljs.svg) |
-| `*.cljc` | Clojure common | [SVG](../icons/files/extension-cljc.svg) |
-| `*.edn` | EDN | [SVG](../icons/files/extension-edn.svg) |
 | `*.erl` | Erlang | [SVG](../icons/files/extension-erl.svg) |
 | `*.hrl` | Erlang header | [SVG](../icons/files/extension-hrl.svg) |
-| `*.el` | Emacs Lisp | [SVG](../icons/files/extension-el.svg) |
-| `*.lisp` | Lisp | [SVG](../icons/files/extension-lisp.svg) |
-| `*.cl` | Common Lisp | [SVG](../icons/files/extension-cl.svg) |
-| `*.scm` | Scheme | [SVG](../icons/files/extension-scm.svg) |
-| `*.rkt` | Racket | [SVG](../icons/files/extension-rkt.svg) |
 | `*.groovy` | Groovy | [SVG](../icons/files/extension-groovy.svg) |
-| `*.gradle` | Gradle | [SVG](../icons/files/extension-gradle.svg) |
 | `*.nim` | Nim | [SVG](../icons/files/extension-nim.svg) |
 | `*.nims` | Nim script | [SVG](../icons/files/extension-nims.svg) |
 | `*.v` | V | [SVG](../icons/files/extension-v.svg) |
 | `*.d` | D | [SVG](../icons/files/extension-d.svg) |
 | `*.pas` | Pascal | [SVG](../icons/files/extension-pas.svg) |
 | `*.pp` | Pascal unit | [SVG](../icons/files/extension-pp.svg) |
+| `*.vb` | Visual Basic | [SVG](../icons/files/extension-vb.svg) |
+| `*.vbs` | VB script | [SVG](../icons/files/extension-vbs.svg) |
+| `*.sol` | Solidity | [SVG](../icons/files/extension-sol.svg) |
+| `*.move` | Move | [SVG](../icons/files/extension-move.svg) |
 | `*.ml` | OCaml | [SVG](../icons/files/extension-ml.svg) |
 | `*.mli` | OCaml interface | [SVG](../icons/files/extension-mli.svg) |
 | `*.fs` | F sharp | [SVG](../icons/files/extension-fs.svg) |
 | `*.fsx` | F sharp script | [SVG](../icons/files/extension-fsx.svg) |
-| `*.fsproj` | F sharp project | [SVG](../icons/files/extension-fsproj.svg) |
-| `*.vb` | Visual Basic | [SVG](../icons/files/extension-vb.svg) |
-| `*.vbs` | VB script | [SVG](../icons/files/extension-vbs.svg) |
 | `*.asm` | Assembly | [SVG](../icons/files/extension-asm.svg) |
 | `*.s` | Assembly source | [SVG](../icons/files/extension-s.svg) |
-| `*.sol` | Solidity | [SVG](../icons/files/extension-sol.svg) |
-| `*.move` | Move | [SVG](../icons/files/extension-move.svg) |
+| `*.clj` | Clojure | [SVG](../icons/files/extension-clj.svg) |
+| `*.cljs` | ClojureScript | [SVG](../icons/files/extension-cljs.svg) |
+| `*.cljc` | Clojure common | [SVG](../icons/files/extension-cljc.svg) |
+| `*.edn` | EDN | [SVG](../icons/files/extension-edn.svg) |
+| `*.lisp` | Lisp | [SVG](../icons/files/extension-lisp.svg) |
+| `*.cl` | Common Lisp | [SVG](../icons/files/extension-cl.svg) |
+| `*.scm` | Scheme | [SVG](../icons/files/extension-scm.svg) |
+| `*.rkt` | Racket | [SVG](../icons/files/extension-rkt.svg) |
+| `*.el` | Emacs Lisp | [SVG](../icons/files/extension-el.svg) |
 | `*.md` | Markdown | [SVG](../icons/files/extension-md.svg) |
 | `*.markdown` | Markdown long | [SVG](../icons/files/extension-markdown.svg) |
 | `*.mdx` | MDX | [SVG](../icons/files/extension-mdx.svg) |
@@ -147,10 +145,10 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.xhtml` | XHTML | [SVG](../icons/files/extension-xhtml.svg) |
 | `*.shtml` | Server HTML | [SVG](../icons/files/extension-shtml.svg) |
 | `*.css` | CSS | [SVG](../icons/files/extension-css.svg) |
-| `*.scss` | SCSS | [SVG](../icons/files/extension-scss.svg) |
-| `*.sass` | Sass | [SVG](../icons/files/extension-sass.svg) |
 | `*.less` | Less | [SVG](../icons/files/extension-less.svg) |
 | `*.styl` | Stylus | [SVG](../icons/files/extension-styl.svg) |
+| `*.scss` | SCSS | [SVG](../icons/files/extension-scss.svg) |
+| `*.sass` | Sass | [SVG](../icons/files/extension-sass.svg) |
 | `*.pcss` | PostCSS | [SVG](../icons/files/extension-pcss.svg) |
 | `*.vue` | Vue | [SVG](../icons/files/extension-vue.svg) |
 | `*.svelte` | Svelte | [SVG](../icons/files/extension-svelte.svg) |
@@ -170,8 +168,8 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.cfg` | Config short | [SVG](../icons/files/extension-cfg.svg) |
 | `*.properties` | Properties | [SVG](../icons/files/extension-properties.svg) |
 | `*.config` | Configuration | [SVG](../icons/files/extension-config.svg) |
-| `*.config.ts` | TypeScript config | [SVG](../icons/files/extension-config-ts.svg) |
 | `*.config.js` | JavaScript config | [SVG](../icons/files/extension-config-js.svg) |
+| `*.config.ts` | TypeScript config | [SVG](../icons/files/extension-config-ts.svg) |
 | `*.config.mjs` | ES module config | [SVG](../icons/files/extension-config-mjs.svg) |
 | `*.config.cjs` | CommonJS config | [SVG](../icons/files/extension-config-cjs.svg) |
 | `*.config.json` | JSON config | [SVG](../icons/files/extension-config-json.svg) |
@@ -180,18 +178,18 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.xsl` | XSL | [SVG](../icons/files/extension-xsl.svg) |
 | `*.xslt` | XSLT | [SVG](../icons/files/extension-xslt.svg) |
 | `*.plist` | Property list | [SVG](../icons/files/extension-plist.svg) |
+| `*.xaml` | XAML | [SVG](../icons/files/extension-xaml.svg) |
 | `*.rss` | RSS | [SVG](../icons/files/extension-rss.svg) |
 | `*.atom` | Atom | [SVG](../icons/files/extension-atom.svg) |
-| `*.xaml` | XAML | [SVG](../icons/files/extension-xaml.svg) |
-| `*.pem` | PEM | [SVG](../icons/files/extension-pem.svg) |
-| `*.key` | Private key | [SVG](../icons/files/extension-key.svg) |
 | `*.crt` | Certificate | [SVG](../icons/files/extension-crt.svg) |
+| `*.pem` | PEM | [SVG](../icons/files/extension-pem.svg) |
 | `*.cer` | Certificate DER | [SVG](../icons/files/extension-cer.svg) |
 | `*.p12` | PKCS12 | [SVG](../icons/files/extension-p12.svg) |
 | `*.pfx` | PKCS12 archive | [SVG](../icons/files/extension-pfx.svg) |
+| `*.key` | Private key | [SVG](../icons/files/extension-key.svg) |
+| `*.pub` | Public key | [SVG](../icons/files/extension-pub.svg) |
 | `*.asc` | ASCII signature | [SVG](../icons/files/extension-asc.svg) |
 | `*.gpg` | GPG | [SVG](../icons/files/extension-gpg.svg) |
-| `*.pub` | Public key | [SVG](../icons/files/extension-pub.svg) |
 | `*.lock` | Lockfile | [SVG](../icons/files/extension-lock.svg) |
 | `*.lockb` | Binary lockfile | [SVG](../icons/files/extension-lockb.svg) |
 | `*.sh` | Shell | [SVG](../icons/files/extension-sh.svg) |
@@ -206,34 +204,34 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.psd1` | PowerShell data | [SVG](../icons/files/extension-psd1.svg) |
 | `*.test.ts` | TypeScript test | [SVG](../icons/files/extension-test-ts.svg) |
 | `*.test.tsx` | TSX test | [SVG](../icons/files/extension-test-tsx.svg) |
+| `*.spec.ts` | TypeScript spec | [SVG](../icons/files/extension-spec-ts.svg) |
+| `*.spec.tsx` | TSX spec | [SVG](../icons/files/extension-spec-tsx.svg) |
 | `*.test.js` | JavaScript test | [SVG](../icons/files/extension-test-js.svg) |
 | `*.test.jsx` | JSX test | [SVG](../icons/files/extension-test-jsx.svg) |
 | `*.test.mjs` | ES module test | [SVG](../icons/files/extension-test-mjs.svg) |
-| `*.test.py` | Python test | [SVG](../icons/files/extension-test-py.svg) |
-| `*.spec.ts` | TypeScript spec | [SVG](../icons/files/extension-spec-ts.svg) |
-| `*.spec.tsx` | TSX spec | [SVG](../icons/files/extension-spec-tsx.svg) |
 | `*.spec.js` | JavaScript spec | [SVG](../icons/files/extension-spec-js.svg) |
 | `*.spec.jsx` | JSX spec | [SVG](../icons/files/extension-spec-jsx.svg) |
+| `*.test.py` | Python test | [SVG](../icons/files/extension-test-py.svg) |
 | `*.feature` | Gherkin | [SVG](../icons/files/extension-feature.svg) |
 | `*.svg` | SVG | [SVG](../icons/files/extension-svg.svg) |
 | `*.svgz` | Compressed SVG | [SVG](../icons/files/extension-svgz.svg) |
 | `*.eps` | EPS | [SVG](../icons/files/extension-eps.svg) |
 | `*.ai` | Illustrator | [SVG](../icons/files/extension-ai.svg) |
-| `*.png` | PNG | [SVG](../icons/files/extension-png.svg) |
+| `*.sketch` | Sketch | [SVG](../icons/files/extension-sketch.svg) |
+| `*.fig` | Figma | [SVG](../icons/files/extension-fig.svg) |
 | `*.jpg` | JPEG short | [SVG](../icons/files/extension-jpg.svg) |
 | `*.jpeg` | JPEG | [SVG](../icons/files/extension-jpeg.svg) |
-| `*.gif` | GIF | [SVG](../icons/files/extension-gif.svg) |
 | `*.webp` | WebP | [SVG](../icons/files/extension-webp.svg) |
 | `*.avif` | AVIF | [SVG](../icons/files/extension-avif.svg) |
-| `*.bmp` | Bitmap | [SVG](../icons/files/extension-bmp.svg) |
-| `*.ico` | Icon | [SVG](../icons/files/extension-ico.svg) |
 | `*.heic` | HEIC | [SVG](../icons/files/extension-heic.svg) |
 | `*.heif` | HEIF | [SVG](../icons/files/extension-heif.svg) |
+| `*.png` | PNG | [SVG](../icons/files/extension-png.svg) |
+| `*.gif` | GIF | [SVG](../icons/files/extension-gif.svg) |
+| `*.bmp` | Bitmap | [SVG](../icons/files/extension-bmp.svg) |
+| `*.ico` | Icon | [SVG](../icons/files/extension-ico.svg) |
 | `*.tif` | TIFF short | [SVG](../icons/files/extension-tif.svg) |
 | `*.tiff` | TIFF | [SVG](../icons/files/extension-tiff.svg) |
 | `*.psd` | Photoshop | [SVG](../icons/files/extension-psd.svg) |
-| `*.sketch` | Sketch | [SVG](../icons/files/extension-sketch.svg) |
-| `*.fig` | Figma | [SVG](../icons/files/extension-fig.svg) |
 | `*.mp4` | MP4 | [SVG](../icons/files/extension-mp4.svg) |
 | `*.mov` | QuickTime | [SVG](../icons/files/extension-mov.svg) |
 | `*.webm` | WebM | [SVG](../icons/files/extension-webm.svg) |
@@ -265,9 +263,9 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.sqlite` | SQLite | [SVG](../icons/files/extension-sqlite.svg) |
 | `*.sqlite3` | SQLite3 | [SVG](../icons/files/extension-sqlite3.svg) |
 | `*.db` | Database | [SVG](../icons/files/extension-db.svg) |
-| `*.prisma` | Prisma | [SVG](../icons/files/extension-prisma.svg) |
 | `*.graphql` | GraphQL | [SVG](../icons/files/extension-graphql.svg) |
 | `*.gql` | GraphQL short | [SVG](../icons/files/extension-gql.svg) |
+| `*.prisma` | Prisma | [SVG](../icons/files/extension-prisma.svg) |
 | `*.csv` | CSV | [SVG](../icons/files/extension-csv.svg) |
 | `*.tsv` | TSV | [SVG](../icons/files/extension-tsv.svg) |
 | `*.psv` | PSV | [SVG](../icons/files/extension-psv.svg) |
@@ -290,28 +288,30 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.fit` | FITS short | [SVG](../icons/files/extension-fit.svg) |
 | `*.zarr` | Zarr | [SVG](../icons/files/extension-zarr.svg) |
 | `*.mk` | Make | [SVG](../icons/files/extension-mk.svg) |
-| `*.cmake` | CMake | [SVG](../icons/files/extension-cmake.svg) |
 | `*.meson` | Meson | [SVG](../icons/files/extension-meson.svg) |
-| `*.bazel` | Bazel | [SVG](../icons/files/extension-bazel.svg) |
-| `*.bzl` | Bazel extension | [SVG](../icons/files/extension-bzl.svg) |
 | `*.ninja` | Ninja | [SVG](../icons/files/extension-ninja.svg) |
 | `*.csproj` | C sharp project | [SVG](../icons/files/extension-csproj.svg) |
+| `*.fsproj` | F sharp project | [SVG](../icons/files/extension-fsproj.svg) |
 | `*.sln` | Solution | [SVG](../icons/files/extension-sln.svg) |
 | `*.vcxproj` | C++ project | [SVG](../icons/files/extension-vcxproj.svg) |
+| `*.cmake` | CMake | [SVG](../icons/files/extension-cmake.svg) |
+| `*.bazel` | Bazel | [SVG](../icons/files/extension-bazel.svg) |
+| `*.bzl` | Bazel extension | [SVG](../icons/files/extension-bzl.svg) |
+| `*.gradle` | Gradle | [SVG](../icons/files/extension-gradle.svg) |
 | `*.exe` | Executable | [SVG](../icons/files/extension-exe.svg) |
 | `*.dll` | Dynamic library | [SVG](../icons/files/extension-dll.svg) |
 | `*.so` | Shared object | [SVG](../icons/files/extension-so.svg) |
 | `*.dylib` | Dynamic library Mac | [SVG](../icons/files/extension-dylib.svg) |
+| `*.bin` | Binary | [SVG](../icons/files/extension-bin.svg) |
 | `*.o` | Object | [SVG](../icons/files/extension-o.svg) |
 | `*.obj` | Object Windows | [SVG](../icons/files/extension-obj.svg) |
 | `*.a` | Static library | [SVG](../icons/files/extension-a.svg) |
 | `*.lib` | Library | [SVG](../icons/files/extension-lib.svg) |
 | `*.wasm` | WebAssembly | [SVG](../icons/files/extension-wasm.svg) |
-| `*.bin` | Binary | [SVG](../icons/files/extension-bin.svg) |
+| `*.woff2` | WOFF2 | [SVG](../icons/files/extension-woff2.svg) |
 | `*.ttf` | TrueType | [SVG](../icons/files/extension-ttf.svg) |
 | `*.otf` | OpenType | [SVG](../icons/files/extension-otf.svg) |
 | `*.woff` | WOFF | [SVG](../icons/files/extension-woff.svg) |
-| `*.woff2` | WOFF2 | [SVG](../icons/files/extension-woff2.svg) |
 | `*.diff` | Diff | [SVG](../icons/files/extension-diff.svg) |
 | `*.patch` | Patch | [SVG](../icons/files/extension-patch.svg) |
 | `*.dockerfile` | Dockerfile | [SVG](../icons/files/extension-dockerfile.svg) |
@@ -322,19 +322,19 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.proto` | Protocol Buffers | [SVG](../icons/files/extension-proto.svg) |
 | `*.idl` | Interface definition | [SVG](../icons/files/extension-idl.svg) |
 | `*.thrift` | Thrift | [SVG](../icons/files/extension-thrift.svg) |
-| `*.hcl` | HCL | [SVG](../icons/files/extension-hcl.svg) |
 | `*.tf` | Terraform | [SVG](../icons/files/extension-tf.svg) |
 | `*.tfvars` | Terraform variables | [SVG](../icons/files/extension-tfvars.svg) |
 | `*.tfstate` | Terraform state | [SVG](../icons/files/extension-tfstate.svg) |
-| `*.ejs` | EJS | [SVG](../icons/files/extension-ejs.svg) |
+| `*.hcl` | HCL | [SVG](../icons/files/extension-hcl.svg) |
 | `*.hbs` | Handlebars | [SVG](../icons/files/extension-hbs.svg) |
 | `*.mustache` | Mustache | [SVG](../icons/files/extension-mustache.svg) |
-| `*.twig` | Twig | [SVG](../icons/files/extension-twig.svg) |
 | `*.jinja` | Jinja | [SVG](../icons/files/extension-jinja.svg) |
 | `*.jinja2` | Jinja2 | [SVG](../icons/files/extension-jinja2.svg) |
-| `*.liquid` | Liquid | [SVG](../icons/files/extension-liquid.svg) |
 | `*.njk` | Nunjucks | [SVG](../icons/files/extension-njk.svg) |
+| `*.twig` | Twig | [SVG](../icons/files/extension-twig.svg) |
 | `*.pug` | Pug | [SVG](../icons/files/extension-pug.svg) |
+| `*.liquid` | Liquid | [SVG](../icons/files/extension-liquid.svg) |
+| `*.ejs` | EJS | [SVG](../icons/files/extension-ejs.svg) |
 | `*.glsl` | GLSL | [SVG](../icons/files/extension-glsl.svg) |
 | `*.vert` | Vertex shader | [SVG](../icons/files/extension-vert.svg) |
 | `*.frag` | Fragment shader | [SVG](../icons/files/extension-frag.svg) |
@@ -346,8 +346,8 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.gltf` | glTF | [SVG](../icons/files/extension-gltf.svg) |
 | `*.glb` | Binary glTF | [SVG](../icons/files/extension-glb.svg) |
 | `*.rdata` | R workspace | [SVG](../icons/files/extension-rdata.svg) |
-| `*.sav` | SPSS | [SVG](../icons/files/extension-sav.svg) |
 | `*.dta` | Stata | [SVG](../icons/files/extension-dta.svg) |
+| `*.sav` | SPSS | [SVG](../icons/files/extension-sav.svg) |
 | `readme` | Readme | [SVG](../icons/files/name-readme.svg) |
 | `readme.md` | Readme Markdown | [SVG](../icons/files/name-readme-md.svg) |
 | `readme.txt` | Readme text | [SVG](../icons/files/name-readme-txt.svg) |
@@ -397,8 +397,6 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `setup.py` | Python setup | [SVG](../icons/files/name-setup-py.svg) |
 | `setup.cfg` | Python setup config | [SVG](../icons/files/name-setup-cfg.svg) |
 | `pom.xml` | Maven | [SVG](../icons/files/name-pom-xml.svg) |
-| `build.gradle` | Gradle build | [SVG](../icons/files/name-build-gradle.svg) |
-| `build.gradle.kts` | Gradle Kotlin | [SVG](../icons/files/name-build-gradle-kts.svg) |
 | `package-lock.json` | NPM lock | [SVG](../icons/files/name-package-lock-json.svg) |
 | `pnpm-lock.yaml` | PNPM lock | [SVG](../icons/files/name-pnpm-lock-yaml.svg) |
 | `yarn.lock` | Yarn lock | [SVG](../icons/files/name-yarn-lock.svg) |
@@ -419,46 +417,48 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `.envrc` | Direnv | [SVG](../icons/files/name-dot-envrc.svg) |
 | `agents.md` | Agent instructions | [SVG](../icons/files/name-agents-md.svg) |
 | `agent.md` | Agent instruction | [SVG](../icons/files/name-agent-md.svg) |
-| `claude.md` | Claude instructions | [SVG](../icons/files/name-claude-md.svg) |
-| `gemini.md` | Gemini instructions | [SVG](../icons/files/name-gemini-md.svg) |
-| `.cursorrules` | Cursor rules | [SVG](../icons/files/name-dot-cursorrules.svg) |
 | `.windsurfrules` | Windsurf rules | [SVG](../icons/files/name-dot-windsurfrules.svg) |
-| `copilot-instructions.md` | Copilot instructions | [SVG](../icons/files/name-copilot-instructions-md.svg) |
 | `llms.txt` | LLM index | [SVG](../icons/files/name-llms-txt.svg) |
 | `orca-plugin.json` | Orca plugin | [SVG](../icons/files/name-orca-plugin-json.svg) |
+| `claude.md` | Claude instructions | [SVG](../icons/files/name-claude-md.svg) |
+| `gemini.md` | Gemini instructions | [SVG](../icons/files/name-gemini-md.svg) |
+| `copilot-instructions.md` | Copilot instructions | [SVG](../icons/files/name-copilot-instructions-md.svg) |
+| `.cursorrules` | Cursor rules | [SVG](../icons/files/name-dot-cursorrules.svg) |
 | `tsconfig.json` | TypeScript options | [SVG](../icons/files/name-tsconfig-json.svg) |
 | `jsconfig.json` | JavaScript options | [SVG](../icons/files/name-jsconfig-json.svg) |
-| `.editorconfig` | Editor config | [SVG](../icons/files/name-dot-editorconfig.svg) |
-| `.prettierrc` | Prettier | [SVG](../icons/files/name-dot-prettierrc.svg) |
-| `.eslintrc` | ESLint | [SVG](../icons/files/name-dot-eslintrc.svg) |
-| `.npmrc` | NPM config | [SVG](../icons/files/name-dot-npmrc.svg) |
-| `.nvmrc` | Node version | [SVG](../icons/files/name-dot-nvmrc.svg) |
 | `.babelrc` | Babel | [SVG](../icons/files/name-dot-babelrc.svg) |
-| `biome.json` | Biome | [SVG](../icons/files/name-biome-json.svg) |
-| `eslint.config.js` | ESLint config JS | [SVG](../icons/files/name-eslint-config-js.svg) |
-| `eslint.config.mjs` | ESLint ES module | [SVG](../icons/files/name-eslint-config-mjs.svg) |
 | `vite.config.ts` | Vite TypeScript | [SVG](../icons/files/name-vite-config-ts.svg) |
 | `vite.config.js` | Vite JavaScript | [SVG](../icons/files/name-vite-config-js.svg) |
+| `next.config.ts` | Next TS | [SVG](../icons/files/name-next-config-ts.svg) |
 | `next.config.js` | Next JS | [SVG](../icons/files/name-next-config-js.svg) |
 | `next.config.mjs` | Next ES module | [SVG](../icons/files/name-next-config-mjs.svg) |
-| `next.config.ts` | Next TS | [SVG](../icons/files/name-next-config-ts.svg) |
-| `.python-version` | Python version | [SVG](../icons/files/name-dot-python-version.svg) |
-| `rust-toolchain.toml` | Rust toolchain | [SVG](../icons/files/name-rust-toolchain-toml.svg) |
-| `.tool-versions` | Tool versions | [SVG](../icons/files/name-dot-tool-versions.svg) |
+| `.editorconfig` | Editor config | [SVG](../icons/files/name-dot-editorconfig.svg) |
+| `biome.json` | Biome | [SVG](../icons/files/name-biome-json.svg) |
 | `.ruff.toml` | Ruff | [SVG](../icons/files/name-dot-ruff-toml.svg) |
 | `ruff.toml` | Ruff config | [SVG](../icons/files/name-ruff-toml.svg) |
+| `eslint.config.js` | ESLint config JS | [SVG](../icons/files/name-eslint-config-js.svg) |
+| `eslint.config.mjs` | ESLint ES module | [SVG](../icons/files/name-eslint-config-mjs.svg) |
+| `.eslintrc` | ESLint | [SVG](../icons/files/name-dot-eslintrc.svg) |
+| `.prettierrc` | Prettier | [SVG](../icons/files/name-dot-prettierrc.svg) |
+| `.tool-versions` | Tool versions | [SVG](../icons/files/name-dot-tool-versions.svg) |
+| `.nvmrc` | Node version | [SVG](../icons/files/name-dot-nvmrc.svg) |
+| `.python-version` | Python version | [SVG](../icons/files/name-dot-python-version.svg) |
+| `rust-toolchain.toml` | Rust toolchain | [SVG](../icons/files/name-rust-toolchain-toml.svg) |
+| `.npmrc` | NPM config | [SVG](../icons/files/name-dot-npmrc.svg) |
 | `pytest.ini` | Pytest | [SVG](../icons/files/name-pytest-ini.svg) |
 | `tox.ini` | Tox | [SVG](../icons/files/name-tox-ini.svg) |
 | `makefile` | Makefile | [SVG](../icons/files/name-makefile.svg) |
 | `gnumakefile` | GNU Make | [SVG](../icons/files/name-gnumakefile.svg) |
 | `justfile` | Just | [SVG](../icons/files/name-justfile.svg) |
 | `taskfile.yml` | Taskfile | [SVG](../icons/files/name-taskfile-yml.svg) |
-| `cmakelists.txt` | CMake lists | [SVG](../icons/files/name-cmakelists-txt.svg) |
 | `build` | Build | [SVG](../icons/files/name-build.svg) |
-| `build.bazel` | Bazel build | [SVG](../icons/files/name-build-bazel.svg) |
 | `meson.build` | Meson build | [SVG](../icons/files/name-meson-build.svg) |
-| `.travis.yml` | Travis | [SVG](../icons/files/name-dot-travis-yml.svg) |
+| `cmakelists.txt` | CMake lists | [SVG](../icons/files/name-cmakelists-txt.svg) |
+| `build.bazel` | Bazel build | [SVG](../icons/files/name-build-bazel.svg) |
+| `build.gradle` | Gradle build | [SVG](../icons/files/name-build-gradle.svg) |
+| `build.gradle.kts` | Gradle Kotlin | [SVG](../icons/files/name-build-gradle-kts.svg) |
 | `.gitlab-ci.yml` | GitLab CI | [SVG](../icons/files/name-dot-gitlab-ci-yml.svg) |
+| `.travis.yml` | Travis | [SVG](../icons/files/name-dot-travis-yml.svg) |
 | `jenkinsfile` | Jenkins | [SVG](../icons/files/name-jenkinsfile.svg) |
 | `azure-pipelines.yml` | Azure pipeline | [SVG](../icons/files/name-azure-pipelines-yml.svg) |
 | `flake.lock` | Nix lock | [SVG](../icons/files/name-flake-lock.svg) |
