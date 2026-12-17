@@ -112,6 +112,11 @@
   --glint:color-mix(in srgb,var(--accent) 38%,transparent);
   color-scheme:dark;
 }
+:root{--night-sheet:#1B1A18}
+:root[data-theme=dark]{
+  --canvas:#1B1A18;--paper:#201F1D;--sheet:#242320;--sunk:#161513;--panel-alt:#161513;
+  --line:#2F2E2A;--line-2:#3A3834;--night-sheet:#1B1A18;
+}
 :root.motion-ready{
   transition:--canvas 240ms,--paper 240ms,--ink 240ms,--muted 240ms,--line 240ms,--accent 240ms;
 }
@@ -127,10 +132,13 @@ body{
 body:lang(zh-CN){font-size:16.5px;line-height:1.84;letter-spacing:.012em}
 body::before{
   content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:var(--grain) 0 0 / 160px 160px repeat;
-  opacity:.034;mix-blend-mode:multiply;
+  background:url("assets/site-paper-light.png") 0 0 / 320px 320px repeat;
+  opacity:.36;mix-blend-mode:multiply;
 }
-:root[data-theme=dark] body::before{opacity:.028;mix-blend-mode:soft-light}
+:root[data-theme=dark] body::before{
+  background:url("assets/site-paper-dark.png") 0 0 / 320px 320px repeat;
+  opacity:.38;mix-blend-mode:soft-light;
+}
 main,header,footer{position:relative;z-index:1}
 
 /* Bookmark hop · pre-paint veil. The head script sets [data-hop] only for a fresh language hop to
@@ -463,6 +471,16 @@ h2:lang(zh-CN){letter-spacing:.014em;line-height:1.24;text-wrap:balance}
   background:linear-gradient(193deg,var(--panel-alt) 48%,var(--canvas) 52%);
 }
 .fold-gate--short{height:clamp(130px,18svh,190px);margin:0}
+/* Restrained Study champagne-gold bamboo sprigs on hero and fold gates */
+.bamboo-sprig{
+  position:absolute;pointer-events:none;z-index:0;
+  color:#B89448;opacity:.22;transform-origin:85% 90%;will-change:transform;
+}
+:root[data-theme=dark] .bamboo-sprig{color:#CFA95B;opacity:.24}
+.bamboo-sprig--hero{right:max(12px,3vw);top:64px;width:clamp(140px,15vw,210px);height:auto}
+.bamboo-sprig--gate{right:clamp(22px,6vw,96px);bottom:8px;width:clamp(96px,9vw,138px);height:auto;opacity:.20}
+.fold-gate[data-dir="-1"] .bamboo-sprig--gate{right:auto;left:clamp(22px,6vw,96px);transform-origin:15% 90%}
+@media(max-width:720px){.bamboo-sprig{display:none}}
 .gate-band{
   position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(var(--gate-angle,167deg),transparent 38%,rgb(var(--shade) / calc(.04 * var(--sh-k))) 49.4%,color-mix(in srgb,var(--sheet) 65%,transparent) 50.6%,transparent 64%);
@@ -591,10 +609,20 @@ h2:lang(zh-CN){letter-spacing:.014em;line-height:1.24;text-wrap:balance}
   box-shadow:var(--sh-lift);
   display:flex;flex-direction:column;gap:5px;opacity:0;
 }
-.lens-note-1{left:804px;top:384px;width:316px}
-.lens-note-2{left:36px;top:280px;width:300px}
-.lens-note-3{left:36px;top:430px;width:300px}
-.lens-note-4{left:548px;top:154px;width:316px}
+.lens-note-1{left:764px;top:384px;width:316px}
+.lens-note-2{left:36px;top:248px;width:308px}
+.lens-note-3{left:36px;top:404px;width:308px}
+.lens-note-4{left:36px;top:186px;width:332px}
+.lens-note-5{left:548px;top:154px;width:316px}
+.grain-swatch{
+  margin-top:8px;border-radius:7px;overflow:hidden;border:1px solid var(--line-2);
+  background:var(--day-sheet);aspect-ratio:16 / 10;position:relative;
+}
+.grain-swatch-img{display:block;width:100%;height:100%;object-fit:cover}
+.grain-swatch-dark{display:none}
+#focus-story[data-focus-mode="dark"] .grain-swatch{background:var(--night-sheet)}
+#focus-story[data-focus-mode="dark"] .grain-swatch-light{display:none}
+#focus-story[data-focus-mode="dark"] .grain-swatch-dark{display:block}
 .lens-note-kicker{
   font:400 11px/1.2 var(--mono);letter-spacing:.12em;color:var(--muted);margin-bottom:2px;
 }
@@ -1321,6 +1349,6 @@ td:first-child{color:var(--ink-strong);width:26%;font-weight:600}
   .light-sweep,.sweep-band{display:none!important}
   .ink-em::after,.hero h1 em::after{clip-path:none!important}
   .ink-line{clip-path:none!important}
-  .style-card,.craft-layer,.craft-card,.gate-emboss,.paper-seal{opacity:1!important;transform:none!important}
+  .style-card,.craft-layer,.craft-card,.gate-emboss,.paper-seal,.bamboo-sprig{opacity:1!important;transform:none!important}
   .paper-seal{transform:rotate(-4deg)!important}
 }

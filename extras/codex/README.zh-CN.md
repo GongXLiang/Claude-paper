@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-暖纸、暖夜两份可选的 `.tmTheme` 文件与 Claude Paper 编辑器共用 26 组语法高亮规则，作用于 Codex CLI 的代码块和文件差异。终端负责基础色板，CLI 自己控制布局、消息样式和硬编码真彩色。
+素宣、松烟两份可选的 `.tmTheme` 文件与 Claude Paper 编辑器共用 26 组语法高亮规则，作用于 Codex CLI 的代码块和文件差异。终端负责基础色板，CLI 自己控制布局、消息样式和硬编码真彩色。
 
 Codex CLI 0.177.4 内置的 syntect 5.3.0 支持 `bold`、`italic` 和 `underline`。按其解析逻辑，遇到 `fontStyle: "strikethrough"` 时会跳过 `markup.strikethrough` 这一条，其余语法配色仍然有效。
 

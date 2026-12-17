@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{description}}"><meta name="theme-color" content="#F8F7F4">
-<script>(()=>{const r=document.documentElement,ok=v=>v==='light'||v==='dark';let s=null;try{s=localStorage.getItem('claude-paper:theme')}catch{}const q=new URLSearchParams(location.search).get('theme'),m=ok(q)?q:ok(s)?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.dataset.theme=m;if(ok(q)){r.dataset.preference=q;r.dataset.preferenceSource='url'}else if(ok(s)){r.dataset.preference=s;r.dataset.preferenceSource='saved'}document.querySelector('meta[name="theme-color"]').content=m==='dark'?'#201F1D':'#F8F7F4';try{const h=JSON.parse(sessionStorage.getItem('claude-paper:hop')||'null'),here=location.pathname.split('/').pop()||'index.html',age=h?Date.now()-h.at:-1;if(h&&h.v===1&&h.to===here&&age>=0&&age<15000&&!location.hash){r.dataset.hop='';history.scrollRestoration='manual'}else if(h)sessionStorage.removeItem('claude-paper:hop')}catch{}})();</script>
+<script>(()=>{const r=document.documentElement,ok=v=>v==='light'||v==='dark';let s=null;try{s=localStorage.getItem('claude-paper:theme')}catch{}const q=new URLSearchParams(location.search).get('theme'),m=ok(q)?q:ok(s)?s:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';r.dataset.theme=m;if(ok(q)){r.dataset.preference=q;r.dataset.preferenceSource='url'}else if(ok(s)){r.dataset.preference=s;r.dataset.preferenceSource='saved'}document.querySelector('meta[name="theme-color"]').content=m==='dark'?'#1B1A18':'#F8F7F4';try{const h=JSON.parse(sessionStorage.getItem('claude-paper:hop')||'null'),here=location.pathname.split('/').pop()||'index.html',age=h?Date.now()-h.at:-1;if(h&&h.v===1&&h.to===here&&age>=0&&age<15000&&!location.hash){r.dataset.hop='';history.scrollRestoration='manual'}else if(h)sessionStorage.removeItem('claude-paper:hop')}catch{}})();</script>
 <title>{{page_title}}</title><meta property="og:title" content="{{page_title}}"><meta property="og:description" content="{{description}}"><meta property="og:image" content="https://gongxliang.github.io/Claude-paper/assets/cover.png"><meta property="og:url" content="https://gongxliang.github.io/Claude-paper/{{canonical_path}}"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gongxliang.github.io/Claude-paper/{{canonical_path}}">
 <link rel="alternate" hreflang="en" href="https://gongxliang.github.io/Claude-paper/"><link rel="alternate" hreflang="zh-CN" href="https://gongxliang.github.io/Claude-paper/zh-CN.html"><link rel="alternate" hreflang="x-default" href="https://gongxliang.github.io/Claude-paper/">
@@ -36,6 +36,7 @@
 </header>
 <main id="main">
 <section class="hero" aria-labelledby="title">
+ <svg class="bamboo-sprig bamboo-sprig--hero" viewBox="0 0 180 180" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><path d="M168 170 Q138 118 106 72" fill="none" stroke-width="1.4" opacity=".6"/><path d="M106 72 Q82 54 58 64 Q80 78 106 72 Z" stroke="none"/><path d="M118 88 Q96 106 90 132 Q112 114 118 88 Z" stroke="none"/><path d="M132 108 Q154 88 168 68 Q144 82 132 108 Z" stroke="none"/><path d="M98 62 Q94 38 78 24 Q84 48 98 62 Z" stroke="none" opacity=".72"/></g></svg>
  <div class="wrap hero-grid">
   <div class="hero-copy">
    <div class="hero-brand hero-enter">
@@ -69,10 +70,11 @@
 </section>
 <div class="fold-gate" data-gate="focus" data-dir="1" data-from=".hero-action" data-to="#focus-story .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
+ <svg class="bamboo-sprig bamboo-sprig--gate" viewBox="0 0 140 110" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><path d="M128 102 Q102 68 74 40" fill="none" stroke-width="1.2" opacity=".6"/><path d="M74 40 Q52 28 32 36 Q52 46 74 40 Z" stroke="none"/><path d="M88 54 Q70 72 68 92 Q86 78 88 54 Z" stroke="none"/><path d="M104 70 Q122 54 134 38 Q114 50 104 70 Z" stroke="none" opacity=".78"/></g></svg>
  <span class="gate-emboss">{{gate_1_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
-<article class="focus-story sheet-plane-alt" id="focus-story" aria-labelledby="focus-title">
+<article class="focus-story sheet-plane-alt" id="focus-story" data-focus-mode="light" aria-labelledby="focus-title">
  <svg class="gate-trail" data-trail-for="focus" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
  <div class="wrap focus-pin">
   <div class="focus-head">
@@ -87,6 +89,7 @@
      <p data-focus-cap="2">{{focus_cap_2}}</p>
      <p data-focus-cap="3">{{focus_cap_3}}</p>
      <p data-focus-cap="4">{{focus_cap_4}}</p>
+     <p data-focus-cap="5">{{focus_cap_5}}</p>
     </div>
     <div class="focus-toolbar">
      <div class="focus-stops" role="group" aria-label="{{focus_eyebrow}}">
@@ -95,6 +98,7 @@
       <button type="button" data-focus-stop="2" aria-pressed="false">{{focus_stop_2}}</button>
       <button type="button" data-focus-stop="3" aria-pressed="false">{{focus_stop_3}}</button>
       <button type="button" data-focus-stop="4" aria-pressed="false">{{focus_stop_4}}</button>
+      <button type="button" data-focus-stop="5" aria-pressed="false">{{focus_stop_5}}</button>
      </div>
      <div class="focus-mode" role="group" aria-label="{{mode_label}}">
       <button type="button" data-mode="light" data-focus-mode="light" aria-pressed="true" aria-label="{{light}}" title="{{light}}">{{light_short}}</button>
@@ -109,16 +113,17 @@
      <div class="lens-world">
       <img id="focus-image" src="assets/cover-scene-light-large.png" width="2880" height="1800" fetchpriority="high" alt="{{focus_alt}}">
       <svg class="lens-reticle-svg" viewBox="0 0 1200 750" aria-hidden="true">
-       <rect class="lens-box" x="184" y="220" width="398" height="360" rx="10"/>
+       <rect class="lens-box" x="188" y="110" width="392" height="480" rx="10"/>
       </svg>
      </div>
      <div class="lens-overlay" aria-hidden="true">
       <div class="lens-callout" data-active-note="0">
        <svg class="lens-arrows" viewBox="0 0 1200 750">
-        <path data-arrow="1" d="M 804 422 C 778 416, 760 406, 745 398"/>
-        <path data-arrow="2" d="M 336 335 C 358 335, 374 340, 392 346"/>
-        <path data-arrow="3" d="M 336 482 C 354 480, 368 480, 381 480"/>
-        <path data-arrow="4" d="M 864 205 C 888 205, 908 212, 926 222"/>
+        <path data-arrow="1" d="M 764 424 C 748 416, 734 406, 722 398"/>
+        <path data-arrow="2" d="M 356 308 C 374 312, 390 318, 402 322"/>
+        <path data-arrow="3" d="M 356 456 C 372 452, 384 446, 396 442"/>
+        <path data-arrow="4" d="M 368 410 C 376 446, 382 472, 385 492"/>
+        <path data-arrow="5" d="M 864 205 C 888 205, 908 212, 924 222"/>
        </svg>
        <div class="lens-note lens-note-1" data-note="1">
         <span class="lens-note-kicker">{{focus_note_1_title}}</span>
@@ -139,6 +144,15 @@
         <span class="lens-note-kicker">{{focus_note_4_title}}</span>
         <span class="ink-line">{{focus_note_4_l1}}</span>
         <span class="ink-line">{{focus_note_4_l2}}</span>
+        <div class="grain-swatch">
+         <img class="grain-swatch-img grain-swatch-light" src="assets/grain-macro-light.png?v={{asset_version}}" width="640" height="400" alt="{{focus_note_4_title}}">
+         <img class="grain-swatch-img grain-swatch-dark" src="assets/grain-macro-dark.png?v={{asset_version}}" width="640" height="400" alt="{{focus_note_4_title}}">
+        </div>
+       </div>
+       <div class="lens-note lens-note-5" data-note="5">
+        <span class="lens-note-kicker">{{focus_note_5_title}}</span>
+        <span class="ink-line">{{focus_note_5_l1}}</span>
+        <span class="ink-line">{{focus_note_5_l2}}</span>
        </div>
       </div>
      </div>
@@ -233,6 +247,7 @@
 </section>
 <div class="fold-gate" data-gate="gallery" data-dir="-1" data-from="#craft .craft-bento" data-to="#gallery .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
+ <svg class="bamboo-sprig bamboo-sprig--gate" viewBox="0 0 140 110" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-linecap="round"><path d="M12 102 Q38 68 66 40" fill="none" stroke-width="1.2" opacity=".6"/><path d="M66 40 Q88 28 108 36 Q88 46 66 40 Z" stroke="none"/><path d="M52 54 Q70 72 72 92 Q54 78 52 54 Z" stroke="none"/><path d="M36 70 Q18 54 6 38 Q26 50 36 70 Z" stroke="none" opacity=".78"/></g></svg>
  <span class="gate-emboss">{{gate_4_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
@@ -250,7 +265,7 @@
     <div class="crease" aria-hidden="true"></div><span class="crease-tab" aria-hidden="true"><b>‹ ›</b></span>
     <input id="crease-range" class="crease-range" type="range" min="0" max="100" value="56" aria-label="{{compare_range}}" aria-valuetext="{{crease_init_valuetext}}">
    </div>
-   <figcaption class="stage-foot"><p><span class="plate-number" aria-hidden="true">01 / 05</span><span id="scene-caption">{{chat_caption}}</span></p><a class="enlarge" data-enlarge data-lightbox href="assets/chat-light-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a></figcaption>
+   <figcaption class="stage-foot"><p><span class="plate-number" aria-hidden="true">01 / 04</span><span id="scene-caption">{{chat_caption}}</span></p><a class="enlarge" data-enlarge data-lightbox href="assets/chat-light-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a></figcaption>
   </figure>
  </div>
  <noscript><div class="static-scenes"><p>{{static_gallery}}</p>{{static_links_html}}</div></noscript>
@@ -270,9 +285,9 @@
    <a class="store-link" href="{{store_url}}">{{store_install}} ↗</a>{{stats_html}}
    <div class="palette" role="group" aria-label="{{palette_label}}">
     <span><i aria-hidden="true" style="background:#F8F7F4"></i><span class="swatch-label">{{light}}<code>#F8F7F4</code></span></span>
-    <span><i aria-hidden="true" style="background:#201F1D"></i><span class="swatch-label">{{dark}}<code>#201F1D</code></span></span>
-    <span><i aria-hidden="true" style="background:#D97757"></i><span class="swatch-label">{{clay}}<code>#D97757</code></span></span>
-    <span><i aria-hidden="true" style="background:#6DA9DC"></i><span class="swatch-label">{{ink_blue}}<code>#6DA9DC</code></span></span>
+    <span><i aria-hidden="true" style="background:#1B1A18"></i><span class="swatch-label">{{dark}}<code>#1B1A18</code></span></span>
+    <span><i aria-hidden="true" style="background:#AC4B2B"></i><span class="swatch-label">{{clay}}<code>#AC4B2B</code></span></span>
+    <span><i aria-hidden="true" style="background:#C49354"></i><span class="swatch-label">{{honey_kraft}}<code>#C49354</code></span></span>
    </div>
   </div>
   <div class="install-card">

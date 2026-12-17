@@ -38,8 +38,10 @@
   await sleep(400);
   check(all('.plate img').length === 2 && root.dataset.theme === 'dark' && crease() === (mobile ? 50 : 44), 'theme burst and rest value');
   await waitFor(() => $('#focus-image').src.endsWith('cover-scene-large.png'), 'focus image follows theme');
-  for (let i=0; i<10; i++) {
-    tabs[i%5].click();
+  check(all('[data-focus-stop]').length === 6 && $('#focus-story').dataset.focusMode === 'dark', '6 focus stops and dark macro');
+  check(all('.bamboo-sprig').length >= 1 && $('.grain-swatch-dark') !== null && root.scrollWidth <= innerWidth, 'bamboo and grain swatch');
+  for (let i=0; i<8; i++) {
+    tabs[i%4].click();
     await sleep(35);
     check(all('.plate img').length <= 4, 'bounded layers');
   }
@@ -175,13 +177,13 @@
     for (const side of ['light','dark']) {
       let failed = false;
       HTMLImageElement.prototype.decode = function() {
-        if (this.src.endsWith('editor-' + side + '.png')) {
+        if (this.src.endsWith('diff-' + side + '.png')) {
           failed = true;
           return Promise.reject(Error('Simulated missing image'));
         }
         return originalDecode.call(this);
       };
-      $('#tab-editor').click();
+      $('#tab-diff').click();
       await waitFor(() => failed && stage.ariaBusy === 'false','failed ' + side);
       check(pair.every((img,i) => img.src === old[i]) && stage.dataset.scene === 'files' &&
         $('#tab-files').ariaSelected === 'true' && stage.classList.contains('load-error') &&

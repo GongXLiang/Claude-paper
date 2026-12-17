@@ -4,7 +4,7 @@
 
 # Claude Paper Theme
 
-**Warm Paper & Warm Night Themes, 455 Original File Icons & Bundled CJK Fonts for Orca**
+**Bamboo Laid & Ink Bamboo (Paper-Grain) + Plain Xuan & Pine Ink Themes, 455 Original File Icons & Bundled CJK Fonts for Orca**
 
 [![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
 [![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
@@ -29,13 +29,13 @@ orca plugin install GongXLiang/Claude-paper --json
 
 After installing, open **Settings → Appearance** and select:
 
-- Light theme & light terminal theme: `Claude Paper · 暖纸`
-- Dark theme & dark terminal theme: `Claude Paper · 暖夜`
+- Light theme & light terminal theme: `Claude Paper · 竹笺` (*Bamboo Laid*, paper grain; or solid `Claude Paper · 素宣` / *Plain Xuan*; light terminal: `Claude Paper · 素宣`)
+- Dark theme & dark terminal theme: `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain; or solid `Claude Paper · 松烟` / *Pine Ink*; dark terminal: `Claude Paper · 松烟`)
 - Icon theme: `Claude Paper · 纸折图标`
 - Interface font: `WenKai Paper` (or `IBM Plex Sans`)
 - Terminal & editor font: `Maple Mono CN` (or `IBM Plex Mono`)
 
-Warm Paper and Warm Night use solid backgrounds by default. Keep **Left sidebar appearance** on **Default** so Orca's sidebar tint does not wash out Warm Paper. For textured paper with pale-gold bamboo accents, choose `Claude Paper · 暖纸（纸纹）` (fine horizontal laid ribs, `opacity: 1.0`) or `Claude Paper · 暖夜（纸纹）` (silky *kōzo* washi fibres over the harmonized `#1B1A18` / `#201F1D` palette, `opacity: 1.0`) and lower **Background opacity** to `0.75–0.80` so Native Chat and Terminal show balanced, matched grain (Native Chat caps translucency at `0.80`, whereas `0.20–0.70` makes Terminal grain stronger directly). Sidebars, editors, cards and composers stay opaque.
+`竹笺` (*Bamboo Laid*) and `墨竹` (*Ink Bamboo*) pair seamless `960 × 960` handmade paper grain and champagne-gold bamboo strokes (`opacity: 1.0`) with the quiet warm surfaces of `素宣` (*Plain Xuan*) and `松烟` (*Pine Ink*). Keep **Left sidebar appearance** on **Default** so Orca's sidebar tint stays aligned, and set **Background opacity** to `0.75–0.80` so Native Chat (capped at `0.80` by Orca) and Terminal show balanced grain. Switch to `素宣` / `松烟` whenever you prefer pure solid colors. Sidebars, editors, cards and composers stay opaque.
 
 Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually. If you want Chat to use its own dedicated warm paper surface rather than mirroring your terminal background, keep **Match Terminal Appearance** turned off.
 
@@ -45,23 +45,23 @@ Click any screenshot below to view the full 2880 × 1800 capture.
 
 ### Chat & split workspace
 
-[![Warm Paper native Chat beside code and file tree](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
+[![Bamboo Laid paper-grain native Chat beside TSX code and file tree](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
 
-Also available in [Warm Night](docs/assets/chat-dark-large.png).
+Also available in [Ink Bamboo (dark paper grain)](docs/assets/chat-dark-large.png).
 
 ### Dual-agent terminal split
 
-[![Claude Code and Codex running side by side in Warm Night](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
+[![Claude Code and Codex running side by side in Ink Bamboo](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
 
-Also available in [Warm Paper](docs/assets/agents-light-large.png).
+Also available in [Bamboo Laid (light paper grain)](docs/assets/agents-light-large.png).
 
-### Editor & diff review
+### Files & diff review
 
-| Editor · Warm Paper | Diff · Warm Night |
+| Files · Bamboo Laid | Diff · Ink Bamboo |
 | --- | --- |
-| [![Native Orca editor in Warm Paper](docs/assets/editor-light.png)](docs/assets/editor-light-large.png) | [![Native Orca diff review in Warm Night](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
+| [![Rendered Markdown preview and expanded file tree in Bamboo Laid](docs/assets/files-light.png)](docs/assets/files-light-large.png) | [![Native Orca side-by-side diff review in Ink Bamboo](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
 
-More views: [Dark editor](docs/assets/editor-dark-large.png) · [Light diff](docs/assets/diff-light-large.png) · [Warm Paper files](docs/assets/files-light-large.png) · [Warm Night files](docs/assets/files-dark-large.png)
+More views: [Light diff](docs/assets/diff-light-large.png) · [Ink Bamboo files](docs/assets/files-dark-large.png)
 
 ## File icons
 

@@ -67,9 +67,9 @@
     await sweep('chat',-1);
     await sweep('files',-1,() => key($('#tab-chat'),'ArrowLeft'));
     await sweep('chat',1,() => key($('#tab-files'),'ArrowRight'));
-    const burst = ['files','agents','diff','chat','editor'];
+    const burst = ['files','agents','diff','chat'];
     for (const scene of burst) {click(scene); await sleep(90);}
-    await rest('editor');
+    await rest('chat');
     assert(maxImages <= 4 && maxLayers <= 1,'bounded burst');
     let late = false;
     proto.decode = function() {
@@ -92,7 +92,7 @@
     await rest('diff');
     assert($('#status').classList.contains('is-error') && !panel.classList.contains('loading'), 'failed decode recovery');
     proto.decode = decode;
-    await sweep('agents',-1,undefined,true);
+    await sweep('agents',1,undefined,true);
     if (reduced) assert(plateAnimations === 0 && overlays === 0 && !plate.hasAttribute('data-scrub'), 'instant reduced motion');
     else assert(plateAnimations > 0 && maxLayers === 1,'single animated pair');
 

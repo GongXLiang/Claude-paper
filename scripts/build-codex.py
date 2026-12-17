@@ -5,7 +5,7 @@ import json, plistlib
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'extras' / 'codex'
 DEST.mkdir(parents=True, exist_ok=True)
-for mode, name in [('light', 'Warm Paper'), ('dark', 'Warm Night')]:
+for mode, name in [('light', 'Plain Xuan'), ('dark', 'Pine Ink')]:
     app = json.loads((ROOT / f'themes/{mode}.json').read_text(encoding='utf-8'))
     tokens = app['tokens']
     settings = [{'settings': {

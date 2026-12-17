@@ -4,7 +4,7 @@
 
 # Claude Paper Theme
 
-**面向 Orca 的暖纸与暖夜双模式主题、455 枚原创文件图标与四组内置中英文字体**
+**面向 Orca 的「竹笺 / 墨竹」纸纹与「素宣 / 松烟」纯色主题、455 枚原创文件图标与四组内置中英文字体**
 
 [![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
 [![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
@@ -27,9 +27,9 @@
 orca plugin install GongXLiang/Claude-paper --json
 ```
 
-安装完成后，打开「设置 → 外观」依次选好即可：浅色主题与浅色终端选 `Claude Paper · 暖纸`，深色主题与深色终端选 `Claude Paper · 暖夜`，文件图标选 `Claude Paper · 纸折图标`。因为 Orca 不会自动改动你原本的字体配置，界面字体需要手动切到 `WenKai Paper` 或 `IBM Plex Sans`，终端与编辑器字体选 `Maple Mono CN` 或 `IBM Plex Mono`。
+安装完成后，打开「设置 → 外观」依次选好即可：浅色主题推荐纸纹版 `Claude Paper · 竹笺`（或纯色 `Claude Paper · 素宣`；浅色终端选 `Claude Paper · 素宣`），深色主题推荐纸纹版 `Claude Paper · 墨竹`（或纯色 `Claude Paper · 松烟`；深色终端选 `Claude Paper · 松烟`），文件图标选 `Claude Paper · 纸折图标`。因为 Orca 不会自动改动你原本的字体配置，界面字体需要手动切到 `WenKai Paper` 或 `IBM Plex Sans`，终端与编辑器字体选 `Maple Mono CN` 或 `IBM Plex Mono`。
 
-暖纸和暖夜默认使用纯色背景；建议将**左侧边栏外观**保持为**默认**（若改为「色调」，Orca 宿主混色会让浅色侧栏偏灰）。想看纸张纹理与淡金竹叶点缀，可选 `Claude Paper · 暖纸（纸纹）`（细密横条竹帘宣纸 + 淡香槟金竹叶，图层透明度 `1.0`）或 `Claude Paper · 暖夜（纸纹）`（丝绒楮皮棉纤维 + 乌金描金竹叶，协调深墨炭 `#1B1A18` 侧栏 / `#201F1D` 主面板，图层透明度 `1.0`），再将**背景透明度**调至 `0.75–0.80` 甜点区间，对话与终端就能呈现接近一致的均衡纸纹质感（Orca 原生对话最低会保持 `0.80` 不透明度，继续降到 `0.20–0.70` 主要增强终端纹理浓度）。侧栏、编辑器、卡片与输入框仍保持不透明。
+建议将**左侧边栏外观**保持为**默认**（若改为「色调」，Orca 宿主混色会让浅色侧栏偏灰）。两款纸纹主打版分别采用 `960 × 960` 无缝平铺材质：`Claude Paper · 竹笺`（细密横条竹帘宣纸 + 淡香槟金竹叶）与 `Claude Paper · 墨竹`（丝绒楮皮棉纤维 + 乌金描金竹叶，协调 `#1B1A18` 侧栏 / `#201F1D` 主面板），图层不透明度均为 `1.0`。将**背景透明度**调至 `0.75–0.80` 甜点区间，原生对话（Orca 最低保底 `0.80` 不透明度）与终端便会呈现接近 1:1 的纸纹手感；若偏好纯粹素面底色，切换到 `素宣` / `松烟` 即可。侧栏、编辑器、卡片与输入框保持不透明。
 
 如果想保留截图里那套独立的暖纸对话配色，保持「匹配终端外观」关闭即可；偏爱聊天区域直接跟随终端底色时，再按需打开。
 
@@ -39,23 +39,23 @@ orca plugin install GongXLiang/Claude-paper --json
 
 ### 对话与代码分屏
 
-[![暖纸模式下的原生 Chat、代码编辑器与文件树](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
+[![竹笺模式下的原生 Chat、TSX 编辑器与文件树](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
 
-同步提供[暖夜模式](docs/assets/chat-dark-large.png)效果。
+同步提供[墨竹（深色纸纹）](docs/assets/chat-dark-large.png)效果。
 
 ### 双智能体终端协作
 
-[![暖夜模式下 Claude Code 与 Codex 左右分屏协作](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
+[![墨竹模式下 Claude Code 与 Codex 左右分屏协作](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
 
-同步提供[暖纸模式](docs/assets/agents-light-large.png)效果。
+同步提供[竹笺（浅色纸纹）](docs/assets/agents-light-large.png)效果。
 
-### 编辑器与差异审阅
+### 文件树与差异审阅
 
-| 暖纸 · 编辑器 | 暖夜 · 差异审阅 |
+| 竹笺 · 文件与预览 | 墨竹 · 并排差异审阅 |
 | --- | --- |
-| [![Orca 原生代码编辑器暖纸视图](docs/assets/editor-light.png)](docs/assets/editor-light-large.png) | [![Orca 原生差异审阅暖夜视图](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
+| [![Orca Markdown 预览与展开文件树（竹笺）](docs/assets/files-light.png)](docs/assets/files-light-large.png) | [![Orca 原生并排差异审阅（墨竹）](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
 
-更多截图：[深色编辑器](docs/assets/editor-dark-large.png) · [浅色差异](docs/assets/diff-light-large.png) · [暖纸文件树](docs/assets/files-light-large.png) · [暖夜文件树](docs/assets/files-dark-large.png)
+更多截图：[竹笺差异](docs/assets/diff-light-large.png) · [墨竹文件树](docs/assets/files-dark-large.png)
 
 ## 文件图标
 

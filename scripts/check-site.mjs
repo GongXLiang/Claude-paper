@@ -33,10 +33,18 @@ for(const asset of manifest.screenshots){
   total+=png(asset.path,1600,1000,1536*1024);checked.add(asset.path);
 }
 assert.ok(total<=8*1024*1024);
-for(const scene of ['chat','agents','diff','editor','files'])for(const mode of ['light','dark']){
+for(const scene of ['chat','diff','agents','files'])for(const mode of ['light','dark']){
   const name=`${scene}-${mode}`;
   if(!checked.has(`docs/assets/${name}.png`))png(`docs/assets/${name}.png`,1600,1000,1536*1024);
   png(`docs/assets/${name}-large.png`,2880,1800,4*1024*1024);
+}
+png('docs/assets/cover-scene-light-large.png',2880,1800,4*1024*1024);
+png('docs/assets/cover-scene-large.png',2880,1800,4*1024*1024);
+png('docs/assets/cover-chat-light-large.png',2880,1800,4*1024*1024);
+png('docs/assets/cover-chat-dark-large.png',2880,1800,4*1024*1024);
+for(const mode of ['light','dark']){
+  png(`docs/assets/site-paper-${mode}.png`,320,320,256*1024);
+  png(`docs/assets/grain-macro-${mode}.png`,640,400,512*1024);
 }
 for(const name of ['icons','icons-zh'])png(`docs/assets/${name}.png`,1600,1000,1536*1024);
 png(manifest.icon,256,256,256*1024);
@@ -65,6 +73,8 @@ assert.equal([...html.matchAll(/class="style-card"/g)].length,180,page);
 assert.equal([...html.matchAll(/class="style-pill"/g)].length,455,page);
 assert.equal([...html.matchAll(/class="style-sec"/g)].length,25,page);
 assert.equal([...html.matchAll(/class="style-index"/g)].length,2,page);
+assert.equal([...html.matchAll(/data-focus-stop="/g)].length,6,page);
+assert.ok(html.includes('class="grain-swatch"')&&html.includes('assets/grain-macro-light.png')&&html.includes('assets/grain-macro-dark.png'),page);
 assert.ok(!html.includes('id="icon-stage"')&&!html.includes('class="specimen"'),page);
 const runtime=new Set(['f','i','label','n','p','pattern','q']);
 const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
@@ -161,6 +171,6 @@ assert.deepEqual(Object.keys(theme.folderNames),[]);
 assert.deepEqual(Object.keys(theme.folderNamesExpanded),[]);
 assert.equal(catalogue.length,Object.keys(theme.fileExtensions).length+Object.keys(theme.fileNames).length);
 assert.equal(new Set(catalogue.map(row=>row.path)).size,catalogue.length);
-for(const lang of ['en','zh'])assert.deepEqual(Object.keys(copy[lang].scenes),['chat','agents','diff','editor','files']);
+for(const lang of ['en','zh'])assert.deepEqual(Object.keys(copy[lang].scenes),['chat','diff','agents','files']);
 assert.ok(existsSync(resolve(root,'docs/vendor/NOTICE.txt')));
-console.log(`Passed: bilingual pages/READMEs/examples, ten whole-window previews + ten 2880px masters, cover, specimens and identity; metadata, sizes, links, alt text, unique IDs and no-JS fallbacks. Store gallery ${(total/1024).toFixed(0)} KiB.`);
+console.log(`Passed: bilingual pages/READMEs/examples, eight whole-window previews + twelve 2880px masters, paper textures, cover, specimens and identity; metadata, sizes, links, alt text, unique IDs and no-JS fallbacks. Store gallery ${(total/1024).toFixed(0)} KiB.`);

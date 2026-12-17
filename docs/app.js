@@ -21,7 +21,7 @@
   const lightSweep = document.querySelector('.light-sweep');
   const languageLink = document.querySelector('[data-language-link]');
   const params = new URLSearchParams(location.search);
-  const aliases = {terminal:'agents',cli:'agents',icons:'files'};
+  const aliases = {terminal:'agents',cli:'agents',icons:'files',editor:'chat'};
   if (aliases[params.get('scene')]) params.set('scene', aliases[params.get('scene')]);
   let chosen = root.dataset.preference || null;
   let sceneChosen = params.has('scene');
@@ -38,6 +38,8 @@
     statusTimer = setTimeout(() => {status.textContent = ''; status.classList.remove('is-error');}, 5000);
   }
   async function syncFocusImage(mode) {
+    const focusEl = $('#focus-story');
+    if (focusEl) focusEl.dataset.focusMode = mode;
     if (!focusImage) return;
     const seq = ++focusImgSeq;
     const targetRel = mode === 'dark' ? 'assets/cover-scene-large.png' : 'assets/cover-scene-light-large.png';
@@ -97,7 +99,7 @@
   function applyTheme(mode) {
     if (mode !== root.dataset.theme) triggerLightSweep(mode);
     root.dataset.theme = panel.dataset.mode = mode;
-    $('meta[name="theme-color"]').content = mode === 'light' ? '#F8F7F4' : '#201F1D';
+    $('meta[name="theme-color"]').content = mode === 'light' ? '#F8F7F4' : '#1B1A18';
     navThemeToggle.setAttribute('aria-label', mode === 'dark' ? navThemeToggle.dataset.labelLight : navThemeToggle.dataset.labelDark);
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     syncFocusImage(mode);
@@ -621,7 +623,7 @@
   window.addEventListener('resize', () => {fitLens(); moveFocusInk();});
 
   let focusTl = null, focusTrigger = null, focusClickTween = null;
-  let focusStopTimes = [0, 1.85, 4.15, 6.45, 8.75];
+  let focusStopTimes = [0, 1.85, 4.15, 6.45, 8.75, 11.05];
   if (focusStory && window.gsap) {
     const rectAttrs = ({x, y, w, h}) => ({x, y, width: w, height: h});
     const camFor = (box, s) => ({
@@ -630,16 +632,17 @@
       s
     });
     const STOPS = [
-      {box: {x: 184, y: 220, w: 398, h: 360}, s: 1.28},
-      {box: {x: 598, y: 204, w: 386, h: 242}, s: 1.34},
-      {box: {x: 598, y: 444, w: 386, h: 244}, s: 1.36},
-      {box: {x: 1002, y: 172, w: 190, h: 424}, s: 1.38}
+      {box: {x: 188, y: 110, w: 392, h: 480}, s: 1.24},
+      {box: {x: 598, y: 148, w: 390, h: 244}, s: 1.32},
+      {box: {x: 602, y: 378, w: 382, h: 202}, s: 1.34},
+      {box: {x: 600, y: 550, w: 384, h: 148}, s: 1.36},
+      {box: {x: 1002, y: 120, w: 190, h: 460}, s: 1.38}
     ];
     const cam0 = {x: 0, y: 0, s: 1};
     const cams = [cam0, ...STOPS.map(st => camFor(st.box, st.s))];
     focusTl = gsap.timeline({paused: true, onUpdate: () => {
       const t = focusTl.time();
-      const idx = t < 0.9 ? 0 : t < 3.0 ? 1 : t < 5.3 ? 2 : t < 7.6 ? 3 : 4;
+      const idx = t < 0.9 ? 0 : t < 3.0 ? 1 : t < 5.3 ? 2 : t < 7.6 ? 3 : t < 9.9 ? 4 : 5;
       setFocusUI(idx);
     }});
     focusTl.set(lensWorld, {x: 0, y: 0, scale: 1}, 0);
@@ -690,6 +693,7 @@
     buildStep(2, 2.45);
     buildStep(3, 4.75);
     buildStep(4, 7.05);
+    buildStep(5, 9.35);
     focusTl.time(0);
     setFocusUI(0);
   }
@@ -1181,7 +1185,7 @@
       gsap.matchMedia().add('(min-width: 960px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)', () => {
         focusTrigger = ScrollTrigger.create({
           trigger: '#focus-story', start: 'top 68px',
-          end: () => '+=' + Math.min(innerHeight * 3.0, 2700),
+          end: () => '+=' + Math.min(innerHeight * 3.4, 3000),
           pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.45,
           refreshPriority: 10, animation: focusTl, invalidateOnRefresh: true
         });
@@ -1304,11 +1308,25 @@
         ));
       }
 
+      // Subtle reversible bamboo-sprig wind sway on scroll
+      const sprigs = [...document.querySelectorAll('.bamboo-sprig')];
+      sprigs.forEach((sprig, idx) => {
+        const sign = sprig.closest('[data-dir="-1"]') ? -1 : 1;
+        const trig = sprig.closest('.fold-gate, .hero') || sprig;
+        items.push(gsap.fromTo(sprig,
+          {rotation: -2.2 * sign, y: 10},
+          {rotation: 2.2 * sign, y: -12 + (idx % 2) * 4, ease: 'none',
+            scrollTrigger: {trigger: trig, start: 'top 92%', end: 'bottom 12%', scrub: true, invalidateOnRefresh: true}
+          }
+        ));
+      });
+
       return () => {
         entryObserver?.disconnect();
         items.forEach(item => {item.scrollTrigger?.kill(); item.kill?.();});
         for (const st of gateStates) {st.static = true; applyGateProgress(st, 1);}
         craftLayers.forEach(el => gsap.set(el, {clearProps: 'all'}));
+        sprigs.forEach(el => gsap.set(el, {clearProps: 'all'}));
       };
     });
 

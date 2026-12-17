@@ -98,13 +98,13 @@ async function verify(browser, base) {
   let page = await open();
   await page.evaluate(() => {
     for (const id of ['scope','integrations','example']) document.getElementById(id).open = true;
-    document.querySelector('[data-style-filter=multi]').click();
+    document.querySelector('[data-style-lens=color]').click();
     document.querySelector('[data-icon-size="16"]').click();
   });
   await stable(page);
   results.files = await fraction(page, '#files', .42);
   assert.equal(await page.locator('#scope[open],#integrations[open],#example[open]').count(), 3);
-  assert.equal(await page.locator('[data-style-filter=multi][aria-pressed=true]').count(), 1);
+  assert.equal(await page.locator('[data-style-lens=color][aria-pressed=true]').count(), 1);
   assert.equal(await page.locator('#icon-style-stats').getAttribute('data-size'), '16');
   await page.close();
 

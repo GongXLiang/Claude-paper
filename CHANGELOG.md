@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.8.0 — Paper-grain themes, Orca 1.4.310+ palette, WenKai GB & 180-family icons
+
+- Expanded the theme family into four paired palettes: renamed the solid editions to **Plain Xuan (`素宣`)** and **Pine Ink (`松烟`)**, and introduced two seamless `960 × 960` tiled paper-grain variants — **Bamboo Laid (`竹笺`)** with laid paper ribs and pale-gold bamboo strokes, and **Ink Bamboo (`墨竹`)** with sumi-washi cotton fibres and antique champagne-gold bamboo tuned around `#1B1A18` / `#201F1D` surfaces.
+- Adapted both app themes to Orca 1.4.310+ E′ capsule tabs and rounded split cards (`PR #57460`), and expanded `tokenColors` from 19 to **26** semantic syntax rules covering fine-grained JS/TS/JSX/TSX scopes (`PR #65093`), synchronized with the Codex CLI `.tmTheme` companions.
+- Rebuilt **`WenKai Paper`** from LXGW WenKai GB v1.530 (`6,765` CJK + ASCII characters) and updated **`Maple Mono CN`** v7.9 (`3,764` glyphs) via reproducible `scripts/build-fonts.py` with offline site font subsets (`docs/assets/fonts/*-Site-*.woff2`) and SIL OFL 1.1 notices.
+- Redrew the `455` original file SVGs (`458` manifest mappings alongside uniform honey-kraft folders) into **180 distinct visual families** using baked path geometry (`scripts/icon_geometry.py`, no masks or clip paths; minimum icon contrast `3.06`), giving package manifests, lockfiles, configs, ML/assembly, archives, and media formats dedicated motifs.
+- Redesigned the bilingual showcase website (`docs/index.html`, `docs/zh-CN.html`) with Folded Light (`103°` develop sweep), a 6-stop Focus Lens (including `1:1` Paper Grain macro inspection), a searchable 180-family icon sheet filterable by purpose or color with an optical loupe, Bookmark Hop language switching, and centered logo README headers.
+- Recaptured all paired paper-grain workspace scenes (`chat`, `diff`, `agents`, `files` at `2880 × 1800` & `1600 × 1000`), refreshed the bilingual icon specimens (`docs/assets/icons{,-zh}.png`), and rebuilt the Orca store cover (`docs/assets/cover.png` using unclipped `16:10` Dual Native Chat plates `cover-chat-{light,dark}-large.png`, 4 tactile swatches, and a 103°-creased 10-slip Paper Fold origami fan) along with updated store metadata and 6-image gallery. Data-only execution (`execution: "data"`) and WCAG `≥ 4.5:1` contrast (`4.55` light / `5.12` dark) remain preserved.
+
+将主题拓展为两套四款配色：原有纯色双主题更名为「素宣」（Plain Xuan）与「松烟」（Pine Ink），并新增两款无缝 `960 × 960` 平铺纸纹主题——浅色「竹笺」（Bamboo Laid，横向帘纹配淡金竹影）与深色「墨竹」（Ink Bamboo，面向 OLED 的 `#1B1A18` / `#201F1D` 乌纸棉纤维配香槟金竹影）。同步适配 Orca 1.4.310+ 胶囊标签与圆角分屏卡片层次（`PR #57460`），并将 `tokenColors` 从 19 条扩展至 26 条精细 JS/TS/JSX/TSX 语法规则（`PR #65093`），同步更新 Codex 配套 `.tmTheme`。基于霞鹜文楷 GB v1.530 与 Maple Mono CN v7.9 重建随包字体（分别覆盖 6,765 与 3,764 个字符）并新增站点子集构建流程与 SIL OFL 1.1 说明。将 455 枚原创文件图标（含统一牛皮纸文件夹共 458 项映射）重绘归纳为 180 个视觉家族并烘焙纯路径几何数据。重构中英文展示网页与实拍截图阵容（引入 103° 明暗同纸光扫对照、6 档局部放大镜头含 1:1 纸纹微距、支持用途/色系筛选与光学放大镜的 180 族图标图鉴及原地书签语言切换），同步更新社区商店首图（完整 16:10 无裁剪双端原生对话实拍、4 枚质感色卡与 103° 折纸书签扇面）及 6 张商店展示截图，继续保持纯数据插件权限边界（`execution: "data"`）与 ≥ 4.5:1 文本对比度。
+
 ## 0.7.1 — Origami orca logo and refreshed store cover
 
 - Replaced the plugin icon (`docs/assets/icon.png` and `docs/assets/identity-master.png`) with a terracotta-ground origami orca featuring a 6-petal botanical eye motif, with provenance documented in `docs/IDENTITY.md`.

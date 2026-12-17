@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "claude-paper",
   "name": "Claude Paper Theme",
-  "version": "0.7.1",
-  "description": "Warm Paper & Warm Night themes (solid + optional paper grain), 455 original file icons, and 4 bundled OFL fonts for Orca. Preview: https://gongxliang.github.io/Claude-paper/",
+  "version": "0.8.0",
+  "description": "Paper-grain & solid Orca themes (Bamboo Laid / Ink Bamboo & Plain Xuan / Pine Ink), 455 original file icons, and 4 bundled OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"
   },
@@ -12,34 +12,34 @@
     "themes": [
       {
         "id": "claude-paper-light",
-        "title": "Claude Paper · 暖纸",
+        "title": "Claude Paper · 素宣",
         "path": "themes/light.json"
       },
       {
         "id": "claude-paper-light-paper",
-        "title": "Claude Paper · 暖纸（纸纹）",
+        "title": "Claude Paper · 竹笺",
         "path": "themes/light-paper.json"
       },
       {
         "id": "claude-paper-dark",
-        "title": "Claude Paper · 暖夜",
+        "title": "Claude Paper · 松烟",
         "path": "themes/dark.json"
       },
       {
         "id": "claude-paper-dark-paper",
-        "title": "Claude Paper · 暖夜（纸纹）",
+        "title": "Claude Paper · 墨竹",
         "path": "themes/dark-paper.json"
       }
     ],
     "terminalThemes": [
       {
         "id": "claude-paper-terminal-light",
-        "title": "Claude Paper · 暖纸",
+        "title": "Claude Paper · 素宣",
         "path": "themes/terminal-light.json"
       },
       {
         "id": "claude-paper-terminal-dark",
-        "title": "Claude Paper · 暖夜",
+        "title": "Claude Paper · 松烟",
         "path": "themes/terminal-dark.json"
       }
     ],
@@ -162,38 +162,38 @@
   "homepage": "https://gongxliang.github.io/Claude-paper/",
   "cover": {
     "path": "docs/assets/cover.png",
-    "alt": "Claude Paper Folded Light cover: Warm Paper and Warm Night split diagonally across Orca Chat and code, with eight core swatches."
+    "alt": "Claude Paper store cover: Bamboo Laid and Ink Bamboo Native Chat split across a 103° crease, with 4 paper swatches and fanned Paper Fold icons."
   },
   "screenshots": [
     {
       "path": "docs/assets/chat-light.png",
-      "alt": "Complete native Orca 1.4.310 workspace in Warm Paper: JS editor, native Chat with file links and inline code, and Explorer.",
-      "caption": "暖纸 · 对话与分屏工作区 / Warm Paper · Chat & split"
+      "alt": "Complete native Orca 1.4.310 workspace in Bamboo Laid paper grain: DateBadge.tsx TSX editor, Native Chat with 6 changed files, and 180-family Explorer.",
+      "caption": "竹笺 · 对话与 TSX 分屏 / Bamboo Laid · Chat & TSX"
     },
     {
       "path": "docs/assets/chat-dark.png",
-      "alt": "Complete native Orca 1.4.310 workspace in Warm Night: capsule tabs, JS editor, native Chat, and Paper Fold file icons.",
-      "caption": "暖夜 · 对话与分屏工作区 / Warm Night · Chat & split"
+      "alt": "Complete native Orca 1.4.310 workspace in Ink Bamboo paper grain: capsule tabs, DateBadge.tsx TSX editor, Native Chat, and Paper Fold file icons.",
+      "caption": "墨竹 · 对话与 TSX 分屏 / Ink Bamboo · Chat & TSX"
     },
     {
-      "path": "docs/assets/icons.png",
-      "alt": "Light/dark Paper Fold specimen sheet: 36 file icons across 180 families with closed and open honey-kraft folders (rendered SVGs).",
-      "caption": "纸折图标 · 455 枚文件标明暗对照 / Paper Fold · Icons"
-    },
-    {
-      "path": "docs/assets/files-dark.png",
-      "alt": "Warm Night in Orca: rendered Markdown preview beside the file tree, with honey-kraft folders shown open and closed.",
-      "caption": "暖夜 · 文档与文件树 / Warm Night · Files & Markdown"
+      "path": "docs/assets/agents-light.png",
+      "alt": "Complete native Orca in Bamboo Laid paper grain: real Claude Code and Codex CLI sessions side by side over subtle laid ribs and pale-gold bamboo.",
+      "caption": "竹笺 · Claude Code 与 Codex 分屏 / Bamboo Laid · Dual Agents"
     },
     {
       "path": "docs/assets/diff-dark.png",
-      "alt": "Complete native Orca 1.4.310 diff review in Warm Night showing public date-kit changes alongside Source Control.",
-      "caption": "暖夜 · 原生差异审阅 / Warm Night · Diff review"
+      "alt": "Complete native Orca 1.4.310 side-by-side diff review in Ink Bamboo showing multi-language changes alongside Source Control.",
+      "caption": "墨竹 · 原生并排差异审阅 / Ink Bamboo · Side-by-Side Diff"
     },
     {
-      "path": "docs/assets/agents-dark.png",
-      "alt": "Complete native Orca: real Claude Code and Codex CLI sessions reviewing the same public task side by side.",
-      "caption": "暖夜 · Claude Code 与 Codex 同屏 / Agents split"
+      "path": "docs/assets/files-dark.png",
+      "alt": "Ink Bamboo in Orca: rendered WenKai Paper Markdown preview beside the expanded 180-family file tree and honey-kraft folders.",
+      "caption": "墨竹 · 排版预览与 180 族文件树 / Ink Bamboo · Markdown & Files"
+    },
+    {
+      "path": "docs/assets/icons.png",
+      "alt": "Plain Xuan / Bamboo Laid and Pine Ink / Ink Bamboo Paper Fold specimen sheet: 36 representative marks across 180 families and 455 original file SVGs.",
+      "caption": "纸折图标 · 180 族 455 枚文件标图鉴 / Paper Fold · 455 Icons"
     }
   ],
   "icon": "docs/assets/icon.png"

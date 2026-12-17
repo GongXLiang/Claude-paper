@@ -59,8 +59,8 @@ for lang in ["en", "zh"]:
         18,
     )
     panels = [
-        (32, "#F8F7F4", "#E3DFD6", "#262522", "#615E58", "Warm Paper" if lang == "en" else "暖纸"),
-        (816, "#201F1D", "#32312E", "#E4E1D9", "#B4B0A8", "Warm Night" if lang == "en" else "暖夜"),
+        (32, "#F8F7F4", "#E3DFD6", "#262522", "#615E58", "Plain Xuan · Bamboo Laid" if lang == "en" else "素宣 · 竹笺"),
+        (816, "#1B1A18", "#2F2E2A", "#E6E3DC", "#B4B0A8", "Pine Ink · Ink Bamboo" if lang == "en" else "松烟 · 墨竹"),
     ]
     for x, bg, border, fg, muted, title in panels:
         p.append(f'<rect x="{x}" y="128" width="752" height="824" rx="14" fill="{bg}" stroke="{border}" stroke-width="1"/>')
@@ -99,6 +99,6 @@ for lang in ["en", "zh"]:
     )
     p.append("</svg>")
     out = "icons-gallery.svg" if lang == "en" else "icons-gallery-zh.svg"
-    (ROOT / "docs" / out).write_text("".join(p), encoding="utf-8")
+    (ROOT / "docs" / out).write_text("".join(p), encoding="utf-8", newline="\n")
 
 print(f"Built two specimen sheets from {len(selected)} actual file SVGs and two folder states")

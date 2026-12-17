@@ -2,13 +2,13 @@
 
 ## E′ capsule tabs and rounded split panes
 
-The outer frame (`--sidebar`, `--worktree-sidebar`, `--tab-bar`, and `--tab-inactive`) uses `#F1F0EC` in Warm Paper and `#1B1A18` in Warm Night so the left sidebar and tab bar meet cleanly at the top-left corner in Default mode without a color step. The rounded editor and chat panes sit gently lifted at `#F8F7F4` and `#201F1D` (where Warm Night anchors `--background` at `#161513` so Orca's `+5%` dark `--chat-canvas` mix derives `#201F1D`, matching Warm Paper's `~2.5 L*` sidebar-to-center cadence), and the active capsule tab (`--tab-active`) rises to `#FFFFFF` and `#292724`. Quiet hairline borders (`#E4E1DB` / `#E7E4DE` in Warm Paper; `#262522` / `#23221F` in Warm Night) keep corners calm. Both palettes retain all 79 tokens, including `--tab-active-indicator` for older Orca releases.
+The outer frame (`--sidebar`, `--worktree-sidebar`, `--tab-bar`, and `--tab-inactive`) uses `#F1F0EC` in Plain Xuan (`素宣`) and `#1B1A18` in Pine Ink (`松烟`) so the left sidebar and tab bar meet cleanly at the top-left corner in Default mode without a color step. The rounded editor and chat panes sit gently lifted at `#F8F7F4` and `#201F1D` (where Pine Ink anchors `--background` at `#161513` so Orca's `+5%` dark `--chat-canvas` mix derives `#201F1D`, matching Plain Xuan's `~2.5 L*` sidebar-to-center cadence), and the active capsule tab (`--tab-active`) rises to `#FFFFFF` and `#292724`. Quiet hairline borders (`#E4E1DB` / `#E7E4DE` in Plain Xuan; `#262522` / `#23221F` in Pine Ink) keep corners calm. Both palettes retain all 79 tokens, including `--tab-active-indicator` for older Orca releases.
 
 ## Editor and Chat code
 
 The 26 `tokenColors` rules distinguish control flow from declarations, custom JSX/TSX components from native tags, and escapes from surrounding strings. Property keys also stand out in JSON.
 
-| Syntax role | Warm Paper | Warm Night |
+| Syntax role | Plain Xuan / Bamboo Laid | Pine Ink / Ink Bamboo |
 | --- | --- | --- |
 | Control flow, imports and native tags | `#A64728` | `#E08B6C` |
 | Declarations and arrows | `#785288` | `#C6AADC` |
@@ -23,7 +23,7 @@ Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks
 
 ## Paper grain
 
-暖纸 and 暖夜 remain solid by default. The optional `themes/light-paper.json` and `themes/dark-paper.json` variants mirror their base palettes (`#F1F0EC` / `#F8F7F4` in light; `#1B1A18` frame / `#201F1D` pane in dark) and set `background.size = "tile"` on `960 × 960` toroidal seamless artwork at `opacity: 1.0`: `light-paper.json` pairs `#C6BFB0..#FEFDFA` (`gamma 0.56`) ~4 px laid ribs with antique champagne-gold bamboo strokes (`#A87618` / `#C69532`), while `dark-paper.json` pairs denser silky *kōzo* cotton fibres (`#0C0B09..#4A443B`) with antique champagne-gold bamboo strokes (`#CFA95B` / `#E3C57E`, `max [154, 128, 78]`). Note that Orca 1.4.310 clamps Native Chat translucency at `max(user_bg_opacity, 0.80)`, whereas Terminal follows **Background opacity** directly (`0.75–0.80` recommended sweet spot).
+素宣 (`Plain Xuan`) and 松烟 (`Pine Ink`) remain solid by default. The optional `themes/light-paper.json` (`竹笺` / *Bamboo Laid*) and `themes/dark-paper.json` (`墨竹` / *Ink Bamboo*) variants mirror their base palettes (`#F1F0EC` / `#F8F7F4` in light; `#1B1A18` frame / `#201F1D` pane in dark) and set `background.size = "tile"` on `960 × 960` toroidal seamless artwork at `opacity: 1.0`: `light-paper.json` pairs `#C6BFB0..#FEFDFA` (`gamma 0.56`) ~4 px laid ribs with antique champagne-gold bamboo strokes (`#A87618` / `#C69532`), while `dark-paper.json` pairs denser silky *kōzo* cotton fibres (`#0C0B09..#4A443B`) with antique champagne-gold bamboo strokes (`#CFA95B` / `#E3C57E`, `max [154, 128, 78]`). Note that Orca 1.4.310 clamps Native Chat translucency at `max(user_bg_opacity, 0.80)`, whereas Terminal follows **Background opacity** directly (`0.75–0.80` recommended sweet spot).
 
 ## Fonts and showcase
 
