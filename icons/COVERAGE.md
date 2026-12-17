@@ -106,9 +106,9 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.mdx` | MDX | [SVG](../icons/files/extension-mdx.svg) |
 | `*.rst` | reStructuredText | [SVG](../icons/files/extension-rst.svg) |
 | `*.adoc` | AsciiDoc | [SVG](../icons/files/extension-adoc.svg) |
-| `*.org` | Org | [SVG](../icons/files/extension-org.svg) |
 | `*.txt` | Text | [SVG](../icons/files/extension-txt.svg) |
 | `*.text` | Plain text | [SVG](../icons/files/extension-text.svg) |
+| `*.org` | Org | [SVG](../icons/files/extension-org.svg) |
 | `*.log` | Log | [SVG](../icons/files/extension-log.svg) |
 | `*.docx` | Word document | [SVG](../icons/files/extension-docx.svg) |
 | `*.doc` | Word legacy | [SVG](../icons/files/extension-doc.svg) |
@@ -243,8 +243,8 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.ogg` | Ogg | [SVG](../icons/files/extension-ogg.svg) |
 | `*.m4a` | M4A | [SVG](../icons/files/extension-m4a.svg) |
 | `*.aac` | AAC | [SVG](../icons/files/extension-aac.svg) |
-| `*.midi` | MIDI | [SVG](../icons/files/extension-midi.svg) |
 | `*.mid` | MIDI short | [SVG](../icons/files/extension-mid.svg) |
+| `*.midi` | MIDI | [SVG](../icons/files/extension-midi.svg) |
 | `*.zip` | ZIP | [SVG](../icons/files/extension-zip.svg) |
 | `*.tar` | Tar | [SVG](../icons/files/extension-tar.svg) |
 | `*.gz` | Gzip | [SVG](../icons/files/extension-gz.svg) |
@@ -255,10 +255,10 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.7z` | 7Zip | [SVG](../icons/files/extension-7z.svg) |
 | `*.rar` | RAR | [SVG](../icons/files/extension-rar.svg) |
 | `*.whl` | Python wheel | [SVG](../icons/files/extension-whl.svg) |
-| `*.jar` | Java archive | [SVG](../icons/files/extension-jar.svg) |
-| `*.war` | Java web archive | [SVG](../icons/files/extension-war.svg) |
 | `*.tar.gz` | Tar gzip compound | [SVG](../icons/files/extension-tar-gz.svg) |
 | `*.tar.xz` | Tar xz compound | [SVG](../icons/files/extension-tar-xz.svg) |
+| `*.jar` | Java archive | [SVG](../icons/files/extension-jar.svg) |
+| `*.war` | Java web archive | [SVG](../icons/files/extension-war.svg) |
 | `*.sql` | SQL | [SVG](../icons/files/extension-sql.svg) |
 | `*.sqlite` | SQLite | [SVG](../icons/files/extension-sqlite.svg) |
 | `*.sqlite3` | SQLite3 | [SVG](../icons/files/extension-sqlite3.svg) |
@@ -269,9 +269,9 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.csv` | CSV | [SVG](../icons/files/extension-csv.svg) |
 | `*.tsv` | TSV | [SVG](../icons/files/extension-tsv.svg) |
 | `*.psv` | PSV | [SVG](../icons/files/extension-psv.svg) |
-| `*.parquet` | Parquet | [SVG](../icons/files/extension-parquet.svg) |
 | `*.feather` | Feather | [SVG](../icons/files/extension-feather.svg) |
 | `*.arrow` | Arrow | [SVG](../icons/files/extension-arrow.svg) |
+| `*.parquet` | Parquet | [SVG](../icons/files/extension-parquet.svg) |
 | `*.nc` | NetCDF | [SVG](../icons/files/extension-nc.svg) |
 | `*.netcdf` | NetCDF long | [SVG](../icons/files/extension-netcdf.svg) |
 | `*.h5` | HDF5 | [SVG](../icons/files/extension-h5.svg) |
@@ -288,12 +288,12 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.fit` | FITS short | [SVG](../icons/files/extension-fit.svg) |
 | `*.zarr` | Zarr | [SVG](../icons/files/extension-zarr.svg) |
 | `*.mk` | Make | [SVG](../icons/files/extension-mk.svg) |
+| `*.sln` | Solution | [SVG](../icons/files/extension-sln.svg) |
+| `*.csproj` | C sharp project | [SVG](../icons/files/extension-csproj.svg) |
+| `*.vcxproj` | C++ project | [SVG](../icons/files/extension-vcxproj.svg) |
+| `*.fsproj` | F sharp project | [SVG](../icons/files/extension-fsproj.svg) |
 | `*.meson` | Meson | [SVG](../icons/files/extension-meson.svg) |
 | `*.ninja` | Ninja | [SVG](../icons/files/extension-ninja.svg) |
-| `*.csproj` | C sharp project | [SVG](../icons/files/extension-csproj.svg) |
-| `*.fsproj` | F sharp project | [SVG](../icons/files/extension-fsproj.svg) |
-| `*.sln` | Solution | [SVG](../icons/files/extension-sln.svg) |
-| `*.vcxproj` | C++ project | [SVG](../icons/files/extension-vcxproj.svg) |
 | `*.cmake` | CMake | [SVG](../icons/files/extension-cmake.svg) |
 | `*.bazel` | Bazel | [SVG](../icons/files/extension-bazel.svg) |
 | `*.bzl` | Bazel extension | [SVG](../icons/files/extension-bzl.svg) |
@@ -341,10 +341,10 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.wgsl` | WebGPU shader | [SVG](../icons/files/extension-wgsl.svg) |
 | `*.hlsl` | HLSL | [SVG](../icons/files/extension-hlsl.svg) |
 | `*.shader` | Shader | [SVG](../icons/files/extension-shader.svg) |
-| `*.blend` | Blender | [SVG](../icons/files/extension-blend.svg) |
-| `*.stl` | STL | [SVG](../icons/files/extension-stl.svg) |
 | `*.gltf` | glTF | [SVG](../icons/files/extension-gltf.svg) |
 | `*.glb` | Binary glTF | [SVG](../icons/files/extension-glb.svg) |
+| `*.stl` | STL | [SVG](../icons/files/extension-stl.svg) |
+| `*.blend` | Blender | [SVG](../icons/files/extension-blend.svg) |
 | `*.rdata` | R workspace | [SVG](../icons/files/extension-rdata.svg) |
 | `*.dta` | Stata | [SVG](../icons/files/extension-dta.svg) |
 | `*.sav` | SPSS | [SVG](../icons/files/extension-sav.svg) |
@@ -370,11 +370,11 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `codeowners` | Code owners | [SVG](../icons/files/name-codeowners.svg) |
 | `citation.cff` | Citation | [SVG](../icons/files/name-citation-cff.svg) |
 | `.gitignore` | Git ignore | [SVG](../icons/files/name-dot-gitignore.svg) |
+| `.git-blame-ignore-revs` | Git blame ignore | [SVG](../icons/files/name-dot-git-blame-ignore-revs.svg) |
 | `.gitattributes` | Git attributes | [SVG](../icons/files/name-dot-gitattributes.svg) |
 | `.gitmodules` | Git modules | [SVG](../icons/files/name-dot-gitmodules.svg) |
 | `.gitkeep` | Git keep | [SVG](../icons/files/name-dot-gitkeep.svg) |
 | `.mailmap` | Git mailmap | [SVG](../icons/files/name-dot-mailmap.svg) |
-| `.git-blame-ignore-revs` | Git blame ignore | [SVG](../icons/files/name-dot-git-blame-ignore-revs.svg) |
 | `containerfile` | Containerfile | [SVG](../icons/files/name-containerfile.svg) |
 | `dockerfile` | Dockerfile | [SVG](../icons/files/name-dockerfile.svg) |
 | `dockerfile.dev` | Docker development | [SVG](../icons/files/name-dockerfile-dev.svg) |
@@ -385,29 +385,29 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `docker-compose.yml` | Docker Compose YML | [SVG](../icons/files/name-docker-compose-yml.svg) |
 | `docker-compose.yaml` | Docker Compose YAML | [SVG](../icons/files/name-docker-compose-yaml.svg) |
 | `package.json` | NPM package | [SVG](../icons/files/name-package-json.svg) |
-| `cargo.toml` | Cargo package | [SVG](../icons/files/name-cargo-toml.svg) |
-| `pyproject.toml` | Python project | [SVG](../icons/files/name-pyproject-toml.svg) |
-| `go.mod` | Go module | [SVG](../icons/files/name-go-mod.svg) |
-| `gemfile` | Ruby gems | [SVG](../icons/files/name-gemfile.svg) |
-| `composer.json` | Composer | [SVG](../icons/files/name-composer-json.svg) |
-| `requirements.txt` | Python requirements | [SVG](../icons/files/name-requirements-txt.svg) |
-| `pubspec.yaml` | Dart package | [SVG](../icons/files/name-pubspec-yaml.svg) |
-| `deno.json` | Deno | [SVG](../icons/files/name-deno-json.svg) |
-| `deno.jsonc` | Deno comments | [SVG](../icons/files/name-deno-jsonc.svg) |
-| `setup.py` | Python setup | [SVG](../icons/files/name-setup-py.svg) |
-| `setup.cfg` | Python setup config | [SVG](../icons/files/name-setup-cfg.svg) |
-| `pom.xml` | Maven | [SVG](../icons/files/name-pom-xml.svg) |
 | `package-lock.json` | NPM lock | [SVG](../icons/files/name-package-lock-json.svg) |
-| `pnpm-lock.yaml` | PNPM lock | [SVG](../icons/files/name-pnpm-lock-yaml.svg) |
-| `yarn.lock` | Yarn lock | [SVG](../icons/files/name-yarn-lock.svg) |
-| `go.sum` | Go checksums | [SVG](../icons/files/name-go-sum.svg) |
+| `cargo.toml` | Cargo package | [SVG](../icons/files/name-cargo-toml.svg) |
 | `cargo.lock` | Cargo lock | [SVG](../icons/files/name-cargo-lock.svg) |
+| `go.mod` | Go module | [SVG](../icons/files/name-go-mod.svg) |
+| `go.sum` | Go checksums | [SVG](../icons/files/name-go-sum.svg) |
+| `gemfile` | Ruby gems | [SVG](../icons/files/name-gemfile.svg) |
+| `gemfile.lock` | Ruby lock | [SVG](../icons/files/name-gemfile-lock.svg) |
+| `composer.json` | Composer | [SVG](../icons/files/name-composer-json.svg) |
+| `composer.lock` | Composer lock | [SVG](../icons/files/name-composer-lock.svg) |
+| `pubspec.yaml` | Dart package | [SVG](../icons/files/name-pubspec-yaml.svg) |
+| `pyproject.toml` | Python project | [SVG](../icons/files/name-pyproject-toml.svg) |
+| `setup.cfg` | Python setup config | [SVG](../icons/files/name-setup-cfg.svg) |
+| `setup.py` | Python setup | [SVG](../icons/files/name-setup-py.svg) |
+| `requirements.txt` | Python requirements | [SVG](../icons/files/name-requirements-txt.svg) |
 | `poetry.lock` | Poetry lock | [SVG](../icons/files/name-poetry-lock.svg) |
 | `uv.lock` | UV lock | [SVG](../icons/files/name-uv-lock.svg) |
-| `gemfile.lock` | Ruby lock | [SVG](../icons/files/name-gemfile-lock.svg) |
-| `composer.lock` | Composer lock | [SVG](../icons/files/name-composer-lock.svg) |
+| `yarn.lock` | Yarn lock | [SVG](../icons/files/name-yarn-lock.svg) |
+| `pnpm-lock.yaml` | PNPM lock | [SVG](../icons/files/name-pnpm-lock-yaml.svg) |
 | `bun.lock` | Bun lock | [SVG](../icons/files/name-bun-lock.svg) |
 | `bun.lockb` | Bun binary lock | [SVG](../icons/files/name-bun-lockb.svg) |
+| `deno.json` | Deno | [SVG](../icons/files/name-deno-json.svg) |
+| `deno.jsonc` | Deno comments | [SVG](../icons/files/name-deno-jsonc.svg) |
+| `pom.xml` | Maven | [SVG](../icons/files/name-pom-xml.svg) |
 | `.env` | Environment | [SVG](../icons/files/name-dot-env.svg) |
 | `.env.local` | Local environment | [SVG](../icons/files/name-dot-env-local.svg) |
 | `.env.development` | Development environment | [SVG](../icons/files/name-dot-env-development.svg) |
@@ -424,9 +424,9 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `gemini.md` | Gemini instructions | [SVG](../icons/files/name-gemini-md.svg) |
 | `copilot-instructions.md` | Copilot instructions | [SVG](../icons/files/name-copilot-instructions-md.svg) |
 | `.cursorrules` | Cursor rules | [SVG](../icons/files/name-dot-cursorrules.svg) |
+| `.babelrc` | Babel | [SVG](../icons/files/name-dot-babelrc.svg) |
 | `tsconfig.json` | TypeScript options | [SVG](../icons/files/name-tsconfig-json.svg) |
 | `jsconfig.json` | JavaScript options | [SVG](../icons/files/name-jsconfig-json.svg) |
-| `.babelrc` | Babel | [SVG](../icons/files/name-dot-babelrc.svg) |
 | `vite.config.ts` | Vite TypeScript | [SVG](../icons/files/name-vite-config-ts.svg) |
 | `vite.config.js` | Vite JavaScript | [SVG](../icons/files/name-vite-config-js.svg) |
 | `next.config.ts` | Next TS | [SVG](../icons/files/name-next-config-ts.svg) |

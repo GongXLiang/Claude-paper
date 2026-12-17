@@ -31,7 +31,7 @@ groups = {}
 for idx, row in enumerate(catalogue):
     groups.setdefault((row['shape'], row['color']), (idx, []))[1].append(row)
 style_groups = [rows for _, rows in sorted(groups.values(), key=lambda p: (-len(p[1]), p[0]))]
-assert len(style_groups) == 144
+assert len(style_groups) == 180
 
 charset = (ROOT / 'fonts/charset-wenkai.txt').read_text(encoding='utf-8')
 cjk = sum(1 for ch in set(charset) if unicodedata.name(ch, '').startswith('CJK UNIFIED IDEOGRAPH'))

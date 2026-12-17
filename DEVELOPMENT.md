@@ -95,7 +95,7 @@ changes releases. Browser/native visual acceptance remains a separate check.
 
 Run browser checks on both language pages with the local preview open.
 
-- Evaluate `scripts/check-browser.js` in the page to check the 144 icon families displayed directly on the sheet, the 16/20 px toggle and the optical loupe. Test the floating loupe on desktop, its dock at 360 px and the listbox with a keyboard.
+- Evaluate `scripts/check-browser.js` in the page to check the 180 icon families displayed directly on the sheet, the 16/20 px toggle and the optical loupe. Test the floating loupe on desktop, its dock at 360 px and the listbox with a keyboard.
 - Evaluate `scripts/check-motion.js` with normal motion. Run `scripts/check-plate-motion.js` in the page with normal and reduced motion for ten checks of the Folded Light crease and 103° develop sweep.
 - Run `node scripts/check-language-hop.js` separately for nine cross-page Bookmark Hop and theme-lock scenarios. It resolves Playwright via `PLAYWRIGHT_MODULE` or Node module resolution, accepts `CHROME_PATH` for Chrome and starts and stops its own local server over `docs/`.
 

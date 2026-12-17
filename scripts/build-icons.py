@@ -62,12 +62,12 @@ group('Languages','seal','amber','js|JavaScript mjs|JavaScript_ES_module|M cjs|J
 group('Languages','seal','blue','ts|TypeScript mts|TypeScript_ES_module|M cts|TypeScript_CommonJS|C')
 group('Languages','orbit','amber','jsx|React_JavaScript|J')
 group('Languages','orbit','blue','tsx|React_TypeScript|T')
-group('Languages','header','blue','d.ts|TypeScript_declaration|T d.mts|TypeScript_module_declaration|M d.cts|TypeScript_CommonJS_declaration|C')
+group('Languages','seal-outline','blue','d.ts|TypeScript_declaration d.mts|TypeScript_module_declaration|M d.cts|TypeScript_CommonJS_declaration|C')
 group('Languages','gear','clay','rs|Rust|R')
 group('Languages','speed','cyan','go|Go|GO')
 group('Languages','cup','clay','java|Java class|JVM_bytecode|C')
 group('Languages','gem','rose','rb|Ruby rbs|Ruby_signature|S erb|Embedded_Ruby|E')
-group('Languages','oval','indigo','php|PHP|P phtml|PHP_template|PH')
+group('Languages','oval','indigo','php|PHP phtml|PHP_template|T')
 group('Languages','moon','indigo','lua|Lua')
 group('Languages','wedge','magenta','kt|Kotlin kts|Kotlin_script|S')
 group('Languages','bird','clay','swift|Swift')
@@ -75,7 +75,7 @@ group('Languages','steps','rose','scala|Scala sc|Scala_script|SC')
 group('Languages','dart','cyan','dart|Dart')
 group('Languages','zig','amber','zig|Zig')
 group('Languages','bind','plum','hs|Haskell lhs|Literate_Haskell|L')
-group('Languages','drop','plum','ex|Elixir|E exs|Elixir_script|EX')
+group('Languages','drop','plum','ex|Elixir exs|Elixir_script|S')
 group('Languages','ring','blue','r|R')
 group('Languages','matrix','clay','m|MATLAB')
 # Each language takes the motif most open-source icon sets already share (Nim's crown,
@@ -97,12 +97,16 @@ group('Languages','dip','steel','asm|Assembly s|Assembly_source|S')
 group('Languages','clojure','green','clj|Clojure cljs|ClojureScript|S cljc|Clojure_common|C edn|EDN|E')
 group('Languages','lambda','rose','lisp|Lisp cl|Common_Lisp|C scm|Scheme|S rkt|Racket|R el|Emacs_Lisp|E')
 group('Documents','markdown','plum','md|Markdown markdown|Markdown_long mdx|MDX|X')
-group('Documents','lines','ink','rst|reStructuredText|R adoc|AsciiDoc|A org|Org|O txt|Text text|Plain_text|TX')
+group('Documents','lines','ink','rst|reStructuredText|R adoc|AsciiDoc|A txt|Text text|Plain_text|TX')
+# Specialised formats leave the broad families for the motif the icon sets give them: Org's unicorn, an e-reader
+# for EPUB/MOBI, Figma's five pieces, piano keys for MIDI and woven planks for Parquet; JAR/WAR join the Java cup.
+group('Documents','unicorn','teal','org|Org')
 group('Documents','log','slate','log|Log')
 group('Office','word','blue','docx|Word_document doc|Word_legacy|D docm|Word_macro|M dotx|Word_template|T dotm|Word_macro_template|MT odt|OpenDocument_text|O rtf|Rich_text|R pages|Pages|P')
 group('Office','excel','green','xlsx|Excel_workbook xls|Excel_legacy|L xlsm|Excel_macro|M xlsb|Excel_binary|B xltx|Excel_template|T ods|OpenDocument_sheet|O numbers|Numbers|N')
 group('Office','slides','clay','pptx|PowerPoint ppt|PowerPoint_legacy|L pptm|PowerPoint_macro|M potx|PowerPoint_template|T odp|OpenDocument_slides|O')
-group('Documents','pdf','rose','pdf|PDF xps|XPS|X epub|EPUB|E mobi|Mobi|M')
+group('Documents','pdf','rose','pdf|PDF xps|XPS|X')
+group('Documents','ereader','green','epub|EPUB mobi|Mobi|M')
 group('Science','tex','teal','tex|LaTeX ltx|LaTeX_source|LT sty|LaTeX_style|ST cls|LaTeX_class|CL')
 group('Science','shelf','teal','bib|Bibliography bst|BibTeX_style|S')
 group('Web','crest','clay','html|HTML htm|HTML_short|H xhtml|XHTML|X shtml|Server_HTML|S')
@@ -120,7 +124,7 @@ group('Configuration','wrench','steel','config.js|JavaScript_config config.ts|Ty
 group('Configuration','angle','olive','xml|XML xsd|XML_schema|S xsl|XSL|L xslt|XSLT|T plist|Property_list|P xaml|XAML|X')
 group('Configuration','feed','clay','rss|RSS atom|Atom|A')
 group('Security','rosette','olive','crt|Certificate pem|PEM|P cer|Certificate_DER|CE p12|PKCS12|12 pfx|PKCS12_archive|PX')
-group('Security','key','olive','key|Private_key|K pub|Public_key|PU asc|ASCII_signature|A gpg|GPG|G')
+group('Security','key','olive','key|Private_key pub|Public_key|PU asc|ASCII_signature|A gpg|GPG|G')
 group('Security','lock','ink','lock|Lockfile lockb|Binary_lockfile|B')
 group('Shell','terminal','teal','sh|Shell bash|Bash|B zsh|Zsh|Z fish|Fish|F nu|Nushell|N bat|Batch|BA cmd|Command|C')
 group('Shell','slant','blue','ps1|PowerShell psm1|PowerShell_module|M psd1|PowerShell_data|D')
@@ -130,7 +134,8 @@ group('Testing','flask','blue','test.ts|TypeScript_test test.tsx|TSX_test|X spec
 group('Testing','round-flask','amber','test.js|JavaScript_test test.jsx|JSX_test|X test.mjs|ES_module_test|M spec.js|JavaScript_spec|S spec.jsx|JSX_spec|SX')
 group('Testing','tube','blue','test.py|Python_test')
 group('Testing','cucumber','green','feature|Gherkin')
-group('Images','nib','amber','svg|SVG svgz|Compressed_SVG|Z eps|EPS|E ai|Illustrator|A sketch|Sketch|S fig|Figma|F')
+group('Images','nib','amber','svg|SVG svgz|Compressed_SVG|Z eps|EPS|E ai|Illustrator|A sketch|Sketch|S')
+group('Images','figma','magenta','fig|Figma')
 # Images by purpose: the picture every icon set draws, then PNG transparency, GIF playback, BMP pixels,
 # the favicon star most sets give ICO, and stacked pages and layers for TIFF and PSD (after Lucide and Phosphor).
 group('Images','image','green','jpg|JPEG_short jpeg|JPEG|E webp|WebP|W avif|AVIF|A heic|HEIC|H heif|HEIF|F')
@@ -141,12 +146,15 @@ group('Images','favicon','amber','ico|Icon')
 group('Images','stack','cyan','tif|TIFF_short tiff|TIFF|F')
 group('Images','layers','blue','psd|Photoshop')
 group('Media','video','rose','mp4|MP4 mov|QuickTime|M webm|WebM|W mkv|Matroska|K avi|AVI|A')
-group('Media','audio','plum','mp3|MP3 wav|Wave|W flac|FLAC|F ogg|Ogg|O m4a|M4A|4 aac|AAC|A midi|MIDI|MI mid|MIDI_short|M')
-group('Archives','zip','brown','zip|ZIP tar|Tar|T gz|Gzip|G tgz|Tar_gzip|TG bz2|Bzip2|B xz|XZ|X zst|Zstandard|ZS 7z|7Zip|7 rar|RAR|R whl|Python_wheel|PY jar|Java_archive|J war|Java_web_archive|W tar.gz|Tar_gzip_compound|TZ tar.xz|Tar_xz_compound|TX')
+group('Media','audio','plum','mp3|MP3 wav|Wave|W flac|FLAC|F ogg|Ogg|O m4a|M4A|4 aac|AAC|A')
+group('Media','piano','plum','mid|MIDI_short midi|MIDI|I')
+group('Archives','zip','brown','zip|ZIP tar|Tar|T gz|Gzip|G tgz|Tar_gzip|TG bz2|Bzip2|B xz|XZ|X zst|Zstandard|ZS 7z|7Zip|7 rar|RAR|R whl|Python_wheel|PY tar.gz|Tar_gzip_compound|TZ tar.xz|Tar_xz_compound|TX')
+group('Archives','cup','clay','jar|Java_archive|J war|Java_web_archive|W')
 group('Data','database','teal','sql|SQL sqlite|SQLite|SL sqlite3|SQLite3|S3 db|Database|D')
 group('Data','graph','magenta','graphql|GraphQL gql|GraphQL_short|Q')
 group('Data','prism','teal','prisma|Prisma')
-group('Data','grid','green','csv|CSV tsv|TSV|T psv|PSV|P parquet|Parquet|PQ feather|Feather|F arrow|Arrow|A')
+group('Data','grid','green','csv|CSV tsv|TSV|T psv|PSV|P feather|Feather|F arrow|Arrow|A')
+group('Data','parquet','blue','parquet|Parquet')
 # Science data: MATLAB and R saves join their language; NumPy keeps the cube; NetCDF, HDF, pickle, FITS and Zarr have no
 # file-icon consensus and take Lucide/Phosphor's globe, hierarchy, jar, telescope and boxes.
 group('Science','globe','blue','nc|NetCDF netcdf|NetCDF_long|N')
@@ -157,7 +165,11 @@ group('Science','ring','blue','rds|R_data|S rdataset|R_dataset|DS')
 group('Science','jar','olive','pkl|Pickle pickle|Pickle_long|P')
 group('Science','telescope','indigo','fits|FITS fit|FITS_short|T')
 group('Science','boxes','cyan','zarr|Zarr')
-group('Build','hammer','clay','mk|Make|M meson|Meson|ME ninja|Ninja|NI csproj|C_sharp_project|C# fsproj|F_sharp_project|F# sln|Solution|SL vcxproj|C++_project|C+')
+group('Build','hammer','clay','mk|Make|M')
+# Build systems after the shared motifs: Visual Studio's ribbon for solutions and projects, Meson's seeded triangle, Ninja's mask.
+group('Build','vs','plum','sln|Solution csproj|C_sharp_project|C# vcxproj|C++_project|C+ fsproj|F_sharp_project|F#')
+group('Build','meson','indigo','meson|Meson|M')
+group('Build','ninja','slate','ninja|Ninja')
 group('Build','delta','blue','cmake|CMake|M')
 group('Build','leaf','green','bazel|Bazel|B bzl|Bazel_extension|S')
 group('Build','elephant','teal','gradle|Gradle')
@@ -169,7 +181,7 @@ group('Build','notch','indigo','wasm|WebAssembly')
 group('Fonts','font','plum','woff2|WOFF2 ttf|TrueType|T otf|OpenType|O woff|WOFF|W')
 group('Version control','diff','green','diff|Diff patch|Patch|P')
 group('Containers','ship','blue','dockerfile|Dockerfile|D')
-group('Languages','chip','blue','pyc|Python_bytecode|PC pyd|Python_extension|PD pyo|Python_optimized|PO')
+group('Languages','chip','blue','pyc|Python_bytecode pyd|Python_extension|D pyo|Python_optimized|O')
 group('Languages','snowflake','blue','nix|Nix')
 group('Languages','chevrons','cyan','proto|Protocol_Buffers idl|Interface_definition|I thrift|Thrift|T')
 group('Configuration','blocks','plum','tf|Terraform tfvars|Terraform_variables|V tfstate|Terraform_state|S hcl|HCL|H')
@@ -181,7 +193,9 @@ group('Web','pug','brown','pug|Pug')
 group('Web','waves','cyan','liquid|Liquid')
 group('Web','percent','green','ejs|EJS')
 group('Graphics','sphere','cyan','glsl|GLSL vert|Vertex_shader|VE frag|Fragment_shader|FR wgsl|WebGPU_shader|WG hlsl|HLSL|HL shader|Shader|SH')
-group('Graphics','mesh','cyan','blend|Blender|BL stl|STL|ST gltf|glTF|GT glb|Binary_glTF|GB')
+group('Graphics','mesh','cyan','gltf|glTF glb|Binary_glTF|B stl|STL|S')
+# Blender leaves the 3-D models for its own ring, eye and three-pronged tail.
+group('Graphics','blender','amber','blend|Blender')
 group('Science','ring','blue','rdata|R_workspace|D')
 group('Science','cells','steel','dta|Stata sav|SPSS|S')
 
@@ -200,17 +214,48 @@ names('user-plus','amber','Project documents','contributing.md|Contributing')
 names('people','clay','Project documents','authors|Authors')
 names('user-check','olive','Project documents','codeowners|Code_owners')
 names('quotes','indigo','Project documents','citation.cff|Citation')
-names('git','clay','Version control','.gitignore|Git_ignore .gitattributes|Git_attributes|A .gitmodules|Git_modules|M .gitkeep|Git_keep|K .mailmap|Git_mailmap|E .git-blame-ignore-revs|Git_blame_ignore|B')
+# Git: ignore lists keep the no-entry diamond; the other Git files carry its branch.
+names('git','clay','Version control','.gitignore|Git_ignore .git-blame-ignore-revs|Git_blame_ignore|B')
+names('git-branch','clay','Version control','.gitattributes|Git_attributes .gitmodules|Git_modules|M .gitkeep|Git_keep|K .mailmap|Git_mailmap|E')
 names('ship','blue','Containers','containerfile|Containerfile|C dockerfile|Dockerfile dockerfile.dev|Docker_development|DV dockerfile.prod|Docker_production|PR .dockerignore|Docker_ignore|I compose.yaml|Compose_YAML|CY compose.yml|Compose_YML|CM docker-compose.yml|Docker_Compose_YML|DC docker-compose.yaml|Docker_Compose_YAML|DY')
-names('package','amber','Packages','package.json|NPM_package cargo.toml|Cargo_package|R pyproject.toml|Python_project|P go.mod|Go_module|G gemfile|Ruby_gems|RB composer.json|Composer|PH requirements.txt|Python_requirements|PY pubspec.yaml|Dart_package|D deno.json|Deno|DE deno.jsonc|Deno_comments|DC setup.py|Python_setup|SP setup.cfg|Python_setup_config|SC pom.xml|Maven|MV')
-names('lock','ink','Packages','package-lock.json|NPM_lock|N pnpm-lock.yaml|PNPM_lock|PN yarn.lock|Yarn_lock|Y go.sum|Go_checksums|G cargo.lock|Cargo_lock|R poetry.lock|Poetry_lock|P uv.lock|UV_lock|U gemfile.lock|Ruby_lock|RB composer.lock|Composer_lock|PH bun.lock|Bun_lock|B bun.lockb|Bun_binary_lock|BB')
-names('key','olive','Environment','.env|Environment .env.local|Local_environment|L .env.development|Development_environment|D .env.production|Production_environment|P .env.test|Test_environment|T .env.example|Example_environment|X .envrc|Direnv|R')
-names('chat','clay','Agents','agents.md|Agent_instructions|A agent.md|Agent_instruction|AG .windsurfrules|Windsurf_rules|W llms.txt|LLM_index|L orca-plugin.json|Orca_plugin|O')
+# Manifests and lockfiles keep their ecosystem's mark and add a role badge, as Catppuccin pairs them (see draw):
+# a box for the manifest, a padlock for the lockfile, the cog for setup.cfg, the hammer for setup.py, a list for requirements.
+names('package','amber','Packages','package.json|NPM_package')
+names('package+lock','amber','Packages','package-lock.json|NPM_lock')
+names('gear+box','clay','Packages','cargo.toml|Cargo_package')
+names('gear+lock','clay','Packages','cargo.lock|Cargo_lock')
+names('speed+box','cyan','Packages','go.mod|Go_module')
+names('speed+lock','cyan','Packages','go.sum|Go_checksums')
+names('gem+box','rose','Packages','gemfile|Ruby_gems')
+names('gem+lock','rose','Packages','gemfile.lock|Ruby_lock')
+names('oval+box','indigo','Packages','composer.json|Composer')
+names('oval+lock','indigo','Packages','composer.lock|Composer_lock')
+names('dart+box','cyan','Packages','pubspec.yaml|Dart_package')
+names('python+box','blue','Packages','pyproject.toml|Python_project')
+names('python+cog','blue','Packages','setup.cfg|Python_setup_config')
+names('python+hammer','blue','Packages','setup.py|Python_setup')
+names('python+list','blue','Packages','requirements.txt|Python_requirements')
+# Package managers whose own marks are pictures take them, as the icon sets do: Yarn's cat, pnpm's tiles,
+# Bun's bun, Deno's dinosaur, Maven's feather, Poetry's fan and uv's squared U.
+names('poetry','indigo','Packages','poetry.lock|Poetry_lock')
+names('uv','magenta','Packages','uv.lock|UV_lock')
+names('cat','cyan','Packages','yarn.lock|Yarn_lock')
+names('tiles','amber','Packages','pnpm-lock.yaml|PNPM_lock')
+names('bun','brown','Packages','bun.lock|Bun_lock bun.lockb|Bun_binary_lock|B')
+names('deno','ink','Packages','deno.json|Deno deno.jsonc|Deno_comments|C')
+names('feather','clay','Packages','pom.xml|Maven')
+# .env files take the tuning panel (Material, Catppuccin); keys stay with the keys.
+names('tune','olive','Environment','.env|Environment .env.local|Local_environment|L .env.development|Development_environment|D .env.production|Production_environment|P .env.test|Test_environment|T .env.example|Example_environment|X .envrc|Direnv|R')
+# Agent files without a vendor mark of their own share a robot head (Material, Symbols).
+names('robot','clay','Agents','agents.md|Agent_instructions agent.md|Agent_instruction|AG .windsurfrules|Windsurf_rules|W llms.txt|LLM_index|L orca-plugin.json|Orca_plugin|O')
 names('spark','clay','Agents','claude.md|Claude_instructions')
 names('sparkle','blue','Agents','gemini.md|Gemini_instructions')
 names('goggles','slate','Agents','copilot-instructions.md|Copilot_instructions')
 names('cut-cube','ink','Agents','.cursorrules|Cursor_rules')
-names('wrench','steel','Tooling','tsconfig.json|TypeScript_options|TC jsconfig.json|JavaScript_options|JC .babelrc|Babel|B')
+names('wrench','steel','Tooling','.babelrc|Babel|B')
+# Compiler options: the TS/JS seal with the shared-library cog as a badge.
+names('seal+cog','blue','Tooling','tsconfig.json|TypeScript_options')
+names('seal+cog','amber','Tooling','jsconfig.json|JavaScript_options')
 names('bolt','indigo','Tooling','vite.config.ts|Vite_TypeScript vite.config.js|Vite_JavaScript|J')
 names('n-ring','ink','Tooling','next.config.ts|Next_TS next.config.js|Next_JS|J next.config.mjs|Next_ES_module|M')
 names('broom','steel','Tooling','.editorconfig|Editor_config biome.json|Biome|BI .ruff.toml|Ruff|RF ruff.toml|Ruff_config|RC')
@@ -219,18 +264,17 @@ names('bars','teal','Tooling','.prettierrc|Prettier')
 names('pin','steel','Tooling','.tool-versions|Tool_versions .nvmrc|Node_version|N .python-version|Python_version|P rust-toolchain.toml|Rust_toolchain|R')
 names('sliders','steel','Tooling','.npmrc|NPM_config|N')
 names('tube','blue','Testing','pytest.ini|Pytest|P tox.ini|Tox|T')
-names('hammer','clay','Build','makefile|Makefile gnumakefile|GNU_Make|GM justfile|Just|J taskfile.yml|Taskfile|T build|Build|B meson.build|Meson_build|ME')
+names('hammer','clay','Build','makefile|Makefile gnumakefile|GNU_Make|GM justfile|Just|J taskfile.yml|Taskfile|T build|Build|B')
+names('meson','indigo','Build','meson.build|Meson_build')
 names('delta','blue','Build','cmakelists.txt|CMake_lists')
 names('leaf','green','Build','build.bazel|Bazel_build')
 names('elephant','teal','Build','build.gradle|Gradle_build|B build.gradle.kts|Gradle_Kotlin|K')
 names('fox','clay','CI','.gitlab-ci.yml|GitLab_CI')
 names('loop','green','CI','.travis.yml|Travis|T jenkinsfile|Jenkins|J azure-pipelines.yml|Azure_pipeline|A')
-names('lock','ink','Packages','flake.lock|Nix_lock|NX pipfile.lock|Pipenv_lock|PI')
+names('snowflake+lock','blue','Packages','flake.lock|Nix_lock')
+names('python+lock','blue','Packages','pipfile.lock|Pipenv_lock')
 
-# Full project filenames have their own marks, even when a broad suffix exists.
-OVERRIDES={('name','.env.production'):'PR',('name','bun.lock'):'BU',('name','meson.build'):'MB'}
 for row in ROWS:
-    if (row['kind'],row['key']) in OVERRIDES:row['mark']=OVERRIDES[(row['kind'],row['key'])]
     if row['kind']=='extension' and row['key']=='jl':row.update(category='Languages',shape='julia',mark='')
 
 # Variant tags. The most common file of a family carries no tag; its variants carry
@@ -241,11 +285,15 @@ for row in ROWS:
 TAG_GAP=.6
 TAGGED={'hex','python','markdown','word','excel','slides','cup','gem','steps','sliders','angle','key','terminal','slant','nib','image','video','audio','database','grid','cube','hammer','diff','ship','mesh','book','scales','history','package','hash','lines','tex','wrench','broom','pin','font','loop','rosette','sphere','onion','e-loop','crown','italic-p','window','camel','diamond','dip',
         'bolt','n-ring','hex-ring','delta','leaf','elephant','wedge','bind','blocks','graph','feed','crest','swirl','mustache','torii','stack',
-        'flask','round-flask','tube','globe','hierarchy','jar','telescope','cells','shelf','clojure','lambda','chevrons','cog','binary'}
+        'flask','round-flask','tube','globe','hierarchy','jar','telescope','cells','shelf','clojure','lambda','chevrons','cog','binary',
+        'bun','deno','vs','meson','ereader','piano',
+        'lock','zip','chip','oval','drop','git','git-branch','robot','seal-outline','tune'}
 SHRINK=(.8,.8,.2,.2,.9)
 TAG_LAYOUT={**dict.fromkeys(('hex','markdown','word','excel','slides','wrench','font','rosette','sphere','audio','video','image','mesh','ship','cube','history','book','package','scales','cup','gem','steps','database','onion','e-loop','crown','italic-p','window','camel','diamond','dip',
                             'bolt','n-ring','hex-ring','delta','leaf','elephant','wedge','bind','blocks','graph','feed','crest','swirl','mustache','torii','seal','stack',
-                            'flask','round-flask','tube','globe','hierarchy','jar','telescope','cells','shelf','clojure','lambda','chevrons','cog','binary','matrix'),SHRINK),
+                            'flask','round-flask','tube','globe','hierarchy','jar','telescope','cells','shelf','clojure','lambda','chevrons','cog','binary','matrix',
+                            'bun','deno','vs','meson','ereader','piano',
+                            'lock','zip','chip','oval','drop','git','git-branch','robot','seal-outline','tune','key'),SHRINK),
             'python':(.78,.78,.1,.1,.9),'ring':(.76,.76,.1,.1,.9),'angle':(.74,.74,.2,.3,.95),'tex':(.74,.74,.3,-1.6,.92)}
 # A tag may hide at most this share of a glyph's painted area (currently ≤ 0.29).
 TAG_MAX_LOSS=.33
@@ -294,6 +342,7 @@ PUG=('M8 3.3C12.3 3.3 14.6 6.1 14.6 9.4C14.6 12.9 11.7 15 8 15C4.3 15 1.4 12.9 1
      'M6.25 7.8A1.25 1.25 0 1 0 3.75 7.8A1.25 1.25 0 1 0 6.25 7.8ZM12.25 7.8A1.25 1.25 0 1 0 9.75 7.8A1.25 1.25 0 1 0 12.25 7.8Z')
 PUG_EARS='M1.2 4.6C1.4 3 2.8 2.3 5.6 3.1L4 7.4C2.3 7.1 1.1 6.1 1.2 4.6ZM14.8 4.6C14.6 3 13.2 2.3 10.4 3.1L12 7.4C13.7 7.1 14.9 6.1 14.8 4.6Z'
 # Images: the shared picture (frame, two peaks, sun) and the favicon star.
+PY_TOP='M12 3.5H6a2.25 2.25 0 0 0 0 4.5h2';PY_BOTTOM='M8 8h2a2.25 2.25 0 0 1 0 4.5H3.75'
 def photo(c):return rect(1,1.5,14,13,c,1.5,True)+p('M2 12 6 7 9 10l2-2 3 4Z',c,fill=True)+circ(11.5,4.5,1.5,c)
 FAVICON_STAR=[(8+r*math.cos(math.radians(36*k-90)),8.5+r*math.sin(math.radians(36*k-90))) for k in range(10) for r in [(4.7,1.95)[k%2]]]
 # Community files: one closing quote mark at x, a person, a heart.
@@ -309,6 +358,42 @@ TELESCOPE=tube_quad((2.2,9.6),(13.6,4.2),1.3,2.1)
 LEANING_BOOK=[(13.57,13.1),(15.5,12.6),(13.5,5.2),(11.5,5.7)]
 FOX=[(.9,9),(2.2,1.5),(5.2,6.2),(10.8,6.2),(13.8,1.5),(15.1,9),(8,14.6)]
 PROTO=[(6.6,1.2),(4.1,1.2),(.7,8),(4.1,14.8),(6.6,14.8),(6.6,12.4),(5.5,12.4),(3.3,8),(5.5,3.6),(6.6,3.6)]
+# Project files: the shared-library cog (also a badge on the TS/JS seal), Yarn's sitting cat, Deno's dinosaur,
+# the Visual Studio ribbon with its two cut-outs, Org's unicorn and the three half-pills of Figma.
+# A counter-clockwise circle inside a clockwise outline is a hole under the nonzero rule.
+COG_TEETH=((-23,5.1),(-12.5,7.1),(12.5,7.1),(23,5.1))
+def hole(cx,cy,r):return f'M{geo.fmt(cx+r)} {geo.fmt(cy)}A{geo.fmt(r)} {geo.fmt(r)} 0 1 0 {geo.fmt(cx-r)} {geo.fmt(cy)}A{geo.fmt(r)} {geo.fmt(r)} 0 1 0 {geo.fmt(cx+r)} {geo.fmt(cy)}Z'
+def cog(c,cx=8,cy=8,s=1):return p(poly([pol(cx,cy,r*s,45*k+da) for k in range(8) for da,r in COG_TEETH])+hole(cx,cy,2.3*s),c,fill=True)
+CAT=('M8.9 .9L10.2 2.4 12.6 1.2 12.9 3.6C13.8 5.4 13.2 6.8 12.2 7.4C12.8 9.6 12.9 12.2 12.6 14.6H5.4'
+     'C3.6 14.6 3.2 12.4 3.9 10.6C4.6 8.6 6.4 7.2 8.4 6.6C8.1 5.4 8.2 4 8.7 3Z')
+DINO=('M5 14.1C4.5 11 5.2 8.4 6.6 6.8C6.2 4.8 7.6 3.2 9.6 3.2C11.6 3.2 13 4.4 12.8 5.8C12.6 6.8 11.6 7.2 10.4 7'
+      'C9.4 6.9 8.8 7.6 8.9 8.8C9 10.6 9.8 12.6 11.2 14Z')
+VS=[(1.2,10.9),(1.2,5.1),(3.4,4.2),(6.4,6.6),(11.8,1.2),(14.8,2.8),(14.8,13.2),(11.8,14.8),(6.4,9.4),(3.4,11.8)]
+VS_HOLES=[[(11.8,5.2),(8.6,8),(11.8,10.8)],[(3.4,6.7),(3.4,9.3),(4.9,8)]]
+UNICORN=('M12.6 14.8C13.4 11.2 13.6 7.4 11.6 5.2L12.4 2.2 10.4 4.2C8.4 4.4 6.2 5.6 4.6 7.6L2.2 10.4'
+         'C1.6 11.2 2 12.2 2.9 12.1L5.6 11.6C6.8 11.8 7.4 12.8 7.4 14.8Z')
+FIGMA=(('M8 1.4H5.8A2.2 2.2 0 0 0 5.8 5.8H8Z','clay'),('M8 1.4H10.2A2.2 2.2 0 0 1 10.2 5.8H8Z','rose'),('M8 5.8H5.8A2.2 2.2 0 0 0 5.8 10.2H8Z','plum'))
+# PHP's oval with the lower-case italic word; Git's diamond; the hammer of the build family.
+PHP_OVAL='M8 2.2C12.9 2.2 15.6 4.7 15.6 8S12.9 13.8 8 13.8 .4 11.3 .4 8 3.1 2.2 8 2.2Z'
+PHP_WORD=('M3.55 6.4 2.55 11.1M3.35 7.25Q3.95 6.35 4.9 6.35Q6.05 6.35 5.85 7.55Q5.6 9.05 4.15 9.05Q3.45 9.05 3.05 8.6'
+          'M7.95 4.75 6.75 9.05M7.3 7.1Q7.95 6.35 8.8 6.35Q9.75 6.35 9.55 7.4L9.2 9.05'
+          'M11.4 6.4 10.4 11.1M11.2 7.25Q11.8 6.35 12.75 6.35Q13.9 6.35 13.7 7.55Q13.45 9.05 12 9.05Q11.3 9.05 10.9 8.6')
+GIT='M8 .8 15.2 8 8 15.2 .8 8Z'
+HAMMER='M3 1h7l4 4-3 3-2-2-7 9-2-2 7-9-2-1z'
+# Project-file badges take the corner the TS/JS seal's cog uses; the ecosystem mark shrinks toward the top-left.
+# Rust and Go keep the letters their marks carry.
+BADGE_R=7.1*.47;BADGE_O=15.85-BADGE_R;BADGE_AT=BADGE_O-BADGE_R
+BADGE_BASE_MARK={'gear':'R','speed':'GO'}
+def badge_box(c):
+    cx,cy,r=12.6,12.55,3.3;e=[pol(cx,cy,r*.78,a) for a in (210,-30,90)]
+    y=(f'M{geo.fmt(e[0][0])} {geo.fmt(e[0][1])}L{geo.fmt(cx)} {geo.fmt(cy)}L{geo.fmt(e[1][0])} {geo.fmt(e[1][1])}'
+       f'M{geo.fmt(cx)} {geo.fmt(cy)}L{geo.fmt(e[2][0])} {geo.fmt(e[2][1])}')
+    return p(poly([pol(cx,cy,r,a) for a in (-90,-30,30,90,150,210)]),c,fill=True)+p(y,COLORS['white'],.8)
+BADGES={'box':badge_box,
+        'lock':lambda c:p('M11.3 12.4V11.4A1.5 1.5 0 0 1 14.3 11.4V12.4',c,1.2)+rect(10.1,12.1,5.4,3.75,c,.9),
+        'cog':lambda c:cog(c,BADGE_O,BADGE_O,.47),
+        'hammer':lambda c:geo.transform(p(HAMMER,c,fill=True),.44,.44,9.2,9.0,.44),
+        'list':lambda c:''.join(circ(10.5,y,.8,c) for y in (10.4,12.75,15.1))+p('M12.3 10.4H15.5M12.3 12.75H15.5M12.3 15.1H14.6',c,1.3)}
 def arc_c(cx,cy,r,c,w,opening=48):
     a=math.radians(opening);x=cx+r*math.cos(a);dy=r*math.sin(a)
     return p(f'M{geo.fmt(x)} {geo.fmt(cy-dy)}A{geo.fmt(r)} {geo.fmt(r)} 0 1 0 {geo.fmt(x)} {geo.fmt(cy+dy)}',c,w)
@@ -326,8 +411,13 @@ def draw(row):
     c=COLORS[row['color']];w=COLORS['white'];ink=COLORS['ink'];sh=row['shape'];m=row['mark'];b=''
     # Main silhouettes occupy most of the 16 px square. Marks, where present,
     # occupy 6–10 px and never depend on the common paper-sheet outline.
+    if '+' in sh:
+        # Project files: the ecosystem mark plus a role badge, e.g. python+lock for Pipfile.lock.
+        base,badge=sh.split('+');assert not m,row
+        b=draw(dict(row,shape=base,mark=BADGE_BASE_MARK.get(base,'')))
+        return geo.knockout(geo.transform(b,*SHRINK),BADGE_AT,BADGE_AT,TAG_GAP)+BADGES[badge](c)
     if sh=='python':
-        b=p('M12 3.5H6a2.25 2.25 0 0 0 0 4.5h2',c,2.5)+p('M8 8h2a2.25 2.25 0 0 1 0 4.5H3.75',COLORS['amber'],2.5)+circ(12,3.5,1.7,c)+circ(3.75,12.5,1.3,COLORS['amber'])+circ(12.4,3.1,.6,w)
+        b=p(PY_TOP,c,2.5)+p(PY_BOTTOM,COLORS['amber'],2.5)+circ(12,3.5,1.7,c)+circ(3.75,12.5,1.3,COLORS['amber'])+circ(12.4,3.1,.6,w)
         return tag(row,b) if m else b
     if sh=='notebook':
         b=rect(3,1.5,11.5,13,c,1.5,True)+p('M1.5 4h3M1.5 8h3M1.5 12h3',COLORS['amber'],1.7)
@@ -355,10 +445,6 @@ def draw(row):
     if sh=='yaml':
         b=p('M2 2.5h5M4.5 6h7M7 9.5h7M7 13h5',c,2)+circ(2,6,.8,c)+circ(4.5,9.5,.8,c)+circ(4.5,13,.8,c)
         return b if not m else p('M2 2.5h12M2 6h5M4.5 9.5h7M7 13h7',c,2)+circ(2,9.5,.8,c)+circ(4.5,13,.8,c)
-    if sh=='git':
-        b=p('M8 .8 15.2 8 8 15.2 .8 8Z',c,fill=True)
-        if not m:return b+circ(8,8,3.1,w,True).replace('"1.5"','"1.4"')+p('M5.9 10.1 10.1 5.9',w,1.4)
-        return b+lettering(m,w,6.3,5,1,1.4)
     if sh=='ring':
         # R: a slate ring passes behind a bold letter, separated by a hairline gap.
         R=p('M7.4 6.6V15',c,2.3)+p('M7.4 6.6H10.6Q13 6.6 13 8.9T10.6 11.2H7.4',c,2.1)+p('M10.2 11.5 13.5 15',c,2.3)
@@ -369,11 +455,6 @@ def draw(row):
         # MATLAB, the matrix laboratory: brackets around a 3 × 3 matrix; .mat data adds the standard tag.
         b=p('M4.4 1.8H1.8v12.4h2.6M11.6 1.8h2.6v12.4h-2.6',c,1.8)+''.join(circ(x,y,1.05,c) for y in (4.8,8,11.2) for x in (5.2,8,10.8))
         return tag(row,b) if m else b
-    if sh=='zip' and m:
-        # Archive variants: a short zipper with the variant letters on the box.
-        b=p('M2 2h12v13H2ZM1 2h14V.5H1Z',c,fill=True)+p('M7 2h2v1.6H7v1.6h2',w,1.3)
-        s=1 if len(m)==1 else .9
-        return b+lettering(m,w,(16-(3+4.5*(len(m)-1))*s)/2,8.2,s,1.25 if len(m)==1 else 1.15)
     if sh=='hex':b=hexagon(HEX_KIND[row['key']],c,w)
     elif sh=='seal':
         # JavaScript and TypeScript keep their letters on every module flavour; .mjs/.cjs add the standard tag.
@@ -383,7 +464,10 @@ def draw(row):
             b+=lettering(t,w,(16-(3+4.5*(len(t)-1))*k)/2,5.3,k,1.25)
             return tag(row,b) if m else b
     elif sh=='punch':b=p('M3 1.5h12v13H1v-11z',c,fill=True)+p('M4 3h1M7 3h1M10 3h1',w,1)
-    elif sh=='header':b=p('M2 1.5h9l3 3v10H2z',c,fill=True)+p('M3.5 4.5h6',w,1.2)
+    elif sh=='seal-outline':
+        # TypeScript declarations: the seal in outline, as C headers outline the hexagon.
+        t=SEAL_TEXT[row['color']];k=1.05
+        b=rect(1.75,1.75,12.5,12.5,c,1.9,True)+lettering(t,c,(16-(3+4.5*(len(t)-1))*k)/2,5.3,k,1.4)
     elif sh=='orbit':
         b=p('M15 8A7 2.6 0 1 1 1 8A7 2.6 0 1 1 15 8M11.5 14.062A7 2.6 60 1 1 4.5 1.938A7 2.6 60 1 1 11.5 14.062M11.5 1.938A7 2.6 -60 1 1 4.5 14.062A7 2.6 -60 1 1 11.5 1.938',c,1.1)
         return b+(circ(8,8,1.4,c) if m=='J' else p('M8 6.2 9.8 8 8 9.8 6.2 8Z',c,fill=True))
@@ -392,7 +476,7 @@ def draw(row):
     elif sh=='speed':b=rect(3,3,12,10,c,5)+p('M1 5h2M.5 8h2M1 11h2',c,1.5)
     elif sh=='cup':b=p('M1.9 6.6h10.6v3.2q0 3.9-5.3 3.9T1.9 9.8Z',c,fill=True)+p('M12.5 7.8h.8q1.5 0 1.5 1.55t-1.5 1.55h-.8',c,1.6)+p('M1.2 15.1h13.6',c,1.5)+p('M5.1 4.9q-1.3-1.05 0-2.1t0-2.1M8.9 4.9q-1.3-1.05 0-2.1t0-2.1',c,1.35)
     elif sh=='gem':b=p('M4 1.5h8l3 4.5-7 9-7-9Z',c,fill=True)+p('M1 6h14M4 1.5 8 15 12 1.5',w,1)
-    elif sh=='oval':b=p('M8 2Q0 2 0 8t8 6q8 0 8-6T8 2Z',c,fill=True)
+    elif sh=='oval':b=p(PHP_OVAL,c,fill=True)+p(PHP_WORD,w,1.05)
     elif sh=='moon':b=p('M11 1.5a6.7 6.7 0 1 0 3.5 11A8 8 0 0 1 11 1.5Z',c,fill=True)+circ(12.8,3.5,1.8,c)
     elif sh=='bird':b=p('M15.4 3.2 13.6 3Q11.4 3 9.8 5.4L2.2 1.4Q5.4 6 7.7 8.6Q5.6 10.2 3.7 11L.6 10.3 2.6 12.5 2.1 15.2 4.9 12.9Q10.6 12.4 13.2 7.4Q14.3 5.2 15.4 3.2Z',c,fill=True)
     elif sh=='steps':b=p('M1 3 15 1v4L1 7zm0 5 14-2v4L1 12zm0 5 14-2v3L1 16Z',c,fill=True)
@@ -412,6 +496,10 @@ def draw(row):
     elif sh=='angle':b=p('M5 3 1 8l4 5M11 3l4 5-4 5M9.5 2 6.5 14',c,1.7)
     elif sh=='key':b=p('M7.2 5.4a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0',c,2.1)+p('M8.2 7.8 2 14M3.6 12.4 5 13.8M5.6 10.4 7 11.8',c,2.1)
     elif sh=='lock':b=p('M4.5 7V5a3.5 3.5 0 0 1 7 0v2',c,1.8)+rect(2,6.5,12,8.5,c,2)
+    elif sh=='tune':b=rect(1.75,1.75,12.5,12.5,c,3,True)+p('M5.5 4.6V11.4M10.5 4.6V11.4',c,1.3)+circ(5.5,9.3,1.8,c)+circ(10.5,6.7,1.8,c)
+    # Git: the no-entry diamond for ignore lists, the branch for the other Git files.
+    elif sh=='git':b=p(GIT,c,fill=True)+circ(8,8,3.1,w,True).replace('"1.5"','"1.4"')+p('M5.9 10.1 10.1 5.9',w,1.4)
+    elif sh=='git-branch':b=p(GIT,c,fill=True)+p('M4.9 4.9 7.1 7.1V11M7.1 7.1 9.9 9.9',w,1.3)+circ(7.1,7.1,1.15,w)+circ(7.1,11.3,1.25,w)+circ(10.25,10.25,1.25,w)
     elif sh=='terminal':b=rect(1,2,14,12,c,1.5,True)+p('M3 5 6 8 3 11M8 11h4',c,1.6)
     elif sh=='slant':b=p('M3.2 2.5h11.6l-2.4 11H.8Z',c,1.5)+p('M4.6 5.6 7.4 8 4 10.4M8.4 10.6h3',c,1.6)
     elif sh=='nib':b=p('M2.32 13.68 3.66 7.39 6.77 4.28 11.72 9.23 8.61 12.34Z',c,fill=True)+p('M7.91 3.71 10.73 .88 15.12 5.27 12.29 8.09Z',c,fill=True)+p('M2.74 13.26 6.7 9.3',w,1.1)+circ(7.27,8.73,1.05,w)
@@ -422,16 +510,26 @@ def draw(row):
     elif sh=='database':b=p('M1.5 4q6.5-5 13 0v8q-6.5 5-13 0ZM1.5 4q6.5 5 13 0M1.5 8q6.5 5 13 0',c,1.7)
     elif sh=='grid':b=rect(1.5,1.5,13,13,c,1,True)+p('M2 5h12M6 5v9M10 5v9M2 10h12',c,1.3)+rect(2,2,12,2,c)
     elif sh=='cube':b=p('M8 1 15 5v7l-7 3-7-3V5ZM1 5l7 3 7-3M8 8v7',c,1.5)
-    elif sh=='hammer':b=p('M3 1h7l4 4-3 3-2-2-7 9-2-2 7-9-2-1z',c,fill=True)
-    elif sh=='chip':b=rect(3,3,10,10,c,1.5)+p('M5 1v2M9 1v2M5 13v2M9 13v2M1 5h2M1 9h2M13 5h2M13 9h2',c,1.5)
+    elif sh=='hammer':b=p(HAMMER,c,fill=True)
+    elif sh=='chip':
+        # Compiled Python: a chip carrying the two snakes in white.
+        snakes=p(PY_TOP,w,2.5)+p(PY_BOTTOM,w,2.5)+circ(12,3.5,1.7,w)+circ(3.75,12.5,1.3,w)
+        b=(rect(2.6,2.6,10.8,10.8,c,1.8)+p('M6 .8v1.8M10 .8v1.8M6 13.4v1.8M10 13.4v1.8M.8 6h1.8M.8 10h1.8M13.4 6h1.8M13.4 10h1.8',c,1.4)
+           +geo.transform(snakes,.5,.5,3.95,4.05,.55))
     elif sh=='diff':b=rect(2,1.5,12,13,c,1.3,True)+p('M4.5 5h7M8 2.5v5M4.5 11h7',c,1.7)
     elif sh=='ship':b=p('M.8 9.4h14.4l-2 4q-.4.8-1.3.8H4.1q-.9 0-1.3-.8Z',c,fill=True)+rect(2,6.1,3.6,2.5,c,.4)+rect(6.2,6.1,3.6,2.5,c,.4)+rect(10.4,6.1,3.6,2.5,c,.4)+rect(6.2,2.8,3.6,2.5,c,.4)
     elif sh=='mesh':b=p('M8 1.2 1 12.2 8.8 15Z',c,fill=True)+f'<path d="M8 1.2 8.8 15 15 12.2Z" fill="{c}" fill-opacity=".55"/>'
+    elif sh=='blender':
+        b=(p('M9.6 4.1 5.6 1.4M5.6 7.6H1.6M5.9 11.2 1.8 14.4',c,2.1)
+           +p('M15.2 9.8A5.6 5.6 0 1 1 4 9.8A5.6 5.6 0 1 1 15.2 9.8ZM12.4 9.8A2.8 2.8 0 1 0 6.8 9.8A2.8 2.8 0 1 0 12.4 9.8Z',c,fill=True)
+           +circ(9.6,9.8,1.75,COLORS['blue']))
     elif sh=='book':b=p('M8 4Q5 1 1 2v11q4-1 7 2 3-3 7-2V2q-4-1-7 2Zm0 0v11',c,1.5)
     elif sh=='scales':b=p('M8 1v13M4 15h8M2 4h12M3 4 1 9h5L3 4M13 4l-3 5h5Z',c,1.5)
     elif sh=='history':b=p('M3 4a6 6 0 1 1-1 7M1 1v4h4M8 4v4l3 2',c,1.7)
     elif sh=='package':b=p('M1 4 8 1l7 3v8l-7 3-7-3Zm0 0 7 3 7-3M8 7v8M4.5 2.5l7 3v3',c,1.5)
-    elif sh=='chat':b=p('M2 1.5h12v10H7l-5 4Z',c,fill=True)
+    elif sh=='robot':
+        b=(p('M8 4.6V2.6',c,1.3)+circ(8,2,1.1,c)+rect(1.9,4.4,12.2,10.4,c,2.6)+rect(.4,7.8,1.8,3.6,c,.6)+rect(13.8,7.8,1.8,3.6,c,.6)
+           +circ(5.6,8.7,1.35,w)+circ(10.4,8.7,1.35,w)+p('M5.9 11.8h4.2',w,1.2))
     # Tooling splits by purpose: tool configs, lint/format rules and pinned runtime versions.
     elif sh=='wrench':b=p('M13.95 3.82A4.1 4.1 0 1 1 12.18 2.06L9.56 4.67 11.32 6.44Z',c,fill=True)+p('M8.6 7.4 3.09 12.91',c,2.6)
     elif sh=='broom':b=p('M12.77 2.23 8.81 6.19',c,1.7)+p('M7.61 4.98 10.02 7.39 9.1 8.31 6.69 5.9Z',c,fill=True)+p('M6.13 6.19 8.81 8.87 5.42 14.53 .47 9.58Z',c,fill=True)+p('M6.45 7.63 2.56 10.68M7.37 8.55 4.32 12.44',w,.75)
@@ -549,15 +647,39 @@ def draw(row):
     elif sh=='fox':b=p(poly(FOX),c,fill=True)+p(poly(FOX),c,.8)
     elif sh=='chevrons':b=''.join(p(poly(h),c,fill=True)+p(poly(h),c,.8) for h in (PROTO,[(16-x,y) for x,y in PROTO]))
     elif sh=='app':b=rect(1,1.8,14,12.4,c,1.8,True)+rect(1,1.8,14,3.4,c,1.2)+p('M6.6 7.7v4.6l4-2.3Z',c,fill=True)
-    elif sh=='cog':b=p(poly([pol(8,8,r,45*k+da) for k in range(8) for da,r in ((-23,5.1),(-12.5,7.1),(12.5,7.1),(23,5.1))])+'M10.3 8A2.3 2.3 0 1 0 5.7 8A2.3 2.3 0 1 0 10.3 8Z',c,fill=True)
+    elif sh=='cog':b=cog(c)
     elif sh=='binary':b=lettering('10',c,3.875,1.4,1.1,1.5)+lettering('01',c,3.875,9.1,1.1,1.5)
+    # Package managers with pictures of their own: Yarn's cat, pnpm's tiles, Bun, Deno, Poetry's fan, uv's squared U.
+    elif sh=='cat':b=p(CAT,c,fill=True)+p('M5.4 14.6C3 14.8 1.3 14 1.3 12.1',c,1.5)+circ(11.3,4.5,.62,w)
+    elif sh=='tiles':b=''.join(rect(geo.fmt(1+i*4.9),geo.fmt(1+j*4.9),4.2,4.2,c if n<4 else ink,.7) for n,(i,j) in enumerate(((0,0),(1,0),(2,0),(2,1),(1,1),(0,2),(1,2),(2,2))))
+    elif sh=='bun':b=p('M8 2C11.9 3 15 5.5 15 9.3C15 12.7 12 14.6 8 14.6S1 12.7 1 9.3C1 5.5 4.1 3 8 2Z',c,fill=True)+circ(5.3,9.1,.95,w)+circ(10.7,9.1,.95,w)+p('M6.7 11.1Q8 12.4 9.3 11.1',w,1.1)
+    elif sh=='deno':b=circ(8,8,7,c)+p(DINO,w,fill=True)+circ(9.7,4.9,.62,c)
+    elif sh=='poetry':
+        b=(p('M2.4 1.2V11.6A9.4 9.4 0 0 0 9.9 8.3Z',c,fill=True)+tint([(2.9,1.2),(10.45,7.9),(12.4,4.4),(13.6,1.2)],c)
+           +p('M10.4 9.1A10.6 10.6 0 0 1 3 12.6L5.3 15.1A13.2 13.2 0 0 0 12.4 10.6Z',c,fill=True))
+    elif sh=='uv':b=p('M1.4 1.4H7.1V10.2H8.9V1.4H14.6V14.6H13V13.3H11.9Q11.4 14.6 10 14.6H3.4Q1.4 14.6 1.4 12.6Z',c,fill=True)
+    # Build systems: Visual Studio's ribbon, Maven's feather, Meson's seeded triangle, Ninja's masked head.
+    elif sh=='vs':b=p(poly(VS)+''.join(poly(h) for h in VS_HOLES),c,fill=True)
+    elif sh=='feather':b=p('M14.9 1.1C10.5 1.4 6.4 4.2 4.6 9.4L4.1 11.9 6.6 11.4C11.4 10.4 14.4 6.2 14.9 1.1Z',c,fill=True)+p('M1.4 14.6 11.2 4.8',c,1.3)+p('M5.4 10.6 11.6 4.4M7.6 4.9 8.6 6.9M10.7 2.6 11.3 4.4',w,.9)
+    elif sh=='meson':b=p('M8 1.2C11.4 3.2 14.6 7.6 14.8 13.4C10.6 15.6 5.4 15.6 1.2 13.4C1.4 7.6 4.6 3.2 8 1.2Z',c,fill=True)+p('M10.6 8.6C10.4 10.4 9.2 11.8 8 12.6C6.8 11.8 5.6 10.4 5.4 8.6C6.6 7.6 9.4 7.6 10.6 8.6Z',w,fill=True)
+    elif sh=='ninja':b=circ(7.4,8.6,6.3,c)+rect(1.8,6.4,11.2,3.2,w,1.6)+circ(5.2,8,.85,c)+circ(9.6,8,.85,c)+p('M13.3 5.9 15.3 4.2M13.5 8.1 15.5 8.7',c,1.3)
+    # Specialised formats: an e-reader, piano keys, woven parquet, Figma's pieces, Org's unicorn.
+    elif sh=='ereader':b=rect(2.4,.9,11.2,14.2,c,2.2)+rect(4,2.6,8,8.8,w,.6)+p('M5.5 4.7h5M5.5 6.9h5M5.5 9.1h3.2',c,1.1)+circ(8,13.2,.85,w)
+    elif sh=='piano':b=rect(1,1.8,14,12.4,c,1.8,True)+p('M4.5 8.8V13.4M8 8.8V13.4M11.5 8.8V13.4',c,1.2)+rect(3.3,2.4,2.4,6.6,c,.45)+rect(6.8,2.4,2.4,6.6,c,.45)
+    elif sh=='parquet':
+        q,g,gp=6.6,.8,.5;t=(q-2*gp)/3
+        for i,j in ((0,0),(1,0),(0,1),(1,1)):
+            x=1+i*(q+g);y=1+j*(q+g)
+            for k in range(3):
+                o=k*(t+gp);b+=rect(geo.fmt(x+o),geo.fmt(y),geo.fmt(t),q,c,.35) if (i+j)%2==0 else rect(geo.fmt(x),geo.fmt(y+o),q,geo.fmt(t),c,.35)
+    elif sh=='figma':b=''.join(p(d,COLORS[k],fill=True) for d,k in FIGMA)+circ(10.2,8,2.2,COLORS['cyan'])+p('M8 10.2H5.8A2.2 2.2 0 1 0 8 12.4Z',COLORS['green'],fill=True)
+    elif sh=='unicorn':b=p(UNICORN,c,fill=True)+p(poly([(8.6,4.9),(5.6,.6),(10.1,4.3)]),c,fill=True)+circ(7.7,7,.62,w)
     else:raise ValueError(sh)
     if m:
         if sh in TAGGED:return tag(row,b)
-        # Solid silhouettes carry their letters in white at the centre.
-        one=len(m)==1;scale=(1.2 if one else .95) if sh=='chip' else (1.35 if one else 1.05)
-        x=(16-(3+4.5*(len(m)-1))*scale)/2;y=8-2.5*scale if sh=='chip' else 5.3
-        b+=lettering(m,w,x,y,scale,(1.3 if one else 1.15) if sh=='chip' else (1.4 if one else 1.25))
+        # Fortran's punch card and the Rust and Go marks carry their letters in white at the centre.
+        one=len(m)==1;scale=1.35 if one else 1.05
+        b+=lettering(m,w,(16-(3+4.5*(len(m)-1))*scale)/2,5.3,scale,1.4 if one else 1.25)
     return b
 
 def build(root=ROOT):

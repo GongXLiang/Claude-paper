@@ -99,7 +99,7 @@
   $('#scope').open = true;
   check(all('#scope tbody tr').length === 7 && root.scrollWidth <= innerWidth, 'scope table fits');
   $('#scope').open = false;
-  for (const [filter,count] of [['unique',49],['multi',95],['all',144]]) {
+  for (const [filter,count] of [['unique',78],['multi',102],['all',180]]) {
     $('[data-style-filter=' + filter + ']').click();
     check(all('.style-card:not([hidden])').length === count, filter + ' families');
   }

@@ -61,7 +61,7 @@ for(const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
 }
 for(const match of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test(match[0]),'Image missing alt');
 assert.equal([...html.matchAll(/<script\b/g)].length,4);
-assert.equal([...html.matchAll(/class="style-card"/g)].length,144,page);
+assert.equal([...html.matchAll(/class="style-card"/g)].length,180,page);
 assert.equal([...html.matchAll(/class="style-pill"/g)].length,455,page);
 assert.ok(!html.includes('id="icon-stage"')&&!html.includes('class="specimen"'),page);
 const runtime=new Set(['i','label','n','p','pattern','q']);
