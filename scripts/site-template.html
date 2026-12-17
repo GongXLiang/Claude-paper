@@ -159,14 +159,14 @@
   <div class="specimen-sheet">
    <div class="folder-line">{{folder_summary_html}}<p>{{folder_limit}}</p></div>
    <div class="specimen-controls">
-    {{style_filters_html}}
+    {{style_controls_html}}
     <div class="specimen-tools">
      <div id="icon-size" class="size-seg" role="group" aria-label="{{icon_size}}"><button type="button" data-icon-size="16" aria-pressed="false">16 px</button><button type="button" data-icon-size="20" aria-pressed="true">20 px</button></div>
      <button type="button" class="loupe-toggle" id="loupe-toggle" aria-pressed="false" aria-controls="loupe"><svg class="loupe-glyph" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg><span>{{loupe_label}}</span></button>
      <span class="loupe-hint" data-fine="{{loupe_hint}}" data-coarse="{{loupe_hint_touch}}" aria-hidden="true" hidden></span>
     </div>
    </div>
-   <div class="style-stats" id="icon-style-stats" data-size="20"><div class="style-stats-head"><p>{{style_stats_summary}}</p></div>{{style_stats_grid_html}}</div>
+   <div class="style-stats" id="icon-style-stats" data-size="20"><div class="style-stats-head"><p>{{style_stats_summary}}</p></div>{{style_index_html}}{{style_empty_html}}{{style_stats_grid_html}}</div>
    <div class="loupe" id="loupe" data-state="hidden" data-layout="float" aria-hidden="true" data-files="{{loupe_files}}" data-announce="{{loupe_announce}}" data-announce-single="{{loupe_announce_single}}" data-label-vector="{{loupe_vector}}" data-label-pixels="{{loupe_pixels}}">
     <div class="loupe-lens-wrap">
      <span class="loupe-handle"></span>

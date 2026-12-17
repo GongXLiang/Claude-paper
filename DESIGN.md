@@ -29,7 +29,7 @@ Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks
 
 WenKai Paper now uses LXGW WenKai GB v1.530 with 6,765 Han characters. Maple Mono CN v7.9 covers 3,764. The site uses dedicated `WenKaiPaper-Site` and `MapleMonoCN-Site` subsets.
 
-The icon sheet displays all 180 families directly, with a brass optical loupe for inspecting small marks. *Folded Light* compares pixel-aligned Chat captures along a 103° crease. Bookmark Hop restores the reader’s place when switching between English and Chinese.
+The icon sheet arranges all 180 families by purpose (ten sections) or by color (the fifteen palette hues, each with its swatch and hex). A file search matches names, suffixes and labels and resolves a full file name the way Orca does (exact name first, then the longest suffix); a brass optical loupe inspects small marks. Outlines are not a grouping axis: 175 outlines across 180 families would leave almost every group with one card. *Folded Light* compares pixel-aligned Chat captures along a 103° crease. Bookmark Hop restores the reader’s place, lens and search when switching between English and Chinese.
 
 ---
 

@@ -32,6 +32,16 @@ for idx, row in enumerate(catalogue):
     groups.setdefault((row['shape'], row['color']), (idx, []))[1].append(row)
 style_groups = [rows for _, rows in sorted(groups.values(), key=lambda p: (-len(p[1]), p[0]))]
 assert len(style_groups) == 180
+# The icon sheet arranges families by purpose (catalogue categories grouped the way readers look for files)
+# or by color, in the icon palette's hue order; a family follows its representative file.
+PURPOSES = {'lang': ('Languages', 'Shell'), 'web': ('Web',), 'pkg': ('Packages',),
+            'build': ('Build', 'Testing', 'CI', 'Containers'), 'config': ('Configuration', 'Tooling', 'Environment', 'Security'),
+            'project': ('Project documents', 'Version control', 'Agents'), 'docs': ('Documents', 'Office'),
+            'data': ('Data', 'Science', 'Notebooks'), 'images': ('Images', 'Graphics', 'Fonts'), 'media': ('Media', 'Archives')}
+PURPOSE_OF = {cat: key for key, cats in PURPOSES.items() for cat in cats}
+HUES = 'ink slate steel blue cyan teal green olive amber brown clay rose magenta plum indigo'.split()
+PALETTE = dict(re.findall(r"(\w+)='(#[0-9A-F]{6})'", re.search(r'^COLORS=dict\((.*)\)$', (ROOT / 'scripts/build-icons.py').read_text(encoding='utf-8'), re.M)[1]))
+assert {r['category'] for r in catalogue} <= PURPOSE_OF.keys() and {r['color'] for r in catalogue} == set(HUES) <= PALETTE.keys()
 
 charset = (ROOT / 'fonts/charset-wenkai.txt').read_text(encoding='utf-8')
 cjk = sum(1 for ch in set(charset) if unicodedata.name(ch, '').startswith('CJK UNIFIED IDEOGRAPH'))
@@ -39,7 +49,7 @@ counts = dict(
     icon_count=len(catalogue), mapping_count=len(catalogue) + 3, folder_count=1, folder_name_count=0,
     extension_count=len(icons['fileExtensions']), filename_count=len(icons['fileNames']),
     style_family_count=len(style_groups), shape_count=len({r['shape'] for r in catalogue}),
-    multi_count=sum(1 for g in style_groups if len(g) > 1), unique_count=sum(1 for g in style_groups if len(g) == 1),
+    color_count=len(HUES),
     syntax_rule_count=len(light['tokenColors']), cjk_count=f'{cjk:,}',
 )
 
@@ -100,29 +110,60 @@ for lang, strings in copy.items():
     data['folder_summary_html'] = ''.join(
         f'<span data-k="{key}" data-l="{data[label]}">{glyph("icons/" + key + ".svg")}{data[label]}</span>'
         for key, label in [('folder', 'folder_closed'), ('folder-open', 'folder_open')])
-    data['style_filters_html'] = (
-        f'<div class="style-filters" role="group" aria-label="{data["style_filter_label"]}">'
-        f'<button type="button" data-style-filter="all" aria-pressed="true">{data["style_filter_all"]}</button>'
-        f'<button type="button" data-style-filter="multi" aria-pressed="false">{data["style_filter_group"]}</button>'
-        f'<button type="button" data-style-filter="unique" aria-pressed="false">{data["style_filter_unique"]}</button></div>')
-    cards = []
+    purposes, hues = strings['purposes'], strings['colors']
+    assert purposes.keys() == PURPOSES.keys() and hues.keys() == set(HUES)
+    data['style_controls_html'] = (
+        f'<div class="style-lenses" role="group" aria-label="{data["style_lens_label"]}" hidden>'
+        f'<button type="button" data-style-lens="purpose" aria-pressed="true">{data["style_lens_purpose"]}</button>'
+        f'<button type="button" data-style-lens="color" aria-pressed="false">{data["style_lens_color"]}</button></div>'
+        f'<div class="style-search" hidden><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg>'
+        f'<input type="search" id="style-search" aria-label="{data["style_search_label"]}" placeholder="{data["style_search_placeholder"]}" '
+        f'autocomplete="off" spellcheck="false" enterkeyhint="search"></div>')
+    reps = [pick_representative(rows) for rows in style_groups]
+    lenses = {'purpose': {k: [i for i, r in enumerate(reps) if PURPOSE_OF[r['category']] == k] for k in PURPOSES},
+              'color': {h: [i for i, rows in enumerate(style_groups) if rows[0]['color'] == h] for h in HUES}}
+    order = {}
+    for lens, sections in lenses.items():
+        pos = 0
+        for key, members in sections.items():
+            order[lens, key] = pos; pos += 1
+            for i in members: order[lens, i] = pos; pos += 1
+    count = lambda members: esc(strings['style_section_count'].replace('{n}', str(len(members))))
+    def heading(lens, key, members):
+        name = purposes[key] if lens == 'purpose' else hues[key]
+        chip = '' if lens == 'purpose' else f'<i style="background:{PALETTE[key]}"></i>'
+        code = '' if lens == 'purpose' else f'<code>{PALETTE[key]}</code>'
+        attr = 'op' if lens == 'purpose' else 'oc'
+        return (f'<h3 class="style-sec" id="fam-{key}" data-lens-for="{lens}" data-key="{key}" data-{attr}="{order[lens, key]}"{"" if lens == "purpose" else " hidden"}>'
+                f'{chip}<span>{esc(name)}</span><small>{count(members)}</small>{code}</h3>')
+    data['style_index_html'] = ''.join(
+        f'<nav class="style-index" data-lens-for="{lens}" aria-label="{data["style_index_label"]}"{"" if lens == "purpose" else " hidden"}>'
+        + ''.join(f'<a href="#fam-{key}">{"" if lens == "purpose" else f"<i style=\"background:{PALETTE[key]}\"></i>"}'
+                  f'<span>{esc(purposes[key] if lens == "purpose" else hues[key])}</span><b>{len(members)}</b></a>' for key, members in sections.items())
+        + '</nav>' for lens, sections in lenses.items())
+    data['style_empty_html'] = (f'<p class="style-result" role="status" data-text="{data["style_search_result"]}" hidden></p>'
+                                f'<p class="style-empty" hidden>{glyph("icons/file.svg")}<span data-text="{data["style_search_empty"]}"></span></p>')
+    cards = {}
     for ci, rows in enumerate(style_groups):
-        rep, n = pick_representative(rows), len(rows)
-        bucket = 'multi' if n > 1 else 'unique'
+        rep, n = reps[ci], len(rows)
         span = ' data-span="full"' if n >= 8 else (' data-span="wide"' if n >= 4 else '')
-        fam = f"{rep['shape']} · {rep['color']}"
+        fam = f"{rep['shape']} · {hues[rep['color']]}"
         pills = ''.join(
             f'<span class="style-pill" role="option" id="sp-{ci}-{mi}" aria-selected="false" title="{esc(r["label"])}" '
-            f'data-k="{esc(pattern(r))}" data-l="{esc(r["label"])}" data-c="{esc(cats[r["category"]])}">{glyph(r["path"])}<code>{esc(pattern(r))}</code></span>'
+            f'data-k="{esc(pattern(r))}" data-t="{r["kind"][0]}" data-l="{esc(r["label"])}" data-c="{esc(cats[r["category"]])}">{glyph(r["path"])}<code>{esc(pattern(r))}</code></span>'
             for mi, r in enumerate(rows))
-        cards.append(
-            f'<details class="style-card" data-group-size="{n}" data-bucket="{bucket}"{span} data-f="{esc(fam)}" data-n="{n}">'
+        cards[ci] = (
+            f'<details class="style-card" data-group-size="{n}"{span} data-f="{esc(fam)}" data-n="{n}" '
+            f'data-purpose="{PURPOSE_OF[rep["category"]]}" data-hue="{rep["color"]}" data-op="{order["purpose", ci]}" data-oc="{order["color", ci]}">'
             f'<summary><span class="style-row" data-k="{esc(pattern(rep))}" data-l="{esc(rep["label"])}" data-c="{esc(cats[rep["category"]])}">{glyph(rep["path"])}'
             f'<span class="style-info"><code>{esc(pattern(rep))}</code><span class="style-label">{esc(rep["label"])}</span></span>'
             f'<span class="style-count">×{n}</span></span></summary>'
             f'<div class="style-members"><span class="style-meta">{esc(fam)}</span>'
             f'<div class="style-pills" role="listbox" tabindex="0" aria-label="{esc(fam)}">{pills}</div></div></details>')
-    data['style_stats_grid_html'] = '<div class="style-grid">' + '\n'.join(cards) + '</div>'
+    # Purpose order is the document order (and the no-JS view); color headings wait, hidden, at the end.
+    body = [heading('purpose', key, members) + ''.join(cards[i] for i in members) for key, members in lenses['purpose'].items()]
+    body += [heading('color', key, members) for key, members in lenses['color'].items()]
+    data['style_stats_grid_html'] = '<div class="style-grid" data-lens="purpose">' + '\n'.join(body) + '</div>'
     keys = set(re.findall(r'\{\{(\w+)\}\}', template))
     missing = keys - data.keys()
     assert not missing, missing
@@ -130,6 +171,6 @@ for lang, strings in copy.items():
     assert '{{' not in out, 'Unresolved template placeholder'
     markup = re.sub(r'<script\b[^>]*>.*?</script>', '', out, flags=re.S)
     fields = set(re.findall(r'\{(\w+)\}', markup))
-    assert fields == {'i', 'label', 'n', 'p', 'pattern', 'q'}, fields
+    assert fields == {'f', 'i', 'label', 'n', 'p', 'pattern', 'q'}, fields
     (ROOT / 'docs' / strings['filename']).write_text(out, encoding='utf-8', newline='\n')
 print(f'Built both languages: {len(copy["en"]["scenes"])} paired scenes, {len(style_groups)} icon families and {len(catalogue)} file patterns')

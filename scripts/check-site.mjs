@@ -63,8 +63,10 @@ for(const match of html.matchAll(/<img\b[^>]*>/g))assert.ok(/\balt="[^"]*"/.test
 assert.equal([...html.matchAll(/<script\b/g)].length,4);
 assert.equal([...html.matchAll(/class="style-card"/g)].length,180,page);
 assert.equal([...html.matchAll(/class="style-pill"/g)].length,455,page);
+assert.equal([...html.matchAll(/class="style-sec"/g)].length,25,page);
+assert.equal([...html.matchAll(/class="style-index"/g)].length,2,page);
 assert.ok(!html.includes('id="icon-stage"')&&!html.includes('class="specimen"'),page);
-const runtime=new Set(['i','label','n','p','pattern','q']);
+const runtime=new Set(['f','i','label','n','p','pattern','q']);
 const markup=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'');
 for(const [,key] of markup.matchAll(/\{(\w+)\}/g))assert.ok(runtime.has(key),page+' unresolved field '+key);
 assert.ok(html.includes('assets/chat-dark-large.png 2880w'),'Missing high-density night source');

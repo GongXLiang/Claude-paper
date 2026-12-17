@@ -99,10 +99,24 @@
   $('#scope').open = true;
   check(all('#scope tbody tr').length === 7 && root.scrollWidth <= innerWidth, 'scope table fits');
   $('#scope').open = false;
-  for (const [filter,count] of [['unique',78],['multi',102],['all',180]]) {
-    $('[data-style-filter=' + filter + ']').click();
-    check(all('.style-card:not([hidden])').length === count, filter + ' families');
+  // Lenses re-order the same 180 cards under 15 color or 10 purpose headings, each heading before its own cards.
+  for (const [lens,heads,attr] of [['color',15,'hue'],['purpose',10,'purpose']]) {
+    $('[data-style-lens=' + lens + ']').click();
+    let section = null;
+    check(all('.style-sec:not([hidden])').length === heads && all('.style-card:not([hidden])').length === 180, lens + ' lens');
+    check(all('.style-grid>:not([hidden])').every(el => el.matches('.style-sec') ? (section = el.dataset.key) : el.dataset[attr] === section), lens + ' order');
+    check(!$('.style-index[data-lens-for=' + lens + ']').hidden && all('.style-index:not([hidden])').length === 1, lens + ' index');
   }
+  // Search: substrings, plus the file Orca would pick for a full name (exact name first, then the longest suffix).
+  const search = $('#style-search'), type = value => {search.value = value; search.dispatchEvent(new Event('input',{bubbles:true}));};
+  for (const [query,k] of [['Cargo.lock','cargo.lock'],['backup.tar.gz','.tar.gz'],['App.d.ts','.d.ts'],['main.rs','.rs']]) {
+    type(query);
+    check(all('.style-card:not([hidden]) .style-row').some(row => row.dataset.k === k) && !$('.style-result').hidden, 'search ' + query);
+  }
+  type('zz-no-such-file');
+  check(!all('.style-card:not([hidden])').length && !all('.style-sec:not([hidden])').length && !$('.style-empty').hidden, 'search empty');
+  type('');
+  check(all('.style-card:not([hidden])').length === 180 && $('.style-empty').hidden && $('.style-result').hidden, 'search cleared');
   const summary = $('.style-card summary'), row = $('.style-row'), list = $('.style-pills');
   summary.parentElement.open = true;
   for (const size of [16,20]) {

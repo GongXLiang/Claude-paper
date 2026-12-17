@@ -442,7 +442,8 @@
     const url = new URL(languageHref({withHash:false}));
     const to = url.pathname.split('/').pop() || 'index.html';
     const ui = {
-      filter:$('.style-filters [aria-pressed=true]').dataset.styleFilter,
+      lens:styleGrid.dataset.lens,
+      query:searchInput.value,
       size:Number(styleStats.dataset.size),
       open:[...document.querySelectorAll('details[open][id]')].map(d => d.id)
     };
@@ -467,7 +468,8 @@
       const hop = JSON.parse(raw);
       if (!hop) return;
       const ui = hop.ui || {};
-      filterButtons.find(b => b.dataset.styleFilter === ui.filter)?.click();
+      if (ui.lens) setLens(ui.lens);
+      if (typeof ui.query === 'string' && ui.query) {searchInput.value = ui.query; applySearch();}
       sizeButtons.find(b => b.dataset.iconSize === String(ui.size))?.click();
       if (Array.isArray(ui.open)) {
         for (const d of document.querySelectorAll('details[id]')) d.open = ui.open.includes(d.id);
@@ -737,10 +739,12 @@
     return left;
   };
 
-  const specimenSheet = $('.specimen-sheet'), styleStats = $('#icon-style-stats');
-  const filterButtons = [...document.querySelectorAll('.style-filters button[data-style-filter]')];
+  const specimenSheet = $('.specimen-sheet'), styleStats = $('#icon-style-stats'), styleGrid = styleStats.querySelector('.style-grid');
+  const lensButtons = [...document.querySelectorAll('.style-lenses button[data-style-lens]')];
   const sizeButtons = [...document.querySelectorAll('#icon-size button[data-icon-size]')];
   const styleCards = [...styleStats.querySelectorAll('.style-card')];
+  const sectionHeads = [...styleStats.querySelectorAll('.style-sec')], indexNavs = [...styleStats.querySelectorAll('.style-index')];
+  const searchInput = $('#style-search'), resultLine = $('.style-result'), emptyLine = $('.style-empty');
   styleCards.forEach((card, i) => {card.dataset.slotIdx = i;});
 
   // Single-owner reversible scroll-scrubbed icon scatter-gather controller
@@ -760,10 +764,11 @@
     }
     const host = styleStats.querySelector('.style-grid');
     if (!host) {st.refresh(); return;}
-    const visible = [...host.children].filter(el => !el.hidden);
+    const visible = [...host.children].filter(el => el.classList.contains('style-card') && !el.hidden);
     if (!visible.length || !host.clientWidth) {st.refresh(); return;}
     const base = host.getBoundingClientRect();
-    const travel = Math.max(240, innerHeight * 0.56);
+    // Cards settle about a third of a screen after they enter, so headings and rows read in the main reading zone.
+    const travel = Math.max(200, innerHeight * 0.34);
     const span = base.height + travel;
     const items = [];
     for (let i = 0; i < visible.length; i++) {
@@ -819,15 +824,73 @@
       scheduleGridRebuild();
     });
   }
-  for (const button of filterButtons) {
+  // Lenses: the same cards re-ordered under purpose or color headings; document order is the purpose lens.
+  function setLens(lens) {
+    if (!lensButtons.some(b => b.dataset.styleLens === lens)) return;
+    const key = lens === 'color' ? 'oc' : 'op', rank = el => Number(el.dataset[key] ?? 1e6);
+    styleGrid.dataset.lens = lens;
+    for (const b of lensButtons) b.setAttribute('aria-pressed', String(b.dataset.styleLens === lens));
+    styleGrid.append(...[...styleGrid.children].sort((a, b) => rank(a) - rank(b)));
+    applySearch();
+  }
+  for (const button of lensButtons) {
     button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      const filter = button.dataset.styleFilter;
-      for (const b of filterButtons) b.setAttribute('aria-pressed', String(b === button));
-      for (const card of styleCards) card.hidden = filter !== 'all' && card.dataset.bucket !== filter;
-      scheduleGridRebuild();
+      if (button.getAttribute('aria-pressed') !== 'true') setLens(button.dataset.styleLens);
     });
   }
+  // Search: substrings of patterns and labels, plus the file Orca itself would pick for a full name
+  // (an exact file name first, then the longest suffix). A matching card shows the file that matched.
+  const home = new Map(styleCards.map(card => {
+    const row = card.querySelector('.style-row');
+    return [card, {row, k: row.dataset.k, l: row.dataset.l, c: row.dataset.c, svg: row.querySelector('svg')}];
+  }));
+  const pillsOf = new Map(styleCards.map(card => [card, [...card.querySelectorAll('.style-pill')]]));
+  function orcaPick(q) {
+    let best = null, size = 0;
+    for (const pills of pillsOf.values()) {
+      for (const pill of pills) {
+        const k = pill.dataset.k.toLowerCase();
+        if (pill.dataset.t === 'n') {if (k === q) return pill;}
+        else if (q.length > k.length && q.endsWith(k) && k.length > size) {best = pill; size = k.length;}
+      }
+    }
+    return best;
+  }
+  function showRow(card, pill) {
+    const h = home.get(card), src = pill ? {k: pill.dataset.k, l: pill.dataset.l, c: pill.dataset.c, svg: pill.querySelector('svg')} : h;
+    if (h.row.dataset.k === src.k) return;
+    Object.assign(h.row.dataset, {k: src.k, l: src.l, c: src.c});
+    h.row.querySelector('svg').replaceWith(src.svg.cloneNode(true));
+    h.row.querySelector('code').textContent = src.k;
+    h.row.querySelector('.style-label').textContent = src.l;
+  }
+  function applySearch() {
+    const raw = searchInput.value.trim(), q = raw.toLowerCase(), lens = styleGrid.dataset.lens;
+    const pick = q ? orcaPick(q) : null;
+    let families = 0, files = 0;
+    for (const card of styleCards) {
+      const hits = q ? pillsOf.get(card).filter(p => p === pick || p.dataset.k.toLowerCase().includes(q) || p.dataset.l.toLowerCase().includes(q)) : [];
+      for (const pill of pillsOf.get(card)) pill.classList.toggle('is-match', hits.includes(pill));
+      card.hidden = !!q && !hits.length;
+      showRow(card, hits.find(p => p === pick) || hits.find(p => p.dataset.k === home.get(card).k) || hits[0]);
+      if (hits.length) {families++; files += hits.length;}
+    }
+    const attr = lens === 'color' ? 'hue' : 'purpose';
+    styleGrid.toggleAttribute('data-searching', !!q);
+    for (const h of sectionHeads) {
+      h.hidden = h.dataset.lensFor !== lens || (!!q && !styleCards.some(c => !c.hidden && c.dataset[attr] === h.dataset.key));
+    }
+    for (const nav of indexNavs) nav.hidden = !!q || nav.dataset.lensFor !== lens;
+    resultLine.hidden = !families;
+    resultLine.textContent = families ? resultLine.dataset.text.replace('{n}', families).replace('{f}', files) : '';
+    emptyLine.hidden = !q || !!families;
+    const note = emptyLine.querySelector('span');
+    note.textContent = note.dataset.text.replace('{q}', raw);
+    scheduleGridRebuild();
+  }
+  searchInput.addEventListener('input', applySearch);
+  searchInput.addEventListener('search', applySearch);
+  for (const el of [lensButtons[0].parentElement, searchInput.parentElement]) el.hidden = false;
   for (const card of styleCards) {
     card.addEventListener('toggle', () => {
       if (card.open) {card.style.removeProperty('transform'); card.style.removeProperty('opacity');}
