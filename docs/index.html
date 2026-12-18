@@ -53,7 +53,7 @@
      <a class="button primary" href="#install"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>Install Theme</span></a>
      <a class="button button-ghost github-btn" href="https://github.com/GongXLiang/Claude-paper" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span><span class="gh-stars" data-gh-stars>9</span></a>
     </div>
-    <div class="hero-meta-row hero-enter"><p class="install-stats" data-install-stats><a href="https://orca.dev/plugins/gongxliang/claude-paper">Orca store: <span data-install-count>787</span> installs</a> <span class="stats-date">· <time datetime="2026-12-17T11:17:36.085Z">2026-12-17</time></span></p><span class="meta-sep" aria-hidden="true">·</span><p class="hero-meta">v0.8.0 · Pure data · MIT</p></div>
+    <div class="hero-meta-row hero-enter"><p class="install-stats" data-install-stats><a href="https://orca.dev/plugins/gongxliang/claude-paper">Orca store: <span data-install-count>787</span> installs</a> <span class="stats-date">· <time datetime="2026-12-17T11:17:36.085Z">2026-12-17</time></span></p><span class="meta-sep" aria-hidden="true">·</span><p class="hero-meta">v0.8.1 · Pure data · MIT</p></div>
    </div>
   </div>
   <div class="hero-visual">
@@ -88,7 +88,7 @@
      <p data-focus-cap="1">Terminal: 16-color palette drawn from the paper sheet; Maple Mono CN aligns CJK glyphs cleanly at 2:1 width.</p>
      <p data-focus-cap="2">Chat &amp; Fonts: WenKai Paper prose, ink-blue file links and unboxed terracotta inline code.</p>
      <p data-focus-cap="3">Changed files: six distinct Paper Fold icons across .ts, .tsx, .py, .json, .yaml and .md with muted +/− deltas.</p>
-     <p data-focus-cap="4">Paper grain: translucent 0.78 surfaces let Bamboo Laid ribs or Ink Bamboo sumi fibres and pale-gold bamboo show through.</p>
+     <p data-focus-cap="4">Paper grain: Orca defaults to 1.0 (opaque); lowering Background opacity to 0.78 (0.75–0.80) aligns Terminal &amp; Chat 1:1 so ribs, sumi fibres and gold bamboo show through.</p>
      <p data-focus-cap="5">Explorer: quiet honey-kraft folders keep hierarchy calm while 455 file marks stay crisp at 16 px.</p>
     </div>
     <div class="focus-toolbar">
@@ -452,7 +452,7 @@
   <div class="install-card">
    <p class="step-label">01 / RUN IN YOUR TERMINAL</p>
    <div class="command"><code id="install-command">orca plugin install GongXLiang/Claude-paper --json</code><button data-copy-command data-copied="Install command copied." data-copied-short="Copied" data-copy-error="Couldn&#x27;t copy. Select the command and copy it by hand." hidden>Copy</button></div>
-   <p class="step-label">02 / SETTINGS → APPEARANCE</p><p>Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) with Left sidebar = Default and Background opacity = 0.78 (or 素宣 / 松烟 for solid paper), and Claude Paper · 纸折图标 for icons.</p>
+   <p class="step-label">02 / SETTINGS → APPEARANCE</p><p>Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) with Left sidebar = Default. Under Advanced, set Background opacity = 0.78 (0.75–0.80) — Orca&#x27;s default 1.0 hides the paper grain &amp; bamboo leaves. Choose 素宣 / 松烟 for solid paper and Claude Paper · 纸折图标 for icons.</p>
    <p class="step-label">03 / CHAT APPEARANCE</p><p>Leave Match Terminal Appearance off for the Chat colors shown here, or turn it on to use your terminal font in Chat.</p>
    <details class="integration-notes" id="integrations"><summary>Claude Code, Codex and fonts</summary><p>Claude Code: to make it follow the terminal palette, turn on Match Claude Code to Terminal Theme in Orca&#x27;s Appearance settings. Orca provides this switch as a global setting.</p><p>Install the two companion themes, then choose claude-paper-light or claude-paper-dark via /theme in Codex CLI. <a href="https://github.com/GongXLiang/Claude-paper/tree/main/extras/codex">Codex setup and theme files ↗</a></p><p>Bundles WenKai Paper (a subset of LXGW WenKai GB, 6,765 Simplified Chinese characters), IBM Plex Sans, Maple Mono CN (2:1 CJK width, ligatures) and IBM Plex Mono, all under SIL OFL 1.1.</p></details>
    <small>Requires Orca 1.4.255 or later. The four fonts are optional; choose them in Appearance. Orca&#x27;s layout is unchanged.</small>

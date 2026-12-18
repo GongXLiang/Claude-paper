@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.1 — Paper-grain 0.78 opacity guidance, redesigned store/README cover & refreshed gallery
+
+- **Paper-grain `0.78` (`0.75–0.80`) Background Opacity guidance:** Added clear reminders across Orca Community Store metadata (`orca-plugin.json`), annotated `store-paper-{light,dark}.png` Terminal + Chat screenshots, both GitHub READMEs (pinned directly beneath the cover art), and the bilingual showcase site (`docs/index.html`, `docs/zh-CN.html`) explaining that Orca defaults to `1.0` opacity and must be set to **`0.78`** (`0.75–0.80`, with **Left sidebar = Default**) to reveal `竹笺` / `墨竹` laid ribs, *kōzo* fibres, and pale-gold bamboo strokes.
+- **Redesigned `1600 × 1000` store & GitHub README cover (`docs/assets/cover.png`, `scripts/media-cover.html`):** Twin unclipped `16:10` captures (**Bamboo Laid** CLI + Chat and **Ink Bamboo** Dual Chat + Files) staged over a dark sumi-bamboo studio desk with a continuous `103°` fold, brushed-brass `grain 0.78` macro loupe, stepped four-color core palette (`Bamboo Laid`, `Ink Bamboo`, dual-mode `Cinnabar`, dual-mode `Link Blue #2970AD/#6DA9DC`), fanned `455 Paper Fold` icon pocket, and lower-right vertical colophon with vermilion chop (`纸`).
+- **Refreshed Orca Store gallery (`screenshots[0,1,3]`):** Replaced Screenshots #1 & #2 with continuous Terminal + Chat paper-grain comparisons (`store-paper-{light,dark}.png`, annotated with bilingual `0.78` opacity callouts) and replaced Screenshot #4 with a combined TSX editor (`DateBadge.tsx`) + native diff (`analyze.py`) + Source Control split (`store-code-diff-dark.png`). Theme palettes, icons, bundled fonts, and data-only execution (`execution: "data"`) are unchanged from `0.8.0`.
+
+重点补充 **纸纹主题 `0.78`（推荐 `0.75–0.80`）背景透明度设置引导**：同步写入 Orca 社区商店简介与前两张终端+对话带标注实拍截图（`store-paper-{light,dark}.png`）、中英文 GitHub README（置顶于封面图下方）以及双语展示网页，明确说明 Orca 默认 `1.0` 不透明度会遮住「竹笺 / 墨竹」纸纹与淡金竹叶，需在 **设置 → 外观 → 高级** 调整为 `0.78` 并保持左侧边栏为 **默认**。同步重绘 `1600 × 1000` 社区商店及 README 封面首图（`docs/assets/cover.png`：双实机 `16:10` 无裁切界面叠放于 103° 墨竹折纸桌面、黄铜 `0.78` 纸纹放大镜、含双态朱砂与链接蓝 `#2970AD/#6DA9DC` 的四阶梯色卡、455 枚纸折图标卡袋及右下竖排题款朱砂印），并将商店第 4 张截图更新为 TSX 语法高亮与 Diff + Git 变更审阅同屏视图（`store-code-diff-dark.png`）。主题配色、图标库、随包字体与纯数据权限边界（`execution: "data"`）与 `0.8.0` 保持一致。
+
 ## 0.8.0 — Paper-grain themes, Orca 1.4.310+ palette, WenKai GB & 180-family icons
 
 - Expanded the theme family into four paired palettes: renamed the solid editions to **Plain Xuan (`素宣`)** and **Pine Ink (`松烟`)**, and introduced two seamless `960 × 960` tiled paper-grain variants — **Bamboo Laid (`竹笺`)** with laid paper ribs and pale-gold bamboo strokes, and **Ink Bamboo (`墨竹`)** with sumi-washi cotton fibres and antique champagne-gold bamboo tuned around `#1B1A18` / `#201F1D` surfaces.

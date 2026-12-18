@@ -19,6 +19,11 @@
 
 ![Claude Paper Theme in Orca](docs/assets/cover.png)
 
+> [!IMPORTANT]
+> **Using the paper-grain themes (`竹笺` Bamboo Laid / `墨竹` Ink Bamboo)? Set `Background opacity` to `0.78` (`0.75–0.80`).**
+>
+> Orca defaults to **`1.0` (100% opaque)**, which completely hides the `960 × 960` tiled paper grain and pale-gold bamboo strokes so `竹笺` / `墨竹` look indistinguishable from solid `素宣` / `松烟`. Open **Settings → Appearance → Advanced**, set **Background opacity** to **`0.78` (`0.75–0.80`)**, and keep **Left sidebar appearance** on **Default**. Because Orca caps Native Chat translucency near `0.80`, **`0.75–0.80`** reveals balanced 1:1 grain across both Terminal and Chat while sidebars, code editors, diffs, cards, and composers stay opaque.
+
 ## Installation
 
 Requires Orca 1.4.255 or later. You can install directly from the [Orca community store](https://www.onorca.dev/plugins/gongxliang/claude-paper), or via the CLI:
@@ -33,21 +38,20 @@ After installing, open **Settings → Appearance** and select:
 - Dark theme & dark terminal theme: `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain; or solid `Claude Paper · 松烟` / *Pine Ink*; dark terminal: `Claude Paper · 松烟`)
 - Icon theme: `Claude Paper · 纸折图标`
 - Interface font: `WenKai Paper` (or `IBM Plex Sans`)
+- Background opacity (for `竹笺` / `墨竹` paper grain): `0.78` (`0.75–0.80`) under **Advanced**, with **Left sidebar appearance** on **Default**
 - Terminal & editor font: `Maple Mono CN` (or `IBM Plex Mono`)
-
-`竹笺` (*Bamboo Laid*) and `墨竹` (*Ink Bamboo*) pair seamless `960 × 960` handmade paper grain and champagne-gold bamboo strokes (`opacity: 1.0`) with the quiet warm surfaces of `素宣` (*Plain Xuan*) and `松烟` (*Pine Ink*). Keep **Left sidebar appearance** on **Default** so Orca's sidebar tint stays aligned, and set **Background opacity** to `0.75–0.80` so Native Chat (capped at `0.80` by Orca) and Terminal show balanced grain. Switch to `素宣` / `松烟` whenever you prefer pure solid colors. Sidebars, editors, cards and composers stay opaque.
 
 Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually. If you want Chat to use its own dedicated warm paper surface rather than mirroring your terminal background, keep **Match Terminal Appearance** turned off.
 
 ## Preview
 
-Click any screenshot below to view the full 2880 × 1800 capture.
+Click any preview below to open the unannotated 2880 × 1800 native capture.
 
-### Chat & split workspace
+### Terminal & Chat paper-grain workspace
 
-[![Bamboo Laid paper-grain native Chat beside TSX code and file tree](docs/assets/chat-light.png)](docs/assets/chat-light-large.png)
+[![Bamboo Laid paper grain across Claude Code CLI and Native Chat with 0.78 opacity tip](docs/assets/store-paper-light.png)](docs/assets/cover-scene-light-large.png)
 
-Also available in [Ink Bamboo (dark paper grain)](docs/assets/chat-dark-large.png).
+Also available in [Ink Bamboo (dark paper grain)](docs/assets/store-paper-dark.png) ([full 2880 × 1800 capture](docs/assets/cover-scene-large.png)), plus [TSX & Chat split](docs/assets/chat-light-large.png).
 
 ### Dual-agent terminal split
 
@@ -55,13 +59,13 @@ Also available in [Ink Bamboo (dark paper grain)](docs/assets/chat-dark-large.pn
 
 Also available in [Bamboo Laid (light paper grain)](docs/assets/agents-light-large.png).
 
-### Files & diff review
+### Files, TSX code & diff review
 
-| Files · Bamboo Laid | Diff · Ink Bamboo |
+| Files · Bamboo Laid | TSX Code & Diff · Ink Bamboo |
 | --- | --- |
-| [![Rendered Markdown preview and expanded file tree in Bamboo Laid](docs/assets/files-light.png)](docs/assets/files-light-large.png) | [![Native Orca side-by-side diff review in Ink Bamboo](docs/assets/diff-dark.png)](docs/assets/diff-dark-large.png) |
+| [![Rendered Markdown preview and expanded file tree in Bamboo Laid](docs/assets/files-light.png)](docs/assets/files-light-large.png) | [![DateBadge.tsx TSX syntax highlighting beside analyze.py diff and Source Control in Ink Bamboo](docs/assets/store-code-diff-dark.png)](docs/assets/store-code-diff-dark-large.png) |
 
-More views: [Light diff](docs/assets/diff-light-large.png) · [Ink Bamboo files](docs/assets/files-dark-large.png)
+More views: [Side-by-side light diff](docs/assets/diff-light-large.png) · [Side-by-side dark diff](docs/assets/diff-dark-large.png) · [Ink Bamboo files](docs/assets/files-dark-large.png)
 
 ## File icons
 

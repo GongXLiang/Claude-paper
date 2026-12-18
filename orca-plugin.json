@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "claude-paper",
   "name": "Claude Paper Theme",
-  "version": "0.8.0",
-  "description": "Paper-grain & solid Orca themes (Bamboo Laid / Ink Bamboo & Plain Xuan / Pine Ink), 455 original file icons, and 4 bundled OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
+  "version": "0.8.1",
+  "description": "Paper-grain (Bamboo Laid / Ink Bamboo — set Background Opacity to 0.78 to reveal grain & bamboo) & solid Orca themes, 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"
   },
@@ -162,18 +162,18 @@
   "homepage": "https://gongxliang.github.io/Claude-paper/",
   "cover": {
     "path": "docs/assets/cover.png",
-    "alt": "Claude Paper store cover: Bamboo Laid and Ink Bamboo Native Chat split across a 103° crease, with 4 paper swatches and fanned Paper Fold icons."
+    "alt": "Claude Paper store cover: Bamboo Laid CLI and Ink Bamboo Dual Chat floating over a 103° sumi-bamboo desk with 0.78 grain loupe, palette & Paper Fold icons."
   },
   "screenshots": [
     {
-      "path": "docs/assets/chat-light.png",
-      "alt": "Complete native Orca 1.4.310 workspace in Bamboo Laid paper grain: DateBadge.tsx TSX editor, Native Chat with 6 changed files, and 180-family Explorer.",
-      "caption": "竹笺 · 对话与 TSX 分屏 / Bamboo Laid · Chat & TSX"
+      "path": "docs/assets/store-paper-light.png",
+      "alt": "Bamboo Laid (light paper grain) across Claude Code CLI & Native Chat. Tip: set Background Opacity to 0.78 (0.75–0.80) in Settings → Appearance → Advanced.",
+      "caption": "竹笺 · 终端与对话纸纹对照（背景透明度建议 0.78） / Bamboo Laid · CLI & Chat (Opacity 0.78)"
     },
     {
-      "path": "docs/assets/chat-dark.png",
-      "alt": "Complete native Orca 1.4.310 workspace in Ink Bamboo paper grain: capsule tabs, DateBadge.tsx TSX editor, Native Chat, and Paper Fold file icons.",
-      "caption": "墨竹 · 对话与 TSX 分屏 / Ink Bamboo · Chat & TSX"
+      "path": "docs/assets/store-paper-dark.png",
+      "alt": "Ink Bamboo (dark paper grain) across Claude Code CLI & Native Chat. Tip: set Background Opacity to 0.78 (0.75–0.80) to reveal sumi fibres & gold bamboo.",
+      "caption": "墨竹 · 终端与对话纸纹对照（背景透明度建议 0.78） / Ink Bamboo · CLI & Chat (Opacity 0.78)"
     },
     {
       "path": "docs/assets/agents-light.png",
@@ -181,9 +181,9 @@
       "caption": "竹笺 · Claude Code 与 Codex 分屏 / Bamboo Laid · Dual Agents"
     },
     {
-      "path": "docs/assets/diff-dark.png",
-      "alt": "Complete native Orca 1.4.310 side-by-side diff review in Ink Bamboo showing multi-language changes alongside Source Control.",
-      "caption": "墨竹 · 原生并排差异审阅 / Ink Bamboo · Side-by-Side Diff"
+      "path": "docs/assets/store-code-diff-dark.png",
+      "alt": "Ink Bamboo code & diff split: 26-rule semantic TSX highlighting (DateBadge.tsx) on the left beside native analyze.py diff and Source Control on the right.",
+      "caption": "墨竹 · TSX 代码着色与 Diff 审阅 / Ink Bamboo · TSX Code & Diff"
     },
     {
       "path": "docs/assets/files-dark.png",

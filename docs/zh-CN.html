@@ -53,7 +53,7 @@
      <a class="button primary" href="#install"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span>安装主题</span></a>
      <a class="button button-ghost github-btn" href="https://github.com/GongXLiang/Claude-paper" target="_blank" rel="noopener"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span><span class="gh-stars" data-gh-stars>9</span></a>
     </div>
-    <div class="hero-meta-row hero-enter"><p class="install-stats" data-install-stats><a href="https://orca.dev/plugins/gongxliang/claude-paper">Orca 商店 <span data-install-count>787</span> 次安装</a> <span class="stats-date">· <time datetime="2026-12-17T11:17:36.085Z">2026-12-17</time></span></p><span class="meta-sep" aria-hidden="true">·</span><p class="hero-meta">v0.8.0 · 纯数据 · MIT</p></div>
+    <div class="hero-meta-row hero-enter"><p class="install-stats" data-install-stats><a href="https://orca.dev/plugins/gongxliang/claude-paper">Orca 商店 <span data-install-count>787</span> 次安装</a> <span class="stats-date">· <time datetime="2026-12-17T11:17:36.085Z">2026-12-17</time></span></p><span class="meta-sep" aria-hidden="true">·</span><p class="hero-meta">v0.8.1 · 纯数据 · MIT</p></div>
    </div>
   </div>
   <div class="hero-visual">
@@ -88,7 +88,7 @@
      <p data-focus-cap="1">终端：16 色 ANSI 取自同一纸本色板，Maple Mono CN 保持中英严格 2:1 等宽对齐。</p>
      <p data-focus-cap="2">对话与字体：WenKai Paper 排印正文，墨蓝文件链接与无框陶土行内代码各自克制。</p>
      <p data-focus-cap="3">改动卡片：.ts / .tsx / .py / .json / .yaml / .md 六种图标并排，配低饱和增删统计。</p>
-     <p data-focus-cap="4">纸纹基底：0.78 不透明度下透出竹笺横纹与墨竹棉纤维，点缀淡金水墨竹叶。</p>
+     <p data-focus-cap="4">纸纹基底：Orca 默认 1.0 不透明会遮住纹理；在高级中将背景透明度设为 0.78（0.75–0.80），即可让终端与对话以 1:1 手感透出纸纹与淡金竹叶。</p>
      <p data-focus-cap="5">文件树：牛皮纸目录统一视觉底色，455 枚文件标在 16 px 小字号下依旧分明。</p>
     </div>
     <div class="focus-toolbar">
@@ -452,7 +452,7 @@
   <div class="install-card">
    <p class="step-label">01 / 在终端运行</p>
    <div class="command"><code id="install-command">orca plugin install GongXLiang/Claude-paper --json</code><button data-copy-command data-copied="安装命令已复制。" data-copied-short="已复制" data-copy-error="无法自动复制，请选中安装命令手动复制。" hidden>复制</button></div>
-   <p class="step-label">02 / 设置 → 外观</p><p>浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（或纯色「素宣 / 松烟」），左侧栏设为「默认」，背景不透明度调至 0.78，图标选「Claude Paper · 纸折图标」。</p>
+   <p class="step-label">02 / 设置 → 外观</p><p>浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（或纯色「素宣 / 松烟」），左侧栏设为「默认」，图标选「Claude Paper · 纸折图标」。关键：在「高级」中将背景透明度调至 0.78（0.75–0.80），否则默认 1.0 会完全遮住纸纹与竹叶。</p>
    <p class="step-label">03 / 对话配色</p><p>保持「匹配终端外观」关闭即可呈现本页对话配色；若偏好终端字体，也可开启。</p>
    <details class="integration-notes" id="integrations"><summary>Claude Code、Codex 与字体</summary><p>Claude Code：如需跟随终端配色，可在 Orca「外观」中开启 Match Claude Code to Terminal Theme。这个开关由 Orca 提供，属于全局设置。</p><p>安装两份配套主题后，在 Codex CLI 中用 /theme 选择 claude-paper-light 或 claude-paper-dark。 <a href="https://github.com/GongXLiang/Claude-paper/tree/main/extras/codex">Codex 配置说明与主题文件 ↗</a></p><p>随插件提供 WenKai Paper（取自霞鹜文楷 GB 的子集，含 6,765 个简体汉字）、IBM Plex Sans、Maple Mono CN（中英 2:1 等宽，支持连字）与 IBM Plex Mono，均采用 SIL OFL 1.1。</p></details>
    <small>需要 Orca 1.4.255 或更高版本。四套字体均为可选，在界面或终端字体设置中选择；Orca 的布局保持原样。</small>

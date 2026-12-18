@@ -42,6 +42,7 @@ png('docs/assets/cover-scene-light-large.png',2880,1800,4*1024*1024);
 png('docs/assets/cover-scene-large.png',2880,1800,4*1024*1024);
 png('docs/assets/cover-chat-light-large.png',2880,1800,4*1024*1024);
 png('docs/assets/cover-chat-dark-large.png',2880,1800,4*1024*1024);
+png('docs/assets/store-code-diff-dark-large.png',2880,1800,4*1024*1024);
 for(const mode of ['light','dark']){
   png(`docs/assets/site-paper-${mode}.png`,320,320,256*1024);
   png(`docs/assets/grain-macro-${mode}.png`,640,400,512*1024);
@@ -173,4 +174,4 @@ assert.equal(catalogue.length,Object.keys(theme.fileExtensions).length+Object.ke
 assert.equal(new Set(catalogue.map(row=>row.path)).size,catalogue.length);
 for(const lang of ['en','zh'])assert.deepEqual(Object.keys(copy[lang].scenes),['chat','diff','agents','files']);
 assert.ok(existsSync(resolve(root,'docs/vendor/NOTICE.txt')));
-console.log(`Passed: bilingual pages/READMEs/examples, eight whole-window previews + twelve 2880px masters, paper textures, cover, specimens and identity; metadata, sizes, links, alt text, unique IDs and no-JS fallbacks. Store gallery ${(total/1024).toFixed(0)} KiB.`);
+console.log(`Passed: bilingual pages/READMEs/examples, eight whole-window previews + thirteen 2880px masters, paper textures, cover, specimens and identity; metadata, sizes, links, alt text, unique IDs and no-JS fallbacks. Store gallery ${(total/1024).toFixed(0)} KiB.`);
