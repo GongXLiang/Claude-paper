@@ -2,8 +2,10 @@
 from html import escape
 from pathlib import Path
 import json
+import os
 
-ROOT = Path(__file__).resolve().parents[1]
+SITE_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["PLUGIN_ROOT"]).resolve()
 rows = json.loads((ROOT / "icons/catalogue.json").read_text(encoding="utf-8"))
 keys = (
     "py ipynb c cpp f90 js ts jsx tsx md docx xlsx pptx pdf svg html "
@@ -99,6 +101,6 @@ for lang in ["en", "zh"]:
     )
     p.append("</svg>")
     out = "icons-gallery.svg" if lang == "en" else "icons-gallery-zh.svg"
-    (ROOT / "docs" / out).write_text("".join(p), encoding="utf-8", newline="\n")
+    (SITE_ROOT / "docs" / out).write_text("".join(p), encoding="utf-8", newline="\n")
 
 print(f"Built two specimen sheets from {len(selected)} actual file SVGs and two folder states")

@@ -1,10 +1,10 @@
-name: Check theme and site
+name: Check showcase
 
 on:
   push:
-    branches: [main]
+    branches: [site]
   pull_request:
-  workflow_dispatch:
+    branches: [site]
 
 permissions:
   contents: read
@@ -15,6 +15,8 @@ concurrency:
 
 jobs:
   check:
+    env:
+      PLUGIN_ROOT: ${{ github.workspace }}/plugin-src
     strategy:
       fail-fast: false
       matrix:
@@ -32,18 +34,26 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Run offline checks
-        run: python scripts/check.py
-      - name: Verify generated assets match their sources
+      - name: Read pinned plugin revision
+        id: pin
+        shell: bash
+        run: |
+          sha=$(cat plugin.sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ steps.pin.outputs.sha }}
+          path: plugin-src
+          persist-credentials: false
+      - name: Regenerate and verify showcase
         shell: bash
         run: |
           set -euo pipefail
-          python -I -S -B -X utf8 scripts/build-icons.py
           python -I -S -B -X utf8 scripts/build-gallery.py
-          python -I -S -B -X utf8 scripts/build-codex.py
           python -I -S -B -X utf8 scripts/build-site.py
-          git diff --exit-code -- icons docs extras/codex
-          if [ -n "$(git ls-files --others --exclude-standard -- icons docs extras/codex)" ]; then
-            echo "A generator produced untracked assets; regenerate and commit its outputs."
-            exit 1
-          fi
+          node scripts/check-site.mjs
+          node --check docs/app.js
+          python -I -S -B -X utf8 scripts/check-stats.py
+          git diff --exit-code -- docs
+          test -z "$(git ls-files --others --exclude-standard -- docs)"

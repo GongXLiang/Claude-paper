@@ -6,7 +6,8 @@ import {resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const manifest=JSON.parse(readFileSync(resolve(root,'orca-plugin.json'),'utf8'));
+const plugin=resolve(process.env.PLUGIN_ROOT);
+const manifest=JSON.parse(readFileSync(resolve(plugin,'orca-plugin.json'),'utf8'));
 assert.equal(manifest.execution,'data');
 assert.ok(!manifest.main && !manifest.capabilities?.length);
 assert.ok(manifest.homepage.startsWith('https://'));
@@ -25,12 +26,13 @@ function png(path,width,height,limit){
   return bytes.length;
 }
 assert.ok(manifest.cover.alt?.trim());
-png(manifest.cover.path,1600,1000,1024*1024);
+png('docs/assets/cover.png',1600,1000,1024*1024);
 let total=0;
 const checked=new Set();
 for(const asset of manifest.screenshots){
   assert.ok(asset.alt?.trim());assert.ok(asset.caption?.trim());
-  total+=png(asset.path,1600,1000,1536*1024);checked.add(asset.path);
+  const original=asset.path.replace(/\.webp$/,'.png');
+  total+=png(original,1600,1000,1536*1024);checked.add(original);
 }
 assert.ok(total<=8*1024*1024);
 for(const scene of ['chat','diff','agents','files'])for(const mode of ['light','dark']){
@@ -63,6 +65,8 @@ const allIds=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]),ids=new Set(allI
 assert.equal(ids.size,allIds.length,'Duplicate HTML id');
 for(const match of html.matchAll(/\b(?:src|href)="([^"]+)"/g)){
   const link=match[1];
+  const siteBlob='https://github.com/GongXLiang/Claude-paper/blob/site/docs/';
+  if(link.startsWith(siteBlob)) assert.ok(existsSync(resolve(root,'docs',link.slice(siteBlob.length))),link);
   if(link.startsWith('https://')) continue;
   if(link.startsWith('#')){if(link.length>1)assert.ok(ids.has(link.slice(1)),link);continue;}
   assert.ok(!link.includes('..')&&!link.includes(':'),link);
@@ -93,18 +97,33 @@ for(const match of html.matchAll(/\bsrcset="([^"]+)"/g)){
 }
 }
 
+for(const page of ['docs/MEDIA.md','docs/IDENTITY.md','README.md']){
+  for(const [,link] of readFileSync(resolve(root,page),'utf8').matchAll(/\]\(([^)]+)\)/g)){
+    if(!/^(https?:|#)/.test(link))assert.ok(existsSync(resolve(root,dirname(page),link.split('#')[0])),link);
+  }
+}
 const css=readFileSync(resolve(root,'docs/style.css'),'utf8');
 assert.ok(css.includes('prefers-reduced-motion:reduce'));
 for(const page of ['README.md','README.zh-CN.md','examples/README.md','examples/README.zh-CN.md']) {
-  const readme=readFileSync(resolve(root,page),'utf8');
-  for(const match of readme.matchAll(/\]\(([^)]+)\)/g)) {
-    const path=match[1];
-    if(path.startsWith('https://') || path.startsWith('#')) continue;
-    assert.ok(existsSync(resolve(root,dirname(page),path.split('#')[0])),`${page}: ${path}`);
+  const readme=readFileSync(resolve(plugin,page),'utf8');
+  for(const [,link] of readme.matchAll(/(?:\]\(|(?:src|href)=["'])([^"')\s]+)/g)) {
+    const pages='https://gongxliang.github.io/Claude-paper/';
+    const blob='https://github.com/GongXLiang/Claude-paper/blob/site/docs/';
+    const prefix=[pages,blob].find(base=>link.startsWith(base));
+    if(!prefix && /^(https?:|#)/.test(link)) continue;
+    const path=decodeURIComponent(link.slice(prefix?.length ?? 0).split(/[?#]/)[0]);
+    const target=prefix ? resolve(root,'docs',path) : resolve(plugin,dirname(page),path);
+    assert.ok(existsSync(target),`${page}: ${link}`);
   }
 }
-const theme=JSON.parse(readFileSync(resolve(root,'icons/theme.json'),'utf8'));
-const catalogue=JSON.parse(readFileSync(resolve(root,'icons/catalogue.json'),'utf8'));
+for(const file of ['media-agents','media-cover','media-store-shots','media-studio']){
+  const source=readFileSync(resolve(root,'scripts',file+'.html'),'utf8');
+  for(const [,path] of source.matchAll(/\.\.\/((?:fonts|icons|docs)\/[\w./-]+)/g)){
+    assert.ok(existsSync(resolve(path.startsWith('docs/') ? root : plugin,path)),path);
+  }
+}
+const theme=JSON.parse(readFileSync(resolve(plugin,'icons/theme.json'),'utf8'));
+const catalogue=JSON.parse(readFileSync(resolve(plugin,'icons/catalogue.json'),'utf8'));
 const copy=JSON.parse(readFileSync(resolve(root,'scripts/site-copy.json'),'utf8'));
 assert.deepEqual(Object.keys(copy.en).sort(),Object.keys(copy.zh).sort());
 assert.deepEqual(Object.keys(copy.en.categories).sort(), Object.keys(copy.zh.categories).sort());
@@ -163,7 +182,7 @@ for (const name of ['WenKaiPaper-Site-Regular.woff2','WenKaiPaper-Site-Bold.woff
   assert.equal(bytes.length,record.bytes,name);
   assert.equal(sha(bytes),record.sha256,name);
   assert.equal(record.source,'fonts/' + source);
-  assert.equal(sha(readFileSync(resolve(root,record.source))),record.sourceSha256,source);
+  assert.equal(sha(readFileSync(resolve(plugin,record.source))),record.sourceSha256,source);
   const available = expand(record.sourceRanges);
   assert.ok(available.has(0x7eb8),source + ' missing base character');
   assert.deepEqual(expand(record.ranges),new Set(points.filter(cp => available.has(cp))),name + ' subset coverage');

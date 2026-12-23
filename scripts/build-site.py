@@ -2,10 +2,12 @@
 from datetime import datetime
 import hashlib, html, json, re, unicodedata
 from pathlib import Path
+import os
 
-ROOT = Path(__file__).resolve().parents[1]
-copy = json.loads((ROOT / 'scripts/site-copy.json').read_text(encoding='utf-8'))
-template = (ROOT / 'scripts/site-template.html').read_text(encoding='utf-8')
+SITE_ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ["PLUGIN_ROOT"]).resolve()
+copy = json.loads((SITE_ROOT / 'scripts/site-copy.json').read_text(encoding='utf-8'))
+template = (SITE_ROOT / 'scripts/site-template.html').read_text(encoding='utf-8')
 manifest = json.loads((ROOT / 'orca-plugin.json').read_text(encoding='utf-8'))
 catalogue = json.loads((ROOT / 'icons/catalogue.json').read_text(encoding='utf-8'))
 icons = json.loads((ROOT / 'icons/theme.json').read_text(encoding='utf-8'))
@@ -59,7 +61,7 @@ class Keep(dict):
 def fmt(value): return value.format_map(Keep(counts))
 
 def inline_svg(path):
-    raw=(ROOT/path).read_text(encoding='utf-8').strip()
+    raw=(SITE_ROOT/path).read_text(encoding='utf-8').strip()
     return re.sub(r'^<svg\b[^>]*?>',lambda m:m.group(0).replace(' xmlns="http://www.w3.org/2000/svg"',''),raw,count=1)
 craft_layers_svg=inline_svg('docs/assets/craft-layers.svg')
 craft_boundary_svg=inline_svg('docs/assets/craft-boundary.svg')
@@ -68,7 +70,7 @@ FACES={
     'IBMPlexSans':('Regular','Medium','SemiBold','Bold'),
     'IBMPlexMono':('Regular','Bold'),
 }
-font_out=ROOT/'docs/assets/fonts'
+font_out=SITE_ROOT/'docs/assets/fonts'
 font_out.mkdir(parents=True,exist_ok=True)
 font_files=[f'{family}-{weight}.woff2' for family,weights in FACES.items() for weight in weights]
 for fname in font_files+['OFL.txt','OFL-LXGWWenKai.txt','OFL-MapleMono.txt']:
@@ -87,8 +89,8 @@ for lang, strings in copy.items():
     data['craft_boundary_svg']=craft_boundary_svg
     data['gh_stars_snapshot']='9'
     data['version']=manifest['version']
-    data['asset_version']=hashlib.sha256(((ROOT/'docs/style.css').read_text(encoding='utf-8')+(ROOT/'docs/app.js').read_text(encoding='utf-8')).encode('utf-8')).hexdigest()[:12]
-    stats=json.loads((ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (ROOT/'docs/install-stats.json').exists() else None
+    data['asset_version']=hashlib.sha256(((SITE_ROOT/'docs/style.css').read_text(encoding='utf-8')+(SITE_ROOT/'docs/app.js').read_text(encoding='utf-8')).encode('utf-8')).hexdigest()[:12]
+    stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
     count=str(stats['installs']) if stats else '';stamp=stats['generatedAt'] if stats else ''
     date=datetime.fromisoformat(stamp.replace('Z','+00:00')).date().isoformat() if stats else ''
     data['store_url']='https://orca.dev/plugins/gongxliang/claude-paper'
@@ -172,5 +174,5 @@ for lang, strings in copy.items():
     markup = re.sub(r'<script\b[^>]*>.*?</script>', '', out, flags=re.S)
     fields = set(re.findall(r'\{(\w+)\}', markup))
     assert fields == {'f', 'i', 'label', 'n', 'p', 'pattern', 'q'}, fields
-    (ROOT / 'docs' / strings['filename']).write_text(out, encoding='utf-8', newline='\n')
+    (SITE_ROOT / 'docs' / strings['filename']).write_text(out, encoding='utf-8', newline='\n')
 print(f'Built both languages: {len(copy["en"]["scenes"])} paired scenes, {len(style_groups)} icon families and {len(catalogue)} file patterns')

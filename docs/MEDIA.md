@@ -17,6 +17,10 @@ All repository screenshots, specimen strips, textures, and cover art live in [`d
   - **Typography**: `WenKai Paper` (`6,765` CJK + ASCII glyphs from LXGW WenKai GB v1.530) UI font; `Maple Mono CN` (`3,764` glyphs) editor/terminal font.
 - **Collaboration CLI sessions**: Real local public demo transcripts resumed in Orca's native split terminals (`claude --resume` + `codex resume`), operating exclusively on `date-kit`.
 
+## Store exports
+
+The `site` branch keeps all original PNGs. With `PLUGIN_ROOT` pointing at the plugin checkout, run `python scripts/export-store.py` here using Pillow 12.2.0. The cover and six screenshots become static, metadata-free 1600?1000 WebPs (quality 85, method 4) in the plugin. Keep the 256?256 icon PNG unchanged. For the rendering templates, use `python scripts/preview.py` and open `/scripts/media-cover.html` or `/scripts/media-store-shots.html`.
+
 ## Asset inventory
 
 - **`cover-scene-light-large.png` & `cover-scene-large.png`** (`2880×1800`, light & dark): Hero & Fold I Focus Lens composition combining Claude Code CLI (left), Native Chat with a 6-file public extension turn & translucent paper grain (middle), and expanded Explorer (right).
@@ -30,7 +34,7 @@ All repository screenshots, specimen strips, textures, and cover art live in [`d
 - **`store-code-diff-dark.png` & `store-code-diff-dark-large.png`** (`1600×1000` & `2880×1800`): Ink Bamboo code & diff split capture showing `examples/DateBadge.tsx` (`26`-rule TSX highlighting) on the left beside inline `examples/analyze.py (diff)` and `Source Control` (`CHANGES 6`) on the right.
 - **`cover.png`** (`1600×1000`, `<= 1 MiB`): Rendered from [`scripts/media-cover.html`](../scripts/media-cover.html) over a dark sumi-bamboo desk split by a `103°` paper fold and double registration rule, layering unclipped `16:10` captures (`cover-scene-light-large.png` for Bamboo Laid CLI + Chat and `cover-chat-dark-large.png` for Ink Bamboo Dual Chat + Files), a brass `grain 0.78` macro loupe, a stepped four-strip palette (`Bamboo Laid #F8F7F4`, `Ink Bamboo #1B1A18`, dual-mode `Cinnabar #AC4B2B/#D97757`, and dual-mode `Ink Blue #2970AD/#6DA9DC`), a fanned `455 Paper Fold` icon pocket, and a vertical colophon with vermilion seal (`纸`).
 - **`site-paper-{light,dark}.png`** (`320×320`): Seamless pure laid-rib / *kōzo* fibre substrate tiles (zero bamboo leaf repetition, `|seam_z| < 2`) used for the website paper ground.
-- **`grain-macro-{light,dark}.png`** (`640×400`): 1:1 native-resolution crops from [`themes/paper-grain-light.png`](../themes/paper-grain-light.png) and [`themes/paper-grain-dark.png`](../themes/paper-grain-dark.png) inspected in Fold I Stop 4 (`Paper Grain` / `纸纹`).
+- **`grain-macro-{light,dark}.png`** (`640×400`): 1:1 native-resolution crops from [`themes/paper-grain-light.png`](https://github.com/GongXLiang/Claude-paper/blob/a4a14bed6040cd7954048598a4bf58c8ea7c7ad0/themes/paper-grain-light.png) and [`themes/paper-grain-dark.png`](https://github.com/GongXLiang/Claude-paper/blob/a4a14bed6040cd7954048598a4bf58c8ea7c7ad0/themes/paper-grain-dark.png) inspected in Fold I Stop 4 (`Paper Grain` / `纸纹`).
 - **`icons.png` & `icons-zh.png`** (`1600×1000`): Bilingual specimen sheets (`Plain Xuan · Bamboo Laid` / `素宣 · 竹笺` and `Pine Ink · Ink Bamboo` / `松烟 · 墨竹` `#1B1A18`) rendered with bundled `WenKai Paper` and `Maple Mono CN` from `scripts/build-gallery.py` (`36` representative marks across `180` families).
 
 ## Privacy & licensing verification
