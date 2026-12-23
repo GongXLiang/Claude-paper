@@ -171,37 +171,37 @@
   },
   "homepage": "https://gongxliang.github.io/Claude-paper/",
   "cover": {
-    "path": "docs/assets/cover.png",
+    "path": "docs/assets/cover.webp",
     "alt": "Claude Paper store cover: Bamboo Laid CLI and Ink Bamboo Dual Chat floating over a 103° sumi-bamboo desk with 0.78 grain loupe, palette & Paper Fold icons."
   },
   "screenshots": [
     {
-      "path": "docs/assets/store-paper-light.png",
+      "path": "docs/assets/store-paper-light.webp",
       "alt": "Bamboo Laid (light paper grain) across Claude Code CLI & Native Chat. Tip: set Background Opacity to 0.78 (0.75–0.80) in Settings → Appearance → Advanced.",
       "caption": "竹笺 · 终端与对话纸纹对照（背景透明度建议 0.78） / Bamboo Laid · CLI & Chat (Opacity 0.78)"
     },
     {
-      "path": "docs/assets/store-paper-dark.png",
+      "path": "docs/assets/store-paper-dark.webp",
       "alt": "Ink Bamboo (dark paper grain) across Claude Code CLI & Native Chat. Tip: set Background Opacity to 0.78 (0.75–0.80) to reveal sumi fibres & gold bamboo.",
       "caption": "墨竹 · 终端与对话纸纹对照（背景透明度建议 0.78） / Ink Bamboo · CLI & Chat (Opacity 0.78)"
     },
     {
-      "path": "docs/assets/agents-light.png",
+      "path": "docs/assets/agents-light.webp",
       "alt": "Complete native Orca in Bamboo Laid paper grain: real Claude Code and Codex CLI sessions side by side over subtle laid ribs and pale-gold bamboo.",
       "caption": "竹笺 · Claude Code 与 Codex 分屏 / Bamboo Laid · Dual Agents"
     },
     {
-      "path": "docs/assets/store-code-diff-dark.png",
+      "path": "docs/assets/store-code-diff-dark.webp",
       "alt": "Ink Bamboo code & diff split: 26-rule semantic TSX highlighting (DateBadge.tsx) on the left beside native analyze.py diff and Source Control on the right.",
       "caption": "墨竹 · TSX 代码着色与 Diff 审阅 / Ink Bamboo · TSX Code & Diff"
     },
     {
-      "path": "docs/assets/files-dark.png",
+      "path": "docs/assets/files-dark.webp",
       "alt": "Ink Bamboo in Orca: rendered WenKai Paper Markdown preview beside the expanded 180-family file tree and honey-kraft folders.",
       "caption": "墨竹 · 排版预览与 180 族文件树 / Ink Bamboo · Markdown & Files"
     },
     {
-      "path": "docs/assets/icons.png",
+      "path": "docs/assets/icons.webp",
       "alt": "Plain Xuan / Bamboo Laid and Pine Ink / Ink Bamboo Paper Fold specimen sheet: 36 representative marks across 180 families and 455 original file SVGs.",
       "caption": "纸折图标 · 180 族 455 枚文件标图鉴 / Paper Fold · 455 Icons"
     }

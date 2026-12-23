@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/readme-logo.png" width="112" height="112" alt="Claude Paper Theme 折纸虎鲸图标" />
+<img src="https://gongxliang.github.io/Claude-paper/assets/readme-logo.png" width="112" height="112" alt="Claude Paper Theme 折纸虎鲸图标" />
 
 # Claude Paper Theme
 
@@ -17,7 +17,7 @@
 
 </div>
 
-![Claude Paper Theme 在 Orca 中的整体效果](docs/assets/cover.png)
+![Claude Paper Theme 在 Orca 中的整体效果](https://gongxliang.github.io/Claude-paper/assets/cover.png)
 
 > [!IMPORTANT]
 > **使用纸纹主题（`竹笺` / `墨竹`）必看：请将「背景透明度」设为 `0.78`（推荐 `0.75–0.80`）。**
@@ -42,29 +42,29 @@ orca plugin install GongXLiang/Claude-paper --json
 
 ### 终端与对话纸纹对照
 
-[![竹笺模式下终端与原生对话的连续纸纹及 0.78 背景透明度提示](docs/assets/store-paper-light.png)](docs/assets/cover-scene-light-large.png)
+[![竹笺模式下终端与原生对话的连续纸纹及 0.78 背景透明度提示](https://gongxliang.github.io/Claude-paper/assets/store-paper-light.png)](https://gongxliang.github.io/Claude-paper/assets/cover-scene-light-large.png)
 
-同步提供[墨竹（深色纸纹）](docs/assets/store-paper-dark.png)（[2880 × 1800 原图](docs/assets/cover-scene-large.png)），以及 [TSX 编辑器与对话分屏](docs/assets/chat-light-large.png)。
+同步提供[墨竹（深色纸纹）](https://gongxliang.github.io/Claude-paper/assets/store-paper-dark.png)（[2880 × 1800 原图](https://gongxliang.github.io/Claude-paper/assets/cover-scene-large.png)），以及 [TSX 编辑器与对话分屏](https://gongxliang.github.io/Claude-paper/assets/chat-light-large.png)。
 
 ### 双智能体终端协作
 
-[![墨竹模式下 Claude Code 与 Codex 左右分屏协作](docs/assets/agents-dark.png)](docs/assets/agents-dark-large.png)
+[![墨竹模式下 Claude Code 与 Codex 左右分屏协作](https://gongxliang.github.io/Claude-paper/assets/agents-dark.png)](https://gongxliang.github.io/Claude-paper/assets/agents-dark-large.png)
 
-同步提供[竹笺（浅色纸纹）](docs/assets/agents-light-large.png)效果。
+同步提供[竹笺（浅色纸纹）](https://gongxliang.github.io/Claude-paper/assets/agents-light-large.png)效果。
 
 ### 文件树、代码着色与差异审阅
 
 | 竹笺 · 文件与预览 | 墨竹 · TSX 代码与差异分屏 |
 | --- | --- |
-| [![Orca Markdown 预览与展开文件树（竹笺）](docs/assets/files-light.png)](docs/assets/files-light-large.png) | [![墨竹模式下左侧 DateBadge.tsx TSX 着色与右侧 analyze.py 差异分屏](docs/assets/store-code-diff-dark.png)](docs/assets/store-code-diff-dark-large.png) |
+| [![Orca Markdown 预览与展开文件树（竹笺）](https://gongxliang.github.io/Claude-paper/assets/files-light.png)](https://gongxliang.github.io/Claude-paper/assets/files-light-large.png) | [![墨竹模式下左侧 DateBadge.tsx TSX 着色与右侧 analyze.py 差异分屏](https://gongxliang.github.io/Claude-paper/assets/store-code-diff-dark.png)](https://gongxliang.github.io/Claude-paper/assets/store-code-diff-dark-large.png) |
 
-更多截图：[竹笺并排差异](docs/assets/diff-light-large.png) · [墨竹并排差异](docs/assets/diff-dark-large.png) · [墨竹文件树](docs/assets/files-dark-large.png)
+更多截图：[竹笺并排差异](https://gongxliang.github.io/Claude-paper/assets/diff-light-large.png) · [墨竹并排差异](https://gongxliang.github.io/Claude-paper/assets/diff-dark-large.png) · [墨竹文件树](https://gongxliang.github.io/Claude-paper/assets/files-dark-large.png)
 
 ## 文件图标
 
 目录图标全部统一为柔和的牛皮纸金棕色，只区分收起与展开两种状态，把色彩留给里面的文件本身。
 
-![明暗双模式下的部分文件图标与牛皮纸文件夹](docs/assets/icons.png)
+![明暗双模式下的部分文件图标与牛皮纸文件夹](https://gongxliang.github.io/Claude-paper/assets/icons.png)
 
 图标库覆盖 340 个常用扩展名和 115 个固定文件名，包含 `package.json`、`Dockerfile`、`.gitignore`、`.env`、`Cargo.toml` 和 `pyproject.toml` 等常见工程文件，每一项都有单独绘制的矢量轮廓。Orca 会优先匹配完整文件名，再按最长后缀匹配，因此 `format.test.js` 和 `types.d.ts` 会分别显示测试与声明图标，普通脚本保持语言图标，未收录类型则回退到中性纸页图标。
 
@@ -89,10 +89,10 @@ orca plugin install GongXLiang/Claude-paper --json
 
 ## 致谢与许可
 
-[更新日志](CHANGELOG.md) · [维护说明](DEVELOPMENT.md) · [设计记录](DESIGN.md) · [截图说明](docs/MEDIA.md) · [历史版本](https://github.com/GongXLiang/Claude-paper/releases)
+[更新日志](CHANGELOG.md) · [维护说明](DEVELOPMENT.md) · [设计记录](DESIGN.md) · [截图说明](https://github.com/GongXLiang/Claude-paper/blob/site/docs/MEDIA.md) · [历史版本](https://github.com/GongXLiang/Claude-paper/releases)
 
 - 字体来源：`WenKai Paper` 裁剪自落霞孤鹜（LXGW）的开源字体 [LXGW WenKai GB](https://github.com/lxgw/LxgwWenkaiGB)，其上游基于 [Klee](https://github.com/fontworks-fonts/Klee)；`Maple Mono CN` 来自 subframe7536 的 [maple-font](https://github.com/subframe7536/maple-font)；`IBM Plex Sans` 与 `IBM Plex Mono` 来自 [IBM Plex](https://github.com/IBM/plex)，均遵循 SIL OFL 1.1 协议。
 - 配色参考：早期明暗层次与令牌整理参考了社区项目 [open-claude-ui](https://github.com/Caho1/open-claude-ui)。
-- 展示网页与图标：在线展示页使用 GSAP 与 ScrollTrigger，许可说明见 [docs/vendor/NOTICE.txt](docs/vendor/NOTICE.txt)；折纸虎鲸标识来源见 [docs/IDENTITY.md](docs/IDENTITY.md)。
+- 展示网页与图标：在线展示页使用 GSAP 与 ScrollTrigger，许可说明见 [docs/vendor/NOTICE.txt](https://github.com/GongXLiang/Claude-paper/blob/site/docs/vendor/NOTICE.txt)；折纸虎鲸标识来源见 [docs/IDENTITY.md](https://github.com/GongXLiang/Claude-paper/blob/site/docs/IDENTITY.md)。
 
 插件代码与原创 SVG 采用 MIT 协议开源，内置字体保留各自的 SIL OFL 1.1 许可。本项目为独立社区主题，与 Anthropic、Stably 无官方隶属关系。

@@ -28,7 +28,7 @@ The 16 bundled WOFF2 files total **6,032,696 bytes** (5.75 MiB).
 Run [the font builder](../scripts/build-fonts.py) from the repository root with Python, fontTools and Brotli (this build used Python 3.13.13, fontTools 4.63.0 and Brotli 1.2.0).
 
 - `python scripts/build-fonts.py` verifies SHA-256 hashes of upstream inputs cached in `tmp/font-src/`, downloads missing inputs and rebuilds the four upright CJK faces, the WenKai character list and its OFL notice. Compare the printed checksums with the table below after rebuilding.
-- After regenerating both HTML pages, run `python scripts/build-fonts.py --site-only` to create three web subsets and `site-subsets.json` in `docs/assets/fonts/`. This offline step uses the bundled fonts, both pages and the two craft SVGs. The manifest records each file's actual Unicode coverage and its source coverage as inclusive ranges.
+- Set `SITE_ROOT` to the absolute path of the separate `site` checkout for both font builds. The plugin character list includes its `scripts/site-copy.json` and `docs/MEDIA.md`. After regenerating both HTML pages, run `python scripts/build-fonts.py --site-only` to create three web subsets and `site-subsets.json` in `SITE_ROOT/docs/assets/fonts/`. This offline step uses the bundled fonts, both pages and the two craft SVGs. The manifest records each file's actual Unicode coverage and its source coverage as inclusive ranges.
 
 ## SHA-256 Checksums
 

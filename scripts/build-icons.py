@@ -693,24 +693,24 @@ def build(root=ROOT):
         asset=f"icons/files/{row['kind']}-{slug}.svg"
         body=draw(row)
         if body in bodies:raise AssertionError(f"Indistinguishable geometry: {row['key']} and {bodies[body]}")
-        bodies[body]=row['key'];(root/asset).write_text(svg(body),encoding='utf-8')
+        bodies[body]=row['key'];(root/asset).write_text(svg(body),encoding='utf-8',newline='\n')
         mapping['fileNames' if row['kind']=='name' else 'fileExtensions'][row['key']]=asset
         catalogue.append({**row,'path':asset})
     assert len(catalogue)+3<=512,len(catalogue)
     assert len({r['path'] for r in catalogue})==len(catalogue)
-    (root/'icons/file.svg').write_text(svg(p('M3 1.5h7l3 3v10H3z',COLORS['ink'],1.4)+p('M10 1.5v3h3',COLORS['ink'],1.3)),encoding='utf-8')
+    (root/'icons/file.svg').write_text(svg(p('M3 1.5h7l3 3v10H3z',COLORS['ink'],1.4)+p('M10 1.5v3h3',COLORS['ink'],1.3)),encoding='utf-8',newline='\n')
     # Approved kraft folder pair: shared baseline, translucent face and open flap.
     folders={'folder': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#A3763A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 12V4.25q0-1 1-1H5.5c.9 0 1.1 1.5 2 1.5h5.25q1 0 1 1V12q0 1-1 1h-9.5q-1 0-1-1Z" fill="#A3763A" fill-opacity=".3"/></svg>\n', 'folder-open': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#A3763A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13H3.25q-1 0-1-1V4.25q0-1 1-1H5.5c.9 0 1.1 1.5 2 1.5h4.75q1 0 1 1v2H6Z" fill="#A3763A" fill-opacity=".15"/><path d="M6 7.75h7.95q.8 0 .58.77l-1.06 3.71q-.22.77-1.02.77H4.5Z" fill="#A3763A" fill-opacity=".3"/></svg>\n'}
     for name,asset in folders.items():
-        (root/f'icons/{name}.svg').write_text(asset,encoding='utf-8')
-    (root/'icons/theme.json').write_text(json.dumps(mapping,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    (root/'icons/catalogue.json').write_text(json.dumps(catalogue,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        (root/f'icons/{name}.svg').write_text(asset,encoding='utf-8',newline='\n')
+    (root/'icons/theme.json').write_text(json.dumps(mapping,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
+    (root/'icons/catalogue.json').write_text(json.dumps(catalogue,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
     lines=['# Paper Fold 2 · File coverage / 文件覆盖','',f'{len(catalogue)} individual file marks; one honey-kraft folder family. / {len(catalogue)} 个独立文件图标；文件夹统一牛皮纸金棕色。','',
     'Exact filename first, then the longest known suffix, case-insensitive. Unknown files use the neutral paper mark. / 优先匹配完整文件名，再匹配最长已知后缀，不区分大小写。未知文件使用中性纸页。','',
     'These are filename-based visual associations, not content detection. `.h` uses C, `.m` uses MATLAB, `.mm` uses Objective-C++, `.ts` uses TypeScript, and `.key` uses a private key. / 图标依据名称匹配，不分析内容；以上多义后缀按列出的默认含义显示。','',
     '| Match / 匹配 | Meaning / 含义 | SVG |','|---|---|---|']
     for r in catalogue:lines.append(f"| `{r['key'] if r['kind']=='name' else '*.'+r['key']}` | {r['label']} | [SVG](../{r['path']}) |")
-    (root/'icons/COVERAGE.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (root/'icons/COVERAGE.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
     print(f"Paper Fold 2: {len(mapping['fileExtensions'])} suffixes + {len(mapping['fileNames'])} names + 3 defaults = {len(catalogue)+3} mappings")
 
 if __name__=='__main__':build()

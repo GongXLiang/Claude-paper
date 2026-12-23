@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import hashlib
 import json
@@ -14,9 +15,14 @@ from zipfile import ZipFile
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("PLUGIN_ROOT", Path(__file__).resolve().parents[1])).resolve()
+if not os.environ.get("SITE_ROOT"):
+    raise SystemExit("Set SITE_ROOT to the separate site checkout.")
+SITE_ROOT = Path(os.environ["SITE_ROOT"]).resolve()
+if SITE_ROOT == ROOT or not (SITE_ROOT / "scripts/site-copy.json").is_file():
+    raise SystemExit("SITE_ROOT must point at the showcase worktree.")
 FONTS = ROOT / "fonts"
-DOCS = ROOT / "docs"
+DOCS = SITE_ROOT / "docs"
 GB_RELEASE = "https://github.com/lxgw/LxgwWenkaiGB/releases/download/v1.530/"
 SOURCES = {
     "LXGWWenKaiGB-Regular.ttf": (
@@ -87,8 +93,9 @@ def charsets(table: Path) -> tuple[set[int], set[int]]:
 
     paths = [ROOT / name for name in (
         "README.md", "README.zh-CN.md", "CHANGELOG.md", "DEVELOPMENT.md", "DESIGN.md",
-        "orca-plugin.json", "scripts/site-copy.json", "docs/MEDIA.md",
+        "orca-plugin.json",
     )]
+    paths.extend([SITE_ROOT / "scripts/site-copy.json", DOCS / "MEDIA.md"])
     paths.extend(p for p in (ROOT / "examples").rglob("*") if p.is_file())
     repo = han(ord(c) for path in paths for c in path.read_text(encoding="utf-8"))
     wenkai = set(gb) | level_one | repo
