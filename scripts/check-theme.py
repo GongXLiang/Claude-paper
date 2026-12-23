@@ -53,7 +53,12 @@ def check_palette(name,theme,mode,base_rules,base_tokens):
     pairs=[(t['--chat-bold-foreground'],b) for b in (chat,t['--chat-user-message'],t['--chat-code-block'])]
     pairs += [(t['--chat-muted-foreground'],b) for b in (chat,t['--chat-code-block'],t['--chat-inline-code'])]
     pairs += [(t['--chat-inline-code-foreground'],t['--chat-inline-code']),(t['--text-link'],t['--chat-inline-code']),(t['--chat-selection-foreground'],t['--chat-selection'])]
-    pairs += [(t['--theme-accent-foreground'],t['--text-link']),(t['--text-link'],t['--editor-surface']),(t['--text-link'],chat),(t['--foreground'],t['--chat-code-block']),(t['--foreground'],composite(t['--editor-selection'],t['--editor-surface']))]
+    pairs += [(t['--theme-accent-foreground'],t['--text-link']),(t['--text-link'],t['--editor-surface']),(t['--text-link'],t['--chat-user-message']),(t['--foreground'],t['--chat-code-block']),(t['--foreground'],composite(t['--editor-selection'],t['--editor-surface']))]
+    # App chrome: primary buttons (solid and 90% hover over the app background), muted labels and host badges.
+    hover=composite('rgba({},{},{},0.9)'.format(*parse_color(t['--primary'])[0]),t['--background'])
+    pairs += [(t['--primary-foreground'],b) for b in (t['--primary'],hover)]
+    pairs += [(t['--muted-foreground'],t[b]) for b in ('--background','--card','--popover','--muted')]
+    pairs += [(t['--host-badge-foreground'],t['--host-badge'])]
     assert t['--chat-inline-code-border']=='transparent' or parse_color(t['--chat-inline-code-border'])
     theme_rules=theme['tokenColors']
     assert len(theme_rules)==len(base_rules)==26,(name,len(theme_rules))
@@ -78,8 +83,11 @@ def check_palette(name,theme,mode,base_rules,base_tokens):
     terminal=json.loads((ROOT/f'themes/terminal-{mode}.json').read_text())['terminal']
     all_pairs=pairs+syntax+tabs+diff_pairs+[(terminal['cursorAccent'],terminal['cursor'])]
     for fg,bg in all_pairs: assert contrast(fg,bg)>=4.5,(name,fg,bg,contrast(fg,bg))
+    # Git file-state colours mark sidebar entries: WCAG 3:1 floor.
+    git=[(value,t['--sidebar']) for key,value in t.items() if key.startswith('--git-decoration-')]
+    for fg,bg in git: assert contrast(fg,bg)>=3,(name,fg,bg,contrast(fg,bg))
     low=lambda group:round(min(contrast(*p) for p in group),2)
-    print(name,'minimum contrast: all',low(all_pairs),'| syntax',low(syntax),'| tabs',low(tabs),'| diff',low(diff_pairs))
+    print(name,'minimum contrast: all',low(all_pairs),'| syntax',low(syntax),'| tabs',low(tabs),'| diff',low(diff_pairs),'| git on sidebar',low(git))
     return [t['--sidebar'],t['--sidebar-accent'],t['--worktree-sidebar-active'],t['--editor-surface'],t['--tab-bar']]
 themes={mode:load_theme(f'{mode}.json') for mode in ('light','dark')}
 rules={mode:theme['tokenColors'] for mode,theme in themes.items()}

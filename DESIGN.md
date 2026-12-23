@@ -19,7 +19,7 @@ The 26 `tokenColors` rules distinguish control flow from declarations, custom JS
 | Escapes | `#226A58` | `#7EC7A8` |
 | `markup.strikethrough` | `#706D66` | `#9A968E` |
 
-Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks these colors against both `--editor-surface` and `--chat-code-block`, along with tab, chat, diff, cursor, and icon surface pairs. Minimum WCAG contrast ratios were `4.56:1` / `5.28:1` for syntax (solid and paper variants), `5.67:1` / `8.05:1` for tab text, `4.68:1` / `5.12:1` for diff text, and `4.55:1` / `5.12:1` across all checked pairs (`3.06:1` minimum for file icons).
+Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks these colors against both `--editor-surface` and `--chat-code-block`, along with tab, chat, diff, cursor, primary-button, muted-label, host-badge, Git-status and icon surface pairs. Minimum WCAG contrast ratios were `4.56:1` / `5.28:1` for syntax (solid and paper variants), `5.67:1` / `8.05:1` for tab text, `4.68:1` / `5.12:1` for diff text, and `4.56:1` / `4.85:1` across all text pairs (`3.81:1` / `4.85:1` for Git status colors on the sidebar and `3.06:1` for file icons, both against a 3:1 floor).
 
 ## Paper grain
 

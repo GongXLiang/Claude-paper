@@ -52,7 +52,7 @@
     "--tab-inactive": "#F1F0EC",
     "--tab-active": "#FFFFFF",
     "--chat-user-message": "#EDECE7",
-    "--text-link": "#2970AD",
+    "--text-link": "#266BA6",
     "--theme-accent-foreground": "#FFFFFF",
     "--editor-selection": "rgba(172, 75, 43, 0.16)",
     "--diff-added": "#416A33",
@@ -346,7 +346,7 @@
         "string.other.link"
       ],
       "settings": {
-        "foreground": "#2970AD",
+        "foreground": "#266BA6",
         "fontStyle": "underline"
       }
     }
