@@ -9,7 +9,7 @@
 [![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
 [![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/GongXLiang/Claude-paper?label=release&color=D97757)](https://github.com/GongXLiang/Claude-paper/releases)
-[![Orca](https://img.shields.io/badge/Orca-%3E%3D1.4.255-2970AD)](https://orca.dev/plugins/gongxliang/claude-paper)
+[![Orca](https://img.shields.io/badge/Orca-%3E%3D1.4.255-266BA6)](https://orca.dev/plugins/gongxliang/claude-paper)
 
 [Orca Community Store](https://orca.dev/plugins/gongxliang/claude-paper) · [Live Preview](https://gongxliang.github.io/Claude-paper/) · [Installation](#installation) · [Changelog](CHANGELOG.md)
 

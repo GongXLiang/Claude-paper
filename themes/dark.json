@@ -127,6 +127,7 @@
         "keyword.control.switch",
         "keyword.control.trycatch",
         "punctuation.definition.template-expression",
+        "punctuation.section.embedded",
         "punctuation.definition.list"
       ],
       "settings": {

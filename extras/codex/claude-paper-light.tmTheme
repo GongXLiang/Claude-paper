@@ -45,7 +45,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch, punctuation.definition.template-expression, punctuation.definition.list</string>
+			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch, punctuation.definition.template-expression, punctuation.section.embedded, punctuation.definition.list</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
