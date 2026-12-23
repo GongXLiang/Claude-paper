@@ -42,6 +42,6 @@ demo/
   my-project-notes/
 ```
 
-前五个名称具有专属目录图标。`my-project-notes` 故意使用未收录名称，显示灰蓝色默认图标。匹配精确且不区分大小写：`DATA` 也能匹配，`project-data` 则不能。`raw` 和 `data` 是两个独立的受支持名称，并非单个名称或路径。
+所有目录共用同一枚牛皮纸金棕色图标，只区分收起与展开两种状态，因此 `src`、`data` 和 `my-project-notes` 这样的自定义名称看上去完全一致。
 
-[完整目录映射](../icons/folders.json) · [函数实现](date-kit/format.mjs)
+[函数实现](date-kit/format.mjs)
