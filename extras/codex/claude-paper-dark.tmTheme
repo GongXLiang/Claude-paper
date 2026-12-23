@@ -45,7 +45,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch</string>
+			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch, punctuation.definition.template-expression, punctuation.definition.list</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -90,7 +90,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>constant.numeric, constant.character, constant.other</string>
+			<string>constant.numeric, constant.character, constant.other, variable.other.constant</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -135,7 +135,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>support.type.property-name, support.type.property-name.json</string>
+			<string>support.type.property-name, support.type.property-name.json, meta.object-literal.key</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -171,7 +171,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>variable, support.variable, variable.other.property</string>
+			<string>variable, support.variable, variable.other.property, markup.list</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -191,7 +191,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>punctuation, meta.brace</string>
+			<string>punctuation, meta.brace, meta.separator</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>

@@ -125,7 +125,9 @@
         "keyword.control.conditional",
         "keyword.control.loop",
         "keyword.control.switch",
-        "keyword.control.trycatch"
+        "keyword.control.trycatch",
+        "punctuation.definition.template-expression",
+        "punctuation.definition.list"
       ],
       "settings": {
         "foreground": "#E08B6C"
@@ -172,7 +174,8 @@
       "scope": [
         "constant.numeric",
         "constant.character",
-        "constant.other"
+        "constant.other",
+        "variable.other.constant"
       ],
       "settings": {
         "foreground": "#DFB86C"
@@ -224,7 +227,8 @@
     {
       "scope": [
         "support.type.property-name",
-        "support.type.property-name.json"
+        "support.type.property-name.json",
+        "meta.object-literal.key"
       ],
       "settings": {
         "foreground": "#D1BEA8"
@@ -261,7 +265,8 @@
       "scope": [
         "variable",
         "support.variable",
-        "variable.other.property"
+        "variable.other.property",
+        "markup.list"
       ],
       "settings": {
         "foreground": "#E4E1D9"
@@ -280,7 +285,8 @@
     {
       "scope": [
         "punctuation",
-        "meta.brace"
+        "meta.brace",
+        "meta.separator"
       ],
       "settings": {
         "foreground": "#B4B0A8"
