@@ -95,6 +95,9 @@ for mode,theme in themes.items():
 manifest=json.loads((ROOT/'orca-plugin.json').read_text(encoding='utf-8'))
 manifest_theme_paths={entry['path'] for entry in manifest['contributes']['themes']}
 assert {'themes/light.json','themes/dark.json'}<=manifest_theme_paths,manifest_theme_paths
+# Orca's "Use theme colors" picks the terminal palette titled like the selected app theme, within its mode.
+titled=lambda kind,key:sorted((e['title'],load_theme(e['path'].removeprefix('themes/'))[key]) for e in manifest['contributes'][kind])
+assert titled('themes','base')==titled('terminalThemes','mode'),(titled('themes','base'),titled('terminalThemes','mode'))
 variant_slugs=sorted({p.stem.split('-',1)[1] for p in (ROOT/'themes').glob('light-*.json')}|{p.stem.split('-',1)[1] for p in (ROOT/'themes').glob('dark-*.json')})
 checked_themes={'themes/light.json','themes/dark.json'}
 for slug in variant_slugs:

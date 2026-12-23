@@ -38,8 +38,18 @@
         "path": "themes/terminal-light.json"
       },
       {
+        "id": "claude-paper-terminal-light-paper",
+        "title": "Claude Paper · 竹笺",
+        "path": "themes/terminal-light.json"
+      },
+      {
         "id": "claude-paper-terminal-dark",
         "title": "Claude Paper · 松烟",
+        "path": "themes/terminal-dark.json"
+      },
+      {
+        "id": "claude-paper-terminal-dark-paper",
+        "title": "Claude Paper · 墨竹",
         "path": "themes/terminal-dark.json"
       }
     ],

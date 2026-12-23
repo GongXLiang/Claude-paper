@@ -34,8 +34,8 @@ orca plugin install GongXLiang/Claude-paper --json
 
 After installing, open **Settings → Appearance** and select:
 
-- Light theme & light terminal theme: `Claude Paper · 竹笺` (*Bamboo Laid*, paper grain; or solid `Claude Paper · 素宣` / *Plain Xuan*; light terminal: `Claude Paper · 素宣`)
-- Dark theme & dark terminal theme: `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain; or solid `Claude Paper · 松烟` / *Pine Ink*; dark terminal: `Claude Paper · 松烟`)
+- Light theme & light terminal theme: `Claude Paper · 竹笺` (*Bamboo Laid*, paper grain) or solid `Claude Paper · 素宣` (*Plain Xuan*); choose the terminal theme with the same name
+- Dark theme & dark terminal theme: `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain) or solid `Claude Paper · 松烟` (*Pine Ink*); choose the terminal theme with the same name
 - Icon theme: `Claude Paper · 纸折图标`
 - Interface font: `WenKai Paper` (or `IBM Plex Sans`)
 - Background opacity (for `竹笺` / `墨竹` paper grain): `0.78` (`0.75–0.80`) under **Advanced**, with **Left sidebar appearance** on **Default**

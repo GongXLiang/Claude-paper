@@ -32,7 +32,7 @@
 orca plugin install GongXLiang/Claude-paper --json
 ```
 
-安装完成后，打开「设置 → 外观」依次选好即可：浅色主题推荐纸纹版 `Claude Paper · 竹笺`（或纯色 `Claude Paper · 素宣`；浅色终端选 `Claude Paper · 素宣`），深色主题推荐纸纹版 `Claude Paper · 墨竹`（或纯色 `Claude Paper · 松烟`；深色终端选 `Claude Paper · 松烟`），文件图标选 `Claude Paper · 纸折图标`。使用 `竹笺` / `墨竹` 纸纹时，记得按上方提示在「高级」中将背景透明度调至 `0.78`（`0.75–0.80`），左侧边栏外观保持「默认」。因为 Orca 不会自动改动你原本的字体配置，界面字体需要手动切到 `WenKai Paper` 或 `IBM Plex Sans`，终端与编辑器字体选 `Maple Mono CN` 或 `IBM Plex Mono`。
+安装完成后，打开「设置 → 外观」依次选好即可：浅色主题推荐纸纹版 `Claude Paper · 竹笺`（或纯色 `Claude Paper · 素宣`），深色主题推荐纸纹版 `Claude Paper · 墨竹`（或纯色 `Claude Paper · 松烟`），终端主题选同名项即可（纸纹版与纯色版的终端配色相同），文件图标选 `Claude Paper · 纸折图标`。使用 `竹笺` / `墨竹` 纸纹时，记得按上方提示在「高级」中将背景透明度调至 `0.78`（`0.75–0.80`），左侧边栏外观保持「默认」。因为 Orca 不会自动改动你原本的字体配置，界面字体需要手动切到 `WenKai Paper` 或 `IBM Plex Sans`，终端与编辑器字体选 `Maple Mono CN` 或 `IBM Plex Mono`。
 
 如果想保留截图里那套独立的暖纸对话配色，保持「匹配终端外观」关闭即可；偏爱聊天区域直接跟随终端底色时，再按需打开。
 
