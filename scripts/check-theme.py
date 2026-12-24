@@ -39,13 +39,19 @@ def composite(fg,bg):
     (br,bg_c,bb),_=parse_color(bg)
     r=round(fr*alpha+br*(1-alpha));g=round(fg_c*alpha+bg_c*(1-alpha));b=round(fb*alpha+bb*(1-alpha))
     return f'#{r:02X}{g:02X}{b:02X}'
+def mix(color,share,base):
+    """CSS color-mix(in srgb, color share, base) for two opaque colors."""
+    return composite('rgba({},{},{},{})'.format(*parse_color(color)[0],share),base)
 def lum(value):
     rgb=[c/255 for c in parse_color(value)[0]]
     return sum(w*(c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4) for c,w in zip(rgb,(.2126,.7152,.0722)))
 def contrast(a,b):
     a,b=sorted((lum(a),lum(b)));return (b+.05)/(a+.05)
+def lightness(value):
+    """CIE L*, from 0 (black) to 100 (white)."""
+    y=lum(value);return 116*y**(1/3)-16 if y>.008856 else 903.3*y
 def check_palette(name,theme,mode,base_rules,base_tokens):
-    """Validate structural parity and WCAG >= 4.5 contrast for one theme (base or variant)."""
+    """Validate structural parity and contrast (WCAG 4.5:1 unless noted) for one theme (base or variant)."""
     assert theme.get('schemaVersion')==1 and theme.get('base')==mode,(name,theme.get('schemaVersion'),theme.get('base'))
     t=theme['tokens'];assert len(t)==79 and t.keys()==base_tokens.keys(),(name,len(t))
     assert t['--sidebar']==t['--worktree-sidebar']==t['--tab-bar']==t['--tab-inactive'],(name,'sidebar/tab-bar frame mismatch')
@@ -55,14 +61,24 @@ def check_palette(name,theme,mode,base_rules,base_tokens):
     pairs += [(t['--chat-inline-code-foreground'],t['--chat-inline-code']),(t['--text-link'],t['--chat-inline-code']),(t['--chat-selection-foreground'],t['--chat-selection'])]
     pairs += [(t['--theme-accent-foreground'],t['--text-link']),(t['--text-link'],t['--editor-surface']),(t['--text-link'],t['--chat-user-message']),(t['--foreground'],t['--chat-code-block']),(t['--foreground'],composite(t['--editor-selection'],t['--editor-surface']))]
     # App chrome: primary buttons (solid and 90% hover over the app background), muted labels and host badges.
-    hover=composite('rgba({},{},{},0.9)'.format(*parse_color(t['--primary'])[0]),t['--background'])
+    hover=mix(t['--primary'],.9,t['--background'])
     pairs += [(t['--primary-foreground'],b) for b in (t['--primary'],hover)]
     pairs += [(t['--muted-foreground'],t[b]) for b in ('--background','--card','--popover','--muted')]
     pairs += [(t['--host-badge-foreground'],t['--host-badge'])]
+    # --accent is also the focused row of menus, pickers and the command palette: it must stand off the popover.
+    step=abs(lightness(t['--accent'])-lightness(t['--popover']))
+    assert step>=4,(name,'focused menu row is too close to --popover: L* step',round(step,2))
     assert t['--chat-inline-code-border']=='transparent' or parse_color(t['--chat-inline-code-border'])
     theme_rules=theme['tokenColors']
     assert len(theme_rules)==len(base_rules)==26,(name,len(theme_rules))
-    syntax=[]
+    # Where a theme leaves a gap, Orca falls back to its own colors: every rule needs a foreground, and plain
+    # `constant` needs a rule.
+    assert any('constant' in rule['scope'] for rule in theme_rules),(name,'no rule for plain constant')
+    # Code is read on the pane, on the current line (Orca paints it with --accent) and inside a selection.
+    # Underlined links may drop to 4.4 on the current line. A selection is brief and must stay visible itself,
+    # so it has a lower floor.
+    line,selection=t['--accent'],composite(t['--editor-selection'],t['--editor-surface'])
+    syntax,on_line,on_selection=[],[],[]
     for rule,base_rule in zip(theme_rules,base_rules):
         assert rule['scope']==base_rule['scope'],(name,rule['scope'],base_rule['scope'])
         assert rule['settings'].keys()==base_rule['settings'].keys(),(name,rule['scope'])
@@ -71,9 +87,11 @@ def check_palette(name,theme,mode,base_rules,base_tokens):
         assert isinstance(scope,list) and 1<=len(scope)<=64 and all(isinstance(s,str) and 1<=len(s)<=512 for s in scope),scope
         assert settings and set(settings)<={'foreground','fontStyle'} and FONT_STYLE.fullmatch(settings.get('fontStyle','')),scope
         fg=settings.get('foreground')
-        if fg:
-            assert HEX6.fullmatch(fg),(name,scope,fg)
-            syntax += [(fg,t['--editor-surface']),(fg,t['--chat-code-block'])]
+        assert fg and HEX6.fullmatch(fg),(name,scope,'needs a #RRGGBB foreground, not',fg)
+        syntax.append((fg,t['--editor-surface']));on_line.append((fg,line));on_selection.append((fg,selection))
+        line_floor=4.4 if 'underline' in settings.get('fontStyle','') else 4.5
+        assert contrast(fg,line)>=line_floor,(name,scope,'on the current line',contrast(fg,line))
+        assert contrast(fg,selection)>=3.9,(name,scope,'inside a selection',contrast(fg,selection))
     # Orca 1.4.310 capsule tabs: sidebar, worktree-sidebar, tab-bar and tab-inactive form one continuous frame.
     tabs=[(t['--tab-inactive-foreground'],t['--tab-bar']),(t['--tab-inactive-foreground'],t['--tab-inactive']),
           (t['--tab-active-foreground'],t['--tab-active']),(t['--foreground'],t['--tab-bar'])]
@@ -84,10 +102,18 @@ def check_palette(name,theme,mode,base_rules,base_tokens):
     all_pairs=pairs+syntax+tabs+diff_pairs+[(terminal['cursorAccent'],terminal['cursor'])]
     for fg,bg in all_pairs: assert contrast(fg,bg)>=4.5,(name,fg,bg,contrast(fg,bg))
     # Git file-state colours mark sidebar entries: WCAG 3:1 floor.
-    git=[(value,t['--sidebar']) for key,value in t.items() if key.startswith('--git-decoration-')]
+    states={key:value for key,value in t.items() if key.startswith('--git-decoration-')}
+    git=[(value,t['--sidebar']) for value in states.values()]
     for fg,bg in git: assert contrast(fg,bg)>=3,(name,fg,bg,contrast(fg,bg))
+    # File names keep those colours on hovered and selected rows, which are the darkest sidebar surfaces in light mode.
+    # Orca 1.4.321 mixes the selected file row itself. Ignored files are dimmed on purpose and are left out.
+    selected=mix(t['--foreground'],.08,t['--accent']) if mode=='light' else mix(t['--accent'],.7,t['--sidebar'])
+    git_rows=[(value,row) for key,value in states.items() if key!='--git-decoration-ignored'
+              for row in (selected,t['--accent'],t['--worktree-sidebar-active'])]
+    for fg,bg in git_rows: assert contrast(fg,bg)>=4,(name,'git color on a selected row',fg,bg,contrast(fg,bg))
     low=lambda group:round(min(contrast(*p) for p in group),2)
-    print(name,'minimum contrast: all',low(all_pairs),'| syntax',low(syntax),'| tabs',low(tabs),'| diff',low(diff_pairs),'| git on sidebar',low(git))
+    print(name,'minimum contrast: all',low(all_pairs),'| syntax',low(syntax),'| on current line',low(on_line),'| in selection',low(on_selection),
+          '| tabs',low(tabs),'| diff',low(diff_pairs),'| git on sidebar',low(git),'| git on selected rows',low(git_rows),'| menu focus L* step',round(step,1))
     return [t['--sidebar'],t['--sidebar-accent'],t['--worktree-sidebar-active'],t['--editor-surface'],t['--tab-bar']]
 themes={mode:load_theme(f'{mode}.json') for mode in ('light','dark')}
 rules={mode:theme['tokenColors'] for mode,theme in themes.items()}
