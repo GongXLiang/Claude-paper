@@ -52,7 +52,7 @@
     "--tab-inactive": "#F1F0EC",
     "--tab-active": "#FFFFFF",
     "--chat-user-message": "#EDECE7",
-    "--text-link": "#2970AD",
+    "--text-link": "#266BA6",
     "--theme-accent-foreground": "#FFFFFF",
     "--editor-selection": "rgba(172, 75, 43, 0.16)",
     "--diff-added": "#416A33",
@@ -61,7 +61,7 @@
     "--chart-2": "#416A33",
     "--diff-removed": "#A6383C",
     "--git-decoration-deleted": "#A6383C",
-    "--git-decoration-modified": "#8F6213",
+    "--git-decoration-modified": "#835911",
     "--chart-3": "#8F6213",
     "--git-decoration-renamed": "#356890",
     "--chart-4": "#356890",
@@ -78,7 +78,7 @@
     "--chat-inline-code": "#F1EFEA",
     "--chat-inline-code-foreground": "#9A4126",
     "--chat-inline-code-border": "transparent",
-    "--chat-code-block": "#F2F1EC",
+    "--chat-code-block": "#FFFFFF",
     "--chat-selection": "#EADBD2",
     "--chat-selection-foreground": "#262522"
   },
@@ -89,7 +89,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#706D66",
+        "foreground": "#696660",
         "fontStyle": "italic"
       }
     },
@@ -125,7 +125,9 @@
         "keyword.control.conditional",
         "keyword.control.loop",
         "keyword.control.switch",
-        "keyword.control.trycatch"
+        "keyword.control.trycatch",
+        "punctuation.definition.template-expression",
+        "punctuation.definition.list"
       ],
       "settings": {
         "foreground": "#A64728"
@@ -133,7 +135,8 @@
     },
     {
       "scope": [
-        "keyword.operator"
+        "keyword.operator",
+        "punctuation.section.embedded"
       ],
       "settings": {
         "foreground": "#56534D"
@@ -170,12 +173,14 @@
     },
     {
       "scope": [
+        "constant",
         "constant.numeric",
         "constant.character",
-        "constant.other"
+        "constant.other",
+        "variable.other.constant"
       ],
       "settings": {
-        "foreground": "#8F6012"
+        "foreground": "#895B11"
       }
     },
     {
@@ -196,7 +201,7 @@
         "meta.function-call"
       ],
       "settings": {
-        "foreground": "#296CA2"
+        "foreground": "#28699E"
       }
     },
     {
@@ -218,13 +223,14 @@
         "support.type.primitive"
       ],
       "settings": {
-        "foreground": "#8F6012"
+        "foreground": "#895B11"
       }
     },
     {
       "scope": [
         "support.type.property-name",
-        "support.type.property-name.json"
+        "support.type.property-name.json",
+        "meta.object-literal.key"
       ],
       "settings": {
         "foreground": "#5E4B3C"
@@ -261,7 +267,8 @@
       "scope": [
         "variable",
         "support.variable",
-        "variable.other.property"
+        "variable.other.property",
+        "markup.list"
       ],
       "settings": {
         "foreground": "#262522"
@@ -280,7 +287,8 @@
     {
       "scope": [
         "punctuation",
-        "meta.brace"
+        "meta.brace",
+        "meta.separator"
       ],
       "settings": {
         "foreground": "#615E58"
@@ -319,6 +327,7 @@
         "markup.italic"
       ],
       "settings": {
+        "foreground": "#262522",
         "fontStyle": "italic"
       }
     },
@@ -327,7 +336,7 @@
         "markup.strikethrough"
       ],
       "settings": {
-        "foreground": "#706D66",
+        "foreground": "#696660",
         "fontStyle": "strikethrough"
       }
     },
@@ -346,7 +355,7 @@
         "string.other.link"
       ],
       "settings": {
-        "foreground": "#2970AD",
+        "foreground": "#266BA6",
         "fontStyle": "underline"
       }
     }

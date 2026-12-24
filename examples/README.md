@@ -42,6 +42,6 @@ demo/
   my-project-notes/
 ```
 
-The first five names have dedicated folder icons. `my-project-notes` is deliberately unmatched and uses the slate fallback. Folder matching is case-insensitive and exact: `DATA` also matches, but `project-data` does not. `raw` and `data` are separate supported names, not a single name or path.
+Every folder shares one honey-kraft icon with closed and open states, so `src`, `data` and a custom name such as `my-project-notes` look alike.
 
-[Full folder map](../icons/folders.json) · [Format implementation](date-kit/format.mjs)
+[Format implementation](date-kit/format.mjs)

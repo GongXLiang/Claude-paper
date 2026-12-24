@@ -1,10 +1,10 @@
-name: Check theme and site
+name: Check plugin
 
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch:
+    branches: [main]
 
 permissions:
   contents: read
@@ -39,11 +39,10 @@ jobs:
         run: |
           set -euo pipefail
           python -I -S -B -X utf8 scripts/build-icons.py
-          python -I -S -B -X utf8 scripts/build-gallery.py
           python -I -S -B -X utf8 scripts/build-codex.py
-          python -I -S -B -X utf8 scripts/build-site.py
-          git diff --exit-code -- icons docs extras/codex
-          if [ -n "$(git ls-files --others --exclude-standard -- icons docs extras/codex)" ]; then
+          python -I -S -B -X utf8 scripts/build-paper-grain.py --themes-only
+          git diff --exit-code -- icons themes extras/codex
+          if [ -n "$(git ls-files --others --exclude-standard -- icons themes extras/codex)" ]; then
             echo "A generator produced untracked assets; regenerate and commit its outputs."
             exit 1
           fi

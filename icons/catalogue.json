@@ -772,7 +772,7 @@
   {
     "kind": "extension",
     "key": "v",
-    "label": "V",
+    "label": "Verilog",
     "category": "Languages",
     "shape": "fold-v",
     "color": "blue",

@@ -15,7 +15,9 @@ node scripts/install-codex.mjs --dry-run
 node scripts/install-codex.mjs
 ```
 
-脚本仅复制 `claude-paper-light.tmTheme` 和 `claude-paper-dark.tmTheme` 到 `$CODEX_HOME/themes`；未设置 `CODEX_HOME` 时使用 `~/.codex/themes`。不修改 `config.toml`，不覆盖内容不同的文件，不安装依赖。也可用 `--destination /your/path` 指定主题目录。
+脚本仅复制 `claude-paper-light.tmTheme` 和 `claude-paper-dark.tmTheme` 到 `$CODEX_HOME/themes`；未设置 `CODEX_HOME` 时使用 `~/.codex/themes`。不修改 `config.toml`，不安装依赖。也可用 `--destination /your/path` 指定主题目录。
+
+更新 Claude Paper 后重新运行即可：旧版本的文件会先在原处存为 `.bak`，再换成新版。如果文件里是别的内容，比如你自己改过，脚本不会改动任何文件，只会列出它的路径。
 
 在 Codex CLI 输入 `/theme`，搜索 **claude-paper**，选择与终端一致的 light 或 dark；选择由 Codex 自己保存。语法主题不会自动跟随 Orca 切换。如果运行中的 CLI 在换色后保留了旧消息底色，可退出并恢复该会话，让它重新识别终端背景。
 

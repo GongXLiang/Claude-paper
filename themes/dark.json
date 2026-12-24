@@ -32,7 +32,7 @@
     "--host-badge-foreground": "#B4B0A8",
     "--tab-inactive-foreground": "#B4B0A8",
     "--git-decoration-ignored": "#8A8780",
-    "--accent": "#2E2C29",
+    "--accent": "#34312D",
     "--sidebar-accent": "#242320",
     "--worktree-sidebar-accent": "#242320",
     "--worktree-sidebar-active": "#292724",
@@ -89,7 +89,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#9A968E",
+        "foreground": "#9C9890",
         "fontStyle": "italic"
       }
     },
@@ -125,7 +125,9 @@
         "keyword.control.conditional",
         "keyword.control.loop",
         "keyword.control.switch",
-        "keyword.control.trycatch"
+        "keyword.control.trycatch",
+        "punctuation.definition.template-expression",
+        "punctuation.definition.list"
       ],
       "settings": {
         "foreground": "#E08B6C"
@@ -133,7 +135,8 @@
     },
     {
       "scope": [
-        "keyword.operator"
+        "keyword.operator",
+        "punctuation.section.embedded"
       ],
       "settings": {
         "foreground": "#C2BDB4"
@@ -170,9 +173,11 @@
     },
     {
       "scope": [
+        "constant",
         "constant.numeric",
         "constant.character",
-        "constant.other"
+        "constant.other",
+        "variable.other.constant"
       ],
       "settings": {
         "foreground": "#DFB86C"
@@ -224,7 +229,8 @@
     {
       "scope": [
         "support.type.property-name",
-        "support.type.property-name.json"
+        "support.type.property-name.json",
+        "meta.object-literal.key"
       ],
       "settings": {
         "foreground": "#D1BEA8"
@@ -254,14 +260,15 @@
         "entity.name.function.decorator"
       ],
       "settings": {
-        "foreground": "#D97757"
+        "foreground": "#E08B6C"
       }
     },
     {
       "scope": [
         "variable",
         "support.variable",
-        "variable.other.property"
+        "variable.other.property",
+        "markup.list"
       ],
       "settings": {
         "foreground": "#E4E1D9"
@@ -280,7 +287,8 @@
     {
       "scope": [
         "punctuation",
-        "meta.brace"
+        "meta.brace",
+        "meta.separator"
       ],
       "settings": {
         "foreground": "#B4B0A8"
@@ -319,6 +327,7 @@
         "markup.italic"
       ],
       "settings": {
+        "foreground": "#E4E1D9",
         "fontStyle": "italic"
       }
     },
@@ -327,7 +336,7 @@
         "markup.strikethrough"
       ],
       "settings": {
-        "foreground": "#9A968E",
+        "foreground": "#9C9890",
         "fontStyle": "strikethrough"
       }
     },

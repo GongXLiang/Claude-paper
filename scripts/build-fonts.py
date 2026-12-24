@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import argparse
 import hashlib
 import json
@@ -14,9 +15,14 @@ from zipfile import ZipFile
 from fontTools import subset
 from fontTools.ttLib import TTFont
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("PLUGIN_ROOT", Path(__file__).resolve().parents[1])).resolve()
+if not os.environ.get("SITE_ROOT"):
+    raise SystemExit("Set SITE_ROOT to the separate site checkout.")
+SITE_ROOT = Path(os.environ["SITE_ROOT"]).resolve()
+if SITE_ROOT == ROOT or not (SITE_ROOT / "scripts/site-copy.json").is_file():
+    raise SystemExit("SITE_ROOT must point at the showcase worktree.")
 FONTS = ROOT / "fonts"
-DOCS = ROOT / "docs"
+DOCS = SITE_ROOT / "docs"
 GB_RELEASE = "https://github.com/lxgw/LxgwWenkaiGB/releases/download/v1.530/"
 SOURCES = {
     "LXGWWenKaiGB-Regular.ttf": (
@@ -46,6 +52,18 @@ BASE = {cp for first, last in (
     (0x0020, 0x017F), (0x2000, 0x206F), (0x2190, 0x22FF), (0x2500, 0x25FF),
     (0x2700, 0x27BF), (0x3000, 0x303F), (0xFF00, 0xFFEF),
 ) for cp in range(first, last + 1)}
+# Symbols that terminal programs print, as in Maple's own italic faces: without them ☐, ⚠ and Braille spinners come
+# from a system font at another width.
+MAPLE_EXTRA = {cp for first, last in (
+    (0x0370, 0x052F),  # Greek and Cyrillic
+    (0x2070, 0x218F),  # superscripts, currency, letterlike symbols and number forms
+    (0x2300, 0x23FF),  # technical symbols
+    (0x2600, 0x26FF),  # ☐ ☑ ⚠
+    (0x2800, 0x28FF),  # Braille spinners and charts
+) for cp in range(first, last + 1)}
+# These look better in a system font. Maple's ⁱ is blank, and its corners are only as tall as a capital, so the ⎿
+# beside every Claude Code tool result would read as an L.
+MAPLE_EXTRA -= set(map(ord, "ⁱ⎾⎿⏋⏌"))
 RESERVED = ("LXGW", "霞鹜", "霞鶩", "落霞孤鹜", "落霞孤鶩", "Klee")
 IDENTITY = {1, 2, 3, 4, 6, 16, 17, 18, 20, 21, 22}
 
@@ -87,8 +105,9 @@ def charsets(table: Path) -> tuple[set[int], set[int]]:
 
     paths = [ROOT / name for name in (
         "README.md", "README.zh-CN.md", "CHANGELOG.md", "DEVELOPMENT.md", "DESIGN.md",
-        "orca-plugin.json", "scripts/site-copy.json", "docs/MEDIA.md",
+        "orca-plugin.json",
     )]
+    paths.extend([SITE_ROOT / "scripts/site-copy.json", DOCS / "MEDIA.md"])
     paths.extend(p for p in (ROOT / "examples").rglob("*") if p.is_file())
     repo = han(ord(c) for path in paths for c in path.read_text(encoding="utf-8"))
     wenkai = set(gb) | level_one | repo
@@ -159,7 +178,7 @@ def build_plugin(cache: Path) -> None:
             faces[f"WenKaiPaper-{style}.woff2"] = data
             raw = archive.read(f"MapleMono-CN-{style}.ttf")
             with TTFont(BytesIO(raw), recalcTimestamp=False) as font:
-                data = make_subset(font, BASE | maple | {0x27DC})
+                data = make_subset(font, BASE | maple | MAPLE_EXTRA | {0x27DC})
             if han(cmap(data)) != maple or len(data) >= 1_640_000:
                 raise ValueError(f"Maple {style}: check coverage and size ({len(data)} B)")
             faces[f"MapleMonoCN-{style}.woff2"] = data

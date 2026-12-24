@@ -20,7 +20,7 @@
 				<key>selection</key>
 				<string>#EADBD2</string>
 				<key>lineHighlight</key>
-				<string>#F2F1EC</string>
+				<string>#FFFFFF</string>
 			</dict>
 		</dict>
 		<dict>
@@ -29,7 +29,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#706D66</string>
+				<string>#696660</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -45,7 +45,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch</string>
+			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch, punctuation.definition.template-expression, punctuation.definition.list</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -54,7 +54,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword.operator</string>
+			<string>keyword.operator, punctuation.section.embedded</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -90,11 +90,11 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>constant.numeric, constant.character, constant.other</string>
+			<string>constant, constant.numeric, constant.character, constant.other, variable.other.constant</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#8F6012</string>
+				<string>#895B11</string>
 			</dict>
 		</dict>
 		<dict>
@@ -112,7 +112,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#296CA2</string>
+				<string>#28699E</string>
 			</dict>
 		</dict>
 		<dict>
@@ -130,12 +130,12 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#8F6012</string>
+				<string>#895B11</string>
 			</dict>
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>support.type.property-name, support.type.property-name.json</string>
+			<string>support.type.property-name, support.type.property-name.json, meta.object-literal.key</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -171,7 +171,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>variable, support.variable, variable.other.property</string>
+			<string>variable, support.variable, variable.other.property, markup.list</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -191,7 +191,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>punctuation, meta.brace</string>
+			<string>punctuation, meta.brace, meta.separator</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -234,6 +234,8 @@
 			<string>markup.italic</string>
 			<key>settings</key>
 			<dict>
+				<key>foreground</key>
+				<string>#262522</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -244,7 +246,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#706D66</string>
+				<string>#696660</string>
 				<key>fontStyle</key>
 				<string>strikethrough</string>
 			</dict>
@@ -266,7 +268,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#2970AD</string>
+				<string>#266BA6</string>
 				<key>fontStyle</key>
 				<string>underline</string>
 			</dict>

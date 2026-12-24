@@ -4,7 +4,7 @@
 
 Exact filename first, then the longest known suffix, case-insensitive. Unknown files use the neutral paper mark. / 优先匹配完整文件名，再匹配最长已知后缀，不区分大小写。未知文件使用中性纸页。
 
-These are filename-based visual associations, not content detection. `.h` uses C, `.m` uses MATLAB, `.mm` uses Objective-C++, `.ts` uses TypeScript, and `.key` uses a private key. / 图标依据名称匹配，不分析内容；以上多义后缀按列出的默认含义显示。
+These are filename-based visual associations, not content detection. `.h` uses C, `.m` uses MATLAB, `.mm` uses Objective-C++, `.ts` uses TypeScript, `.v` uses Verilog, and `.key` uses a private key. / 图标依据名称匹配，不分析内容；以上多义后缀按列出的默认含义显示。
 
 | Match / 匹配 | Meaning / 含义 | SVG |
 |---|---|---|
@@ -78,7 +78,7 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `*.groovy` | Groovy | [SVG](../icons/files/extension-groovy.svg) |
 | `*.nim` | Nim | [SVG](../icons/files/extension-nim.svg) |
 | `*.nims` | Nim script | [SVG](../icons/files/extension-nims.svg) |
-| `*.v` | V | [SVG](../icons/files/extension-v.svg) |
+| `*.v` | Verilog | [SVG](../icons/files/extension-v.svg) |
 | `*.d` | D | [SVG](../icons/files/extension-d.svg) |
 | `*.pas` | Pascal | [SVG](../icons/files/extension-pas.svg) |
 | `*.pp` | Pascal unit | [SVG](../icons/files/extension-pp.svg) |
@@ -463,3 +463,41 @@ These are filename-based visual associations, not content detection. `.h` uses C
 | `azure-pipelines.yml` | Azure pipeline | [SVG](../icons/files/name-azure-pipelines-yml.svg) |
 | `flake.lock` | Nix lock | [SVG](../icons/files/name-flake-lock.svg) |
 | `pipfile.lock` | Pipenv lock | [SVG](../icons/files/name-pipfile-lock.svg) |
+
+## Shared marks / 共用图标
+
+49 more files use the mark of a related file above. / 另有 49 种文件沿用上表中相关文件的图标。
+
+| Match / 匹配 | Uses / 沿用 | SVG |
+|---|---|---|
+| `skill.md` `.mcp.json` `mcp.json` | `agents.md` | [SVG](../icons/files/name-agents-md.svg) |
+| `eslint.config.ts` | `eslint.config.js` | [SVG](../icons/files/name-eslint-config-js.svg) |
+| `.eslintrc.json` | `.eslintrc` | [SVG](../icons/files/name-dot-eslintrc.svg) |
+| `.prettierrc.json` `prettier.config.js` `.prettierignore` | `.prettierrc` | [SVG](../icons/files/name-dot-prettierrc.svg) |
+| `vite.config.mts` | `vite.config.ts` | [SVG](../icons/files/name-vite-config-ts.svg) |
+| `biome.jsonc` | `biome.json` | [SVG](../icons/files/name-biome-json.svg) |
+| `tsconfig.app.json` `tsconfig.node.json` `tsconfig.base.json` | `tsconfig.json` | [SVG](../icons/files/name-tsconfig-json.svg) |
+| `taskfile.yaml` | `taskfile.yml` | [SVG](../icons/files/name-taskfile-yml.svg) |
+| `.justfile` `*.just` | `justfile` | [SVG](../icons/files/name-justfile.svg) |
+| `*.jenkinsfile` | `jenkinsfile` | [SVG](../icons/files/name-jenkinsfile.svg) |
+| `*.containerfile` | `containerfile` | [SVG](../icons/files/name-containerfile.svg) |
+| `*.env` | `.env` | [SVG](../icons/files/name-dot-env.svg) |
+| `.env.sample` | `.env.example` | [SVG](../icons/files/name-dot-env-example.svg) |
+| `.node-version` | `.nvmrc` | [SVG](../icons/files/name-dot-nvmrc.svg) |
+| `go.work` | `go.mod` | [SVG](../icons/files/name-go-mod.svg) |
+| `pipfile` | `pyproject.toml` | [SVG](../icons/files/name-pyproject-toml.svg) |
+| `gradlew` | `*.gradle` | [SVG](../icons/files/extension-gradle.svg) |
+| `mvnw` | `pom.xml` | [SVG](../icons/files/name-pom-xml.svg) |
+| `.profile` | `*.sh` | [SVG](../icons/files/extension-sh.svg) |
+| `.bashrc` `.bash_profile` | `*.bash` | [SVG](../icons/files/extension-bash.svg) |
+| `.zshrc` `.zshenv` `.zprofile` | `*.zsh` | [SVG](../icons/files/extension-zsh.svg) |
+| `fastfile` `appfile` `podfile` `rakefile` `*.podspec` | `*.rb` | [SVG](../icons/files/extension-rb.svg) |
+| `snakefile` `*.smk` | `*.py` | [SVG](../icons/files/extension-py.svg) |
+| `*.sv` `*.svh` `*.vh` | `*.v` | [SVG](../icons/files/extension-v.svg) |
+| `*.jsp` | `*.java` | [SVG](../icons/files/extension-java.svg) |
+| `*.rmarkdown` | `*.rmd` | [SVG](../icons/files/extension-rmd.svg) |
+| `*.entitlements` | `*.plist` | [SVG](../icons/files/extension-plist.svg) |
+| `*.mmd` `*.mermaid` | `*.h5` | [SVG](../icons/files/extension-h5.svg) |
+| `*.excalidraw` | `*.svg` | [SVG](../icons/files/extension-svg.svg) |
+| `*.lean` | `*.lisp` | [SVG](../icons/files/extension-lisp.svg) |
+| `*.typ` | `*.txt` | [SVG](../icons/files/extension-txt.svg) |

@@ -15,7 +15,9 @@ node scripts/install-codex.mjs --dry-run
 node scripts/install-codex.mjs
 ```
 
-The installer copies only `claude-paper-light.tmTheme` and `claude-paper-dark.tmTheme` into `$CODEX_HOME/themes`, or `~/.codex/themes` when `CODEX_HOME` is unset. It never edits `config.toml` and refuses to overwrite different files. `--destination /your/path` chooses an explicit theme folder. No dependencies are installed.
+The installer copies only `claude-paper-light.tmTheme` and `claude-paper-dark.tmTheme` into `$CODEX_HOME/themes`, or `~/.codex/themes` when `CODEX_HOME` is unset. It never edits `config.toml`. `--destination /your/path` chooses an explicit theme folder. No dependencies are installed.
+
+Run it again after updating Claude Paper. Files from an earlier release are saved next to the new ones as `.bak` and then replaced. If a file holds anything else, such as your own edits, the installer changes nothing and names the file.
 
 In Codex CLI, run `/theme`, search **claude-paper**, and select the light or dark entry to match the terminal. Codex saves that selection itself. The syntax theme does **not** switch automatically when Orca changes mode. If a running CLI retains old message backgrounds after a mode change, restart/resume that CLI to let it detect the new terminal background.
 

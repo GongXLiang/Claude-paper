@@ -84,7 +84,7 @@ group('Languages','onion','indigo','pl|Perl pm|Perl_module|M')
 group('Languages','e-loop','magenta','erl|Erlang hrl|Erlang_header|H')
 group('Languages','star','teal','groovy|Groovy')
 group('Languages','crown','amber','nim|Nim nims|Nim_script|S')
-group('Languages','fold-v','blue','v|V')
+group('Languages','fold-v','blue','v|Verilog')
 group('Languages','d-moon','rose','d|D')
 group('Languages','italic-p','steel','pas|Pascal pp|Pascal_unit|P')
 group('Languages','window','blue','vb|Visual_Basic vbs|VB_script|S')
@@ -276,6 +276,46 @@ names('python+lock','blue','Packages','pipfile.lock|Pipenv_lock')
 
 for row in ROWS:
     if row['kind']=='extension' and row['key']=='jl':row.update(category='Languages',shape='julia',mark='')
+
+# Files that belong to a tool or format drawn above but would show a blank page or a generic mark. They share its SVG
+# and need no art. Only keys listed here may do so; check-theme.py keeps every other mapping on a file of its own.
+# Existing mark -> files that share it; "*." marks a suffix. Drop entries here first if a new mark needs one of the 512 slots.
+ALIASES={
+    'agents.md':'skill.md .mcp.json mcp.json',
+    # The same tool under another file name.
+    'eslint.config.js':'eslint.config.ts',
+    '.eslintrc':'.eslintrc.json',
+    '.prettierrc':'.prettierrc.json prettier.config.js .prettierignore',
+    'vite.config.ts':'vite.config.mts',
+    'biome.json':'biome.jsonc',
+    'tsconfig.json':'tsconfig.app.json tsconfig.node.json tsconfig.base.json',
+    'taskfile.yml':'taskfile.yaml',
+    'justfile':'.justfile *.just',
+    'jenkinsfile':'*.jenkinsfile',
+    'containerfile':'*.containerfile',
+    '.env':'*.env',
+    '.env.example':'.env.sample',
+    '.nvmrc':'.node-version',
+    'go.mod':'go.work',
+    'pyproject.toml':'pipfile',
+    '*.gradle':'gradlew',
+    'pom.xml':'mvnw',
+    # The same language or format.
+    '*.sh':'.profile',
+    '*.bash':'.bashrc .bash_profile',
+    '*.zsh':'.zshrc .zshenv .zprofile',
+    '*.rb':'fastfile appfile podfile rakefile *.podspec',
+    '*.py':'snakefile *.smk',
+    '*.v':'*.sv *.svh *.vh',
+    '*.java':'*.jsp',
+    '*.rmd':'*.rmarkdown',
+    '*.plist':'*.entitlements',
+    # The closest picture: a flow chart, a drawing, a lambda and a text document.
+    '*.h5':'*.mmd *.mermaid',
+    '*.svg':'*.excalidraw',
+    '*.lisp':'*.lean',
+    '*.txt':'*.typ',
+}
 
 # Variant tags. The most common file of a family carries no tag; its variants carry
 # a bottom-right tag. The glyph is cut back from the tag by a hairline gap that is
@@ -693,24 +733,34 @@ def build(root=ROOT):
         asset=f"icons/files/{row['kind']}-{slug}.svg"
         body=draw(row)
         if body in bodies:raise AssertionError(f"Indistinguishable geometry: {row['key']} and {bodies[body]}")
-        bodies[body]=row['key'];(root/asset).write_text(svg(body),encoding='utf-8')
+        bodies[body]=row['key'];(root/asset).write_text(svg(body),encoding='utf-8',newline='\n')
         mapping['fileNames' if row['kind']=='name' else 'fileExtensions'][row['key']]=asset
         catalogue.append({**row,'path':asset})
-    assert len(catalogue)+3<=512,len(catalogue)
     assert len({r['path'] for r in catalogue})==len(catalogue)
-    (root/'icons/file.svg').write_text(svg(p('M3 1.5h7l3 3v10H3z',COLORS['ink'],1.4)+p('M10 1.5v3h3',COLORS['ink'],1.3)),encoding='utf-8')
+    marks={('' if r['kind']=='name' else '*.')+r['key']:r['path'] for r in catalogue}
+    shared=[(target,keys.split()) for target,keys in ALIASES.items()]
+    for target,keys in shared:
+        for key in keys:
+            table=mapping['fileExtensions' if key.startswith('*.') else 'fileNames'];key=key.removeprefix('*.')
+            assert key not in table,f'{key} already has a mark';table[key]=marks[target]
+    aliases=sum(len(keys) for _,keys in shared);total=len(catalogue)+aliases+len(mapping['icons'])
+    assert total<=512,total
+    (root/'icons/file.svg').write_text(svg(p('M3 1.5h7l3 3v10H3z',COLORS['ink'],1.4)+p('M10 1.5v3h3',COLORS['ink'],1.3)),encoding='utf-8',newline='\n')
     # Approved kraft folder pair: shared baseline, translucent face and open flap.
     folders={'folder': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#A3763A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 12V4.25q0-1 1-1H5.5c.9 0 1.1 1.5 2 1.5h5.25q1 0 1 1V12q0 1-1 1h-9.5q-1 0-1-1Z" fill="#A3763A" fill-opacity=".3"/></svg>\n', 'folder-open': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="#A3763A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 13H3.25q-1 0-1-1V4.25q0-1 1-1H5.5c.9 0 1.1 1.5 2 1.5h4.75q1 0 1 1v2H6Z" fill="#A3763A" fill-opacity=".15"/><path d="M6 7.75h7.95q.8 0 .58.77l-1.06 3.71q-.22.77-1.02.77H4.5Z" fill="#A3763A" fill-opacity=".3"/></svg>\n'}
     for name,asset in folders.items():
-        (root/f'icons/{name}.svg').write_text(asset,encoding='utf-8')
-    (root/'icons/theme.json').write_text(json.dumps(mapping,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
-    (root/'icons/catalogue.json').write_text(json.dumps(catalogue,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        (root/f'icons/{name}.svg').write_text(asset,encoding='utf-8',newline='\n')
+    (root/'icons/theme.json').write_text(json.dumps(mapping,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
+    (root/'icons/catalogue.json').write_text(json.dumps(catalogue,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
     lines=['# Paper Fold 2 · File coverage / 文件覆盖','',f'{len(catalogue)} individual file marks; one honey-kraft folder family. / {len(catalogue)} 个独立文件图标；文件夹统一牛皮纸金棕色。','',
     'Exact filename first, then the longest known suffix, case-insensitive. Unknown files use the neutral paper mark. / 优先匹配完整文件名，再匹配最长已知后缀，不区分大小写。未知文件使用中性纸页。','',
-    'These are filename-based visual associations, not content detection. `.h` uses C, `.m` uses MATLAB, `.mm` uses Objective-C++, `.ts` uses TypeScript, and `.key` uses a private key. / 图标依据名称匹配，不分析内容；以上多义后缀按列出的默认含义显示。','',
+    'These are filename-based visual associations, not content detection. `.h` uses C, `.m` uses MATLAB, `.mm` uses Objective-C++, `.ts` uses TypeScript, `.v` uses Verilog, and `.key` uses a private key. / 图标依据名称匹配，不分析内容；以上多义后缀按列出的默认含义显示。','',
     '| Match / 匹配 | Meaning / 含义 | SVG |','|---|---|---|']
     for r in catalogue:lines.append(f"| `{r['key'] if r['kind']=='name' else '*.'+r['key']}` | {r['label']} | [SVG](../{r['path']}) |")
-    (root/'icons/COVERAGE.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    print(f"Paper Fold 2: {len(mapping['fileExtensions'])} suffixes + {len(mapping['fileNames'])} names + 3 defaults = {len(catalogue)+3} mappings")
+    lines+=['','## Shared marks / 共用图标','',f'{aliases} more files use the mark of a related file above. / 另有 {aliases} 种文件沿用上表中相关文件的图标。','',
+    '| Match / 匹配 | Uses / 沿用 | SVG |','|---|---|---|']
+    for target,keys in shared:lines.append(f"| {' '.join(f'`{k}`' for k in keys)} | `{target}` | [SVG](../{marks[target]}) |")
+    (root/'icons/COVERAGE.md').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
+    print(f"Paper Fold 2: {len(catalogue)} marks + {aliases} aliases + {len(mapping['icons'])} defaults = {total} mappings ({len(mapping['fileExtensions'])} suffixes, {len(mapping['fileNames'])} names)")
 
 if __name__=='__main__':build()

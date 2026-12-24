@@ -4,22 +4,40 @@
 
 The outer frame (`--sidebar`, `--worktree-sidebar`, `--tab-bar`, and `--tab-inactive`) uses `#F1F0EC` in Plain Xuan (`素宣`) and `#1B1A18` in Pine Ink (`松烟`) so the left sidebar and tab bar meet cleanly at the top-left corner in Default mode without a color step. The rounded editor and chat panes sit gently lifted at `#F8F7F4` and `#201F1D` (where Pine Ink anchors `--background` at `#161513` so Orca's `+5%` dark `--chat-canvas` mix derives `#201F1D`, matching Plain Xuan's `~2.5 L*` sidebar-to-center cadence), and the active capsule tab (`--tab-active`) rises to `#FFFFFF` and `#292724`. Quiet hairline borders (`#E4E1DB` / `#E7E4DE` in Plain Xuan; `#262522` / `#23221F` in Pine Ink) keep corners calm. Both palettes retain all 79 tokens, including `--tab-active-indicator` for older Orca releases.
 
-## Editor and Chat code
+## Editor code
 
-The 26 `tokenColors` rules distinguish control flow from declarations, custom JSX/TSX components from native tags, and escapes from surrounding strings. Property keys also stand out in JSON.
+The 26 `tokenColors` rules distinguish control flow from declarations, custom JSX/TSX components from native tags, and escapes from surrounding strings. Property keys also stand out in JSON. The rules reach the editor, diffs and notebooks. Orca colors code blocks in Chat itself; its light-mode colors are made for a white page, so `--chat-code-block` is white there.
 
 | Syntax role | Plain Xuan / Bamboo Laid | Pine Ink / Ink Bamboo |
 | --- | --- | --- |
-| Control flow, imports and native tags | `#A64728` | `#E08B6C` |
+| Control flow, imports, native tags and decorators | `#A64728` | `#E08B6C` |
 | Declarations and arrows | `#785288` | `#C6AADC` |
 | Custom JSX/TSX components | `#256B6C` | `#84C4BE` |
-| Primitive types | `#8F6012` | `#DFB86C` |
+| Numbers, constants and primitive types | `#895B11` | `#DFB86C` |
+| Functions | `#28699E` | `#8DB8D6` |
 | Property keys | `#5E4B3C` | `#D1BEA8` |
 | Booleans and null | `#9B4A62` | `#E49CB2` |
 | Escapes | `#226A58` | `#7EC7A8` |
-| `markup.strikethrough` | `#706D66` | `#9A968E` |
+| Comments and `markup.strikethrough` | `#696660` | `#9C9890` |
 
-Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks these colors against both `--editor-surface` and `--chat-code-block`, along with tab, chat, diff, cursor, and icon surface pairs. Minimum WCAG contrast ratios were `4.56:1` / `5.28:1` for syntax (solid and paper variants), `5.67:1` / `8.05:1` for tab text, `4.68:1` / `5.12:1` for diff text, and `4.55:1` / `5.12:1` across all checked pairs (`3.06:1` minimum for file icons).
+Every rule sets a `#RRGGBB` foreground and plain `constant` has a rule, because Orca fills any gap with its own default colors. `scripts/check-theme.py` enforces both. It checks each syntax color where Orca shows it: on the editor surface, on the current line (which Orca paints with `--accent`) and inside a selection. `--accent` also marks the focused row in menus, so it must stay at least 4 L* away from `--popover` (now 9.4 in light, 4.3 in dark).
+
+Lowest WCAG contrast per group. The solid and paper variants score the same.
+
+| Group | Light | Dark | Floor |
+| --- | ---: | ---: | ---: |
+| Syntax on the editor surface | 5.25 | 5.73 | 4.5 |
+| Syntax on the current line | 4.50 | 4.50 | 4.5 |
+| Underlined links on the current line | 4.42 | 5.15 | 4.4 |
+| Syntax inside a selection | 4.19 | 3.99 | 3.9 |
+| Tab text | 5.67 | 8.05 | 4.5 |
+| Diff text | 4.68 | 5.12 | 4.5 |
+| Other text: chat, buttons, labels, badges, cursor | 4.62 | 4.85 | 4.5 |
+| Git colors on the sidebar | 3.81 | 4.85 | 3 |
+| Git colors on hovered and selected rows, without ignored files | 4.05 | 5.32 | 4 |
+| File icons on every sidebar and tab surface | 3.06 | 3.11 | 3 |
+
+A selection is brief and has to stay visible itself, so its floor is lower. Ignored files are dimmed on purpose.
 
 ## Paper grain
 
@@ -27,7 +45,9 @@ Every explicit syntax foreground uses `#RRGGBB`. `scripts/check-theme.py` checks
 
 ## Fonts and showcase
 
-WenKai Paper now uses LXGW WenKai GB v1.530 with 6,765 Han characters. Maple Mono CN v7.9 covers 3,764. The site uses dedicated `WenKaiPaper-Site` and `MapleMonoCN-Site` subsets.
+WenKai Paper now uses LXGW WenKai GB v1.530 with 6,765 Han characters. Maple Mono CN v7.9 covers 3,765. The site uses dedicated `WenKaiPaper-Site` and `MapleMonoCN-Site` subsets.
+
+Each of the 455 file marks belongs to one name or suffix. Another 49 names, such as `SKILL.md`, `mcp.json` and `eslint.config.ts`, share the mark of their tool or language through the `ALIASES` table in `scripts/build-icons.py`.
 
 The icon sheet arranges all 180 families by purpose (ten sections) or by color (the fifteen palette hues, each with its swatch and hex). A file search matches names, suffixes and labels and resolves a full file name the way Orca does (exact name first, then the longest suffix); a brass optical loupe inspects small marks. Outlines are not a grouping axis: 175 outlines across 180 families would leave almost every group with one card. *Folded Light* compares pixel-aligned Chat captures along a 103° crease. Bookmark Hop restores the reader’s place, lens and search when switching between English and Chinese.
 
@@ -39,7 +59,7 @@ The whole real Orca workspace is the top sheet of a paper stack. Chat leads; nat
 
 Paper Fold 2 uses one honey-kraft folder, independent of its name. Files use family silhouettes, luminance-balanced color and individual suffix/name marks. The most common file of a family carries no tag; its variants carry a bottom-right letter tag, cut back from the glyph by a 0.6 px gap baked into the path data, and glyphs whose identity sits near that corner (waveform, camera, cube, …) first shrink toward the top-left. Families follow purpose, not syntax: solid C-family hexagons are sources and outlined ones headers; tooling uses sliders for plain settings, a wrench for tool configs, a broom for lint/format rules and a pin for pinned versions; Office variants keep the full document composite. Languages, well-known tools, template engines and agent instruction files take the motif most open-source icon sets already share (Nim's crown, OCaml's camel, Vite's bolt, Terraform's blocks, Jinja's torii, Claude's spark), redrawn in the paper palette rather than copied from logos; generic purpose families (archives, keys, plain lockfiles) keep one picture with letter tags. Images split by purpose: JPEG-like photos keep the picture, PNG gets a checkerboard sky, GIF a play corner, BMP block pixels, ICO the favicon star, TIFF a page behind the picture and PSD stacked layers. Tests use lab glass per runtime (TypeScript flask, JavaScript round flask, Python tube) beside Cucumber's dotted bubble; community files take a shield, heart, people, user and quote marks; logs add a clock and bibliographies a leaning book; science saves join MATLAB/R or take a globe (NetCDF), hierarchy (HDF), jar (pickle), telescope (FITS), boxes (Zarr) or a data grid (Stata/SPSS); Lisps use Clojure's split circle and a λ, GitLab CI a fox, Protobuf/IDL chevrons and binaries a window, cog or 0/1 bits. Project roots and build systems follow the same rule: tsconfig/jsconfig add the library cog to the TS/JS seal, Yarn takes a sitting cat, pnpm amber and grey tiles, Bun a bun and Deno a dinosaur; Visual Studio solutions and projects share its ribbon, Maven a feather, Meson a seeded triangle and Ninja a masked head; EPUB/MOBI become an e-reader, MIDI piano keys, Parquet woven planks, Figma its five pieces and Org a unicorn, while JAR/WAR join the Java cup. Manifests and lockfiles keep their ecosystem's mark with a corner badge (a box for manifests, a padlock for lockfiles, a cog, hammer or list for `setup.cfg`, `setup.py` and `requirements.txt`), and Poetry and uv take their own fan and squared U. The last letters on solid shapes became pictures with corner tags: an outlined TS seal for declarations, a chip carrying the snakes for compiled Python, PHP's oval word, Elixir's plain drop, Git's diamond with its branch, a robot head for agent files and the whole zipper box for archives; `.env` files take a tuning panel, keys keep the key and Blender its ring and eye. Markdown fuses the M and ↓ of its mark into one solid arrow that stays calm on dark sidebars. JSON uses round braces left open, HTML a shield carrying `<>`, and `.mjs`/`.cjs` (like `.mts`/`.cts`) keep the JS (TS) seal with a corner tag instead of new letters. Common formats are visually checked at 16/20 px. The active source is `scripts/build-icons.py`; old colored-folder aliases below are historical.
 
-This version uses one bounded Opus 5.5 Medium consultation for visual direction and an independent implementation review. All product screenshots are genuine public native app captures. See [MEDIA.md](docs/MEDIA.md) for exact provenance and limits.
+This version uses one bounded Opus 5.5 Medium consultation for visual direction and an independent implementation review. All product screenshots are genuine public native app captures. See [MEDIA.md](https://github.com/GongXLiang/Claude-paper/blob/site/docs/MEDIA.md) for exact provenance and limits.
 
 ---
 
@@ -73,7 +93,7 @@ English and Chinese pages are generated from one template and parallel translati
 
 `scripts/build-icons.py` 生成图标和映射；`scripts/check-theme.py` 检查 SVG 元素、路径、数量、映射完整性与指定颜色组合。新增聊天文字／光标组合的最低对比度：暖纸 5.21:1、暖夜 4.56:1；图标主色在 8 种侧栏、内容、悬停和选中底色上的最低值 3.03:1。这些是指定组合的计算结果，不是所有语言与界面的无障碍认证。
 
-宣传采用一张暖纸上的实际工作场景：聊天和输入框占封面主体，旁边是深色文件树与终端。其余六个展示场景通过网页标签访问；封面不再将同一段回复切成明暗两半。原生截图按区域裁切、等比缩小并拼版，具体处理见 [MEDIA](docs/MEDIA.md)。
+宣传采用一张暖纸上的实际工作场景：聊天和输入框占封面主体，旁边是深色文件树与终端。其余六个展示场景通过网页标签访问；封面不再将同一段回复切成明暗两半。原生截图按区域裁切、等比缩小并拼版，具体处理见 [MEDIA](https://github.com/GongXLiang/Claude-paper/blob/site/docs/MEDIA.md)。
 
 设计方向经 Claude Opus 5.5 / medium 咨询；实现与验收独立进行。采用场景优先信息层级，图标、页面与图像素材均独立制作。
 
