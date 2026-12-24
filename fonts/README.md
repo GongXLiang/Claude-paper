@@ -18,8 +18,8 @@ Four optional font families distributed under **SIL Open Font License 1.1** (not
 ## Usage in Orca / 在 Orca 中使用
 
 Orca does not allow plugins to overwrite existing user font settings automatically. In **Settings → Appearance**, select:
-- **Interface font / 界面字体**: **WenKai Paper** (or **IBM Plex Sans**)
-- **Terminal & Editor font / 终端与编辑器字体**: **Maple Mono CN** (or **IBM Plex Mono**)
+- **Interface → Interface font / 界面 → 界面字体**: **WenKai Paper** (or **IBM Plex Sans**)
+- **Terminal → Font family / 终端 → 字体家族**: **Maple Mono CN** (or **IBM Plex Mono**). The editor follows it by default. / 编辑器默认跟随终端字体。
 
 The 16 bundled WOFF2 files total **6,059,216 bytes** (5.78 MiB).
 

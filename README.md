@@ -22,7 +22,7 @@
 > [!IMPORTANT]
 > **Using the paper-grain themes (`竹笺` Bamboo Laid / `墨竹` Ink Bamboo)? Set `Background opacity` to `0.78` (`0.75–0.80`).**
 >
-> Orca defaults to **`1.0` (100% opaque)**, which completely hides the `960 × 960` tiled paper grain and pale-gold bamboo strokes so `竹笺` / `墨竹` look indistinguishable from solid `素宣` / `松烟`. Open **Settings → Appearance → Advanced**, set **Background opacity** to **`0.78` (`0.75–0.80`)**, and keep **Left sidebar appearance** on **Default**. Because Orca caps Native Chat translucency near `0.80`, **`0.75–0.80`** reveals balanced 1:1 grain across both Terminal and Chat while sidebars, code editors, diffs, cards, and composers stay opaque.
+> Orca defaults to **`1.0` (100% opaque)**, which completely hides the `960 × 960` tiled paper grain and pale-gold bamboo strokes so `竹笺` / `墨竹` look indistinguishable from solid `素宣` / `松烟`. Open **Settings → Appearance → Terminal → Advanced** (or search the settings for `opacity`), set **Background opacity** to **`0.78` (`0.75–0.80`)**, and keep **Sidebar appearance** under **Window & sidebar** on **Default**. Because Orca caps Native Chat translucency near `0.80`, **`0.75–0.80`** reveals balanced 1:1 grain across both Terminal and Chat while sidebars, code editors, diffs, cards, and composers stay opaque.
 
 ## Installation
 
@@ -34,14 +34,17 @@ orca plugin install GongXLiang/Claude-paper --json
 
 After installing, open **Settings → Appearance** and select:
 
-- Light theme & light terminal theme: `Claude Paper · 竹笺` (*Bamboo Laid*, paper grain) or solid `Claude Paper · 素宣` (*Plain Xuan*); choose the terminal theme with the same name
-- Dark theme & dark terminal theme: `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain) or solid `Claude Paper · 松烟` (*Pine Ink*); choose the terminal theme with the same name
-- Icon theme: `Claude Paper · 纸折图标`
-- Interface font: `WenKai Paper` (or `IBM Plex Sans`)
-- Background opacity (for `竹笺` / `墨竹` paper grain): `0.78` (`0.75–0.80`) under **Advanced**, with **Left sidebar appearance** on **Default**
-- Terminal & editor font: `Maple Mono CN` (or `IBM Plex Mono`)
+- **Interface → Light theme:** `Claude Paper · 竹笺` (*Bamboo Laid*, paper grain) or solid `Claude Paper · 素宣` (*Plain Xuan*)
+- **Interface → Dark theme:** `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain) or solid `Claude Paper · 松烟` (*Pine Ink*)
+- **Terminal colors:** if **Use theme colors** appears below a theme, click it to pick the terminal theme with the same name
+- **Interface → Icon theme:** `Claude Paper · 纸折图标`
+- **Interface → Interface font:** `WenKai Paper` (or `IBM Plex Sans`)
+- **Terminal → Font family:** `Maple Mono CN` (or `IBM Plex Mono`); the editor follows the terminal font by default
+- **Terminal → Advanced → Background opacity** (`竹笺` / `墨竹` only): `0.78` (`0.75–0.80`), with **Window & sidebar → Sidebar appearance** on **Default**
 
-Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually. If you want Chat to use its own dedicated warm paper surface rather than mirroring your terminal background, keep **Match Terminal Appearance** turned off.
+Leave **Editor theme** on **Same as app theme**; any other choice brings its own code colors. Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually.
+
+If you want Chat to use its own dedicated warm paper surface rather than mirroring your terminal background, keep **Match terminal interface** turned off under **Settings → Chat UI**.
 
 ## Preview
 
@@ -80,7 +83,7 @@ The icon pack covers 340 file extensions and 115 exact filenames (`package.json`
 ## Fonts & CLI companions
 
 - **Bundled fonts:** `WenKai Paper` is a WOFF2 subset of LXGW WenKai GB v1.530. Its 6,765 Simplified Chinese characters cover GB2312 levels 1–2, Level 1 of the Table of General Standard Chinese Characters and the characters used in this project. `IBM Plex Sans` is the sans-serif alternative. For code and terminals, `Maple Mono CN` (v7.9, 3,765 CJK characters) provides 2:1 CJK/Latin alignment and programming ligatures alongside `IBM Plex Mono`. Rare characters fall back cleanly to system fonts. See [fonts/README.md](fonts/README.md) for subset details, checksums, and OFL notices.
-- **Claude Code:** You can optionally enable **Match Claude Code to Terminal Theme** in Orca's Appearance settings so Claude Code follows the terminal palette (picking another theme inside Claude Code stops the sync).
+- **Claude Code:** You can optionally enable **Match Claude Code to terminal theme** under **Settings → Appearance → Terminal** so Claude Code follows the terminal palette (picking another theme inside Claude Code stops the sync).
 - **Codex CLI:** Optional syntax themes (`claude-paper-light` and `claude-paper-dark`) are included under [extras/codex](extras/codex/README.md) for code blocks and diffs via `/theme`.
 
 ## What the plugin styles

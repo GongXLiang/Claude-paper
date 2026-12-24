@@ -3,7 +3,7 @@
   "id": "claude-paper",
   "name": "Claude Paper Theme",
   "version": "0.8.1",
-  "description": "Paper-grain (Bamboo Laid / Ink Bamboo — set Background Opacity to 0.78 to reveal grain & bamboo) & solid Orca themes, 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
+  "description": "Paper-grain (Bamboo Laid / Ink Bamboo — set Background opacity to 0.78 to reveal grain & bamboo) & solid Orca themes, 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"
   },
@@ -187,13 +187,13 @@
   "screenshots": [
     {
       "path": "docs/assets/store-paper-light.webp",
-      "alt": "Bamboo Laid (light paper grain) across Claude Code CLI & Native Chat. Tip: set Background Opacity to 0.78 (0.75–0.80) in Settings → Appearance → Advanced.",
-      "caption": "竹笺 · 终端与对话纸纹对照（背景透明度建议 0.78） / Bamboo Laid · CLI & Chat (Opacity 0.78)"
+      "alt": "Bamboo Laid (light paper grain) in Claude Code CLI & Native Chat. Set Background opacity to 0.78 (0.75–0.80) in Settings → Appearance → Terminal → Advanced.",
+      "caption": "竹笺 · 终端与对话纸纹对照（背景不透明度建议 0.78） / Bamboo Laid · CLI & Chat (Opacity 0.78)"
     },
     {
       "path": "docs/assets/store-paper-dark.webp",
-      "alt": "Ink Bamboo (dark paper grain) across Claude Code CLI & Native Chat. Tip: set Background Opacity to 0.78 (0.75–0.80) to reveal sumi fibres & gold bamboo.",
-      "caption": "墨竹 · 终端与对话纸纹对照（背景透明度建议 0.78） / Ink Bamboo · CLI & Chat (Opacity 0.78)"
+      "alt": "Ink Bamboo (dark paper grain) across Claude Code CLI & Native Chat. Tip: set Background opacity to 0.78 (0.75–0.80) to reveal sumi fibres & gold bamboo.",
+      "caption": "墨竹 · 终端与对话纸纹对照（背景不透明度建议 0.78） / Ink Bamboo · CLI & Chat (Opacity 0.78)"
     },
     {
       "path": "docs/assets/agents-light.webp",
