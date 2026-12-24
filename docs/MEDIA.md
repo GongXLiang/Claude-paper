@@ -19,7 +19,7 @@ All repository screenshots, specimen strips, textures, and cover art live in [`d
 
 ## Store exports
 
-The `site` branch keeps all original PNGs. With `PLUGIN_ROOT` pointing at the plugin checkout, run `python scripts/export-store.py` here using Pillow 12.2.0. The cover and six screenshots become static, metadata-free 1600?1000 WebPs (quality 85, method 4) in the plugin. Keep the 256?256 icon PNG unchanged. For the rendering templates, use `python scripts/preview.py` and open `/scripts/media-cover.html` or `/scripts/media-store-shots.html`.
+The `site` branch keeps all original PNGs. With `PLUGIN_ROOT` pointing at the plugin checkout, run `python scripts/export-store.py` here using Pillow 12.2.0. The cover and six screenshots become static, metadata-free 1600×1000 WebPs (quality 85, method 4) in the plugin. Keep the 256×256 icon PNG unchanged. For the rendering templates, use `python scripts/preview.py` and open `/scripts/media-cover.html` or `/scripts/media-store-shots.html`.
 
 ## Asset inventory
 
