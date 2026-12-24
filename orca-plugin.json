@@ -71,7 +71,7 @@
           },
           {
             "path": "fonts/WenKaiPaper-Bold.woff2",
-            "weight": "700",
+            "weight": "500 700",
             "style": "normal"
           }
         ]
@@ -120,6 +120,11 @@
             "style": "normal"
           },
           {
+            "path": "fonts/MapleMonoCN-Regular.woff2",
+            "weight": "400",
+            "style": "italic"
+          },
+          {
             "path": "fonts/MapleMono-Italic.woff2",
             "weight": "400",
             "style": "italic"
@@ -128,6 +133,11 @@
             "path": "fonts/MapleMonoCN-Bold.woff2",
             "weight": "700",
             "style": "normal"
+          },
+          {
+            "path": "fonts/MapleMonoCN-Bold.woff2",
+            "weight": "700",
+            "style": "italic"
           },
           {
             "path": "fonts/MapleMono-BoldItalic.woff2",

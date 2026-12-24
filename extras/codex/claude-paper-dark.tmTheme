@@ -29,7 +29,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#9A968E</string>
+				<string>#9C9890</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -45,7 +45,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch, punctuation.definition.template-expression, punctuation.section.embedded, punctuation.definition.list</string>
+			<string>keyword.control, keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.control.default, keyword.control.satisfies, keyword.control.flow, keyword.control.conditional, keyword.control.loop, keyword.control.switch, keyword.control.trycatch, punctuation.definition.template-expression, punctuation.definition.list</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -54,7 +54,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>keyword.operator</string>
+			<string>keyword.operator, punctuation.section.embedded</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -90,7 +90,7 @@
 		</dict>
 		<dict>
 			<key>scope</key>
-			<string>constant.numeric, constant.character, constant.other, variable.other.constant</string>
+			<string>constant, constant.numeric, constant.character, constant.other, variable.other.constant</string>
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
@@ -166,7 +166,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#D97757</string>
+				<string>#E08B6C</string>
 			</dict>
 		</dict>
 		<dict>
@@ -234,6 +234,8 @@
 			<string>markup.italic</string>
 			<key>settings</key>
 			<dict>
+				<key>foreground</key>
+				<string>#E4E1D9</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>
@@ -244,7 +246,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#9A968E</string>
+				<string>#9C9890</string>
 				<key>fontStyle</key>
 				<string>strikethrough</string>
 			</dict>

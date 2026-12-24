@@ -61,7 +61,7 @@
     "--chart-2": "#416A33",
     "--diff-removed": "#A6383C",
     "--git-decoration-deleted": "#A6383C",
-    "--git-decoration-modified": "#8F6213",
+    "--git-decoration-modified": "#835911",
     "--chart-3": "#8F6213",
     "--git-decoration-renamed": "#356890",
     "--chart-4": "#356890",
@@ -78,7 +78,7 @@
     "--chat-inline-code": "#F1EFEA",
     "--chat-inline-code-foreground": "#9A4126",
     "--chat-inline-code-border": "transparent",
-    "--chat-code-block": "#F2F1EC",
+    "--chat-code-block": "#FFFFFF",
     "--chat-selection": "#EADBD2",
     "--chat-selection-foreground": "#262522"
   },
@@ -89,7 +89,7 @@
         "punctuation.definition.comment"
       ],
       "settings": {
-        "foreground": "#706D66",
+        "foreground": "#696660",
         "fontStyle": "italic"
       }
     },
@@ -127,7 +127,6 @@
         "keyword.control.switch",
         "keyword.control.trycatch",
         "punctuation.definition.template-expression",
-        "punctuation.section.embedded",
         "punctuation.definition.list"
       ],
       "settings": {
@@ -136,7 +135,8 @@
     },
     {
       "scope": [
-        "keyword.operator"
+        "keyword.operator",
+        "punctuation.section.embedded"
       ],
       "settings": {
         "foreground": "#56534D"
@@ -173,13 +173,14 @@
     },
     {
       "scope": [
+        "constant",
         "constant.numeric",
         "constant.character",
         "constant.other",
         "variable.other.constant"
       ],
       "settings": {
-        "foreground": "#8F6012"
+        "foreground": "#895B11"
       }
     },
     {
@@ -200,7 +201,7 @@
         "meta.function-call"
       ],
       "settings": {
-        "foreground": "#296CA2"
+        "foreground": "#28699E"
       }
     },
     {
@@ -222,7 +223,7 @@
         "support.type.primitive"
       ],
       "settings": {
-        "foreground": "#8F6012"
+        "foreground": "#895B11"
       }
     },
     {
@@ -326,6 +327,7 @@
         "markup.italic"
       ],
       "settings": {
+        "foreground": "#262522",
         "fontStyle": "italic"
       }
     },
@@ -334,7 +336,7 @@
         "markup.strikethrough"
       ],
       "settings": {
-        "foreground": "#706D66",
+        "foreground": "#696660",
         "fontStyle": "strikethrough"
       }
     },
