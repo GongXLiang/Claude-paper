@@ -66,9 +66,9 @@ orca plugin install GongXLiang/Claude-paper --json
 
 ![明暗双模式下的部分文件图标与牛皮纸文件夹](https://gongxliang.github.io/Claude-paper/assets/icons.png)
 
-图标库覆盖 340 个常用扩展名和 115 个固定文件名，包含 `package.json`、`Dockerfile`、`.gitignore`、`.env`、`Cargo.toml` 和 `pyproject.toml` 等常见工程文件，每一项都有单独绘制的矢量轮廓。Orca 会优先匹配完整文件名，再按最长后缀匹配，因此 `format.test.js` 和 `types.d.ts` 会分别显示测试与声明图标，普通脚本保持语言图标，未收录类型则回退到中性纸页图标。
+图标库为 340 个常用扩展名和 115 个固定文件名各绘制了一枚矢量图标，包含 `package.json`、`Dockerfile`、`.gitignore`、`.env`、`Cargo.toml` 和 `pyproject.toml` 等常见工程文件。另有 49 种相关文件沿用同一工具或语言的图标，例如 `SKILL.md`、`.mcp.json`、`eslint.config.ts`、`Podfile` 和 `.zshrc`。Orca 会优先匹配完整文件名，再按最长后缀匹配，因此 `format.test.js` 和 `types.d.ts` 会分别显示测试与声明图标，普通脚本保持语言图标，未收录类型则回退到中性纸页图标。
 
-[全部 455 项图标映射](icons/COVERAGE.md) · [JSON 清单](icons/catalogue.json)
+[全部图标映射](icons/COVERAGE.md) · [JSON 清单](icons/catalogue.json)
 
 ## 字体与终端适配
 
@@ -82,7 +82,7 @@ orca plugin install GongXLiang/Claude-paper --json
 | --- | --- |
 | 应用、对话、编辑器与差异 | 79 项 Orca 配色令牌，适配 Orca 1.4.310+ 的 E′ 胶囊标签与圆角分屏卡片，可选棉纸纹理 |
 | 代码高亮 | 26 组编辑器语法高亮规则，细分 JS、TS、JSX、TSX 和 JSON 语法 |
-| 文件与文件夹图标 | 455 枚文件图标、中性默认图标与统一开合文件夹，共 458 条映射 |
+| 文件与文件夹图标 | 455 枚文件图标、中性默认图标与统一开合文件夹，共 507 条映射 |
 | 终端色板 | 背景、前景、光标、选区与 16 色 ANSI 色板 |
 | 内置字体 | `WenKai Paper`、`IBM Plex Sans`、`Maple Mono CN`、`IBM Plex Mono` |
 | 不干预部分 | CLI 程序自行输出的 24 位真彩色、窗口布局与宿主功能开关 |

@@ -73,9 +73,9 @@ Every folder uses the same muted honey-kraft icon with distinct closed and open 
 
 ![Paper Fold file icons and honey-kraft folders in light and dark modes](https://gongxliang.github.io/Claude-paper/assets/icons.png)
 
-The icon pack includes 340 file extensions and 115 exact filenames (`package.json`, `Dockerfile`, `.gitignore`, `.env`, `Cargo.toml`, `pyproject.toml`, and more), each drawn as a dedicated SVG. Orca matches exact filenames before the longest extension, so `format.test.js` and `types.d.ts` receive dedicated marks while regular `.js` and `.ts` files keep their language icons. Unmapped types fall back to a neutral page icon.
+The icon pack covers 340 file extensions and 115 exact filenames (`package.json`, `Dockerfile`, `.gitignore`, `.env`, `Cargo.toml`, `pyproject.toml`, and more), each drawn as a dedicated SVG. Another 49 related files share the mark of their tool or language, such as `SKILL.md`, `.mcp.json`, `eslint.config.ts`, `Podfile` and `.zshrc`. Orca matches exact filenames before the longest extension, so `format.test.js` and `types.d.ts` receive dedicated marks while regular `.js` and `.ts` files keep their language icons. Unmapped types fall back to a neutral page icon.
 
-[All 455 icon mappings](icons/COVERAGE.md) · [JSON catalogue](icons/catalogue.json)
+[All icon mappings](icons/COVERAGE.md) · [JSON catalogue](icons/catalogue.json)
 
 ## Fonts & CLI companions
 
@@ -89,7 +89,7 @@ The icon pack includes 340 file extensions and 115 exact filenames (`package.jso
 | --- | --- |
 | App, Chat, editor & diffs | 79 Orca color tokens, including colors for E′ capsule tabs and rounded split cards in Orca 1.4.310+, plus optional cotton-paper grain |
 | Code highlighting | 26 editor syntax highlight rules with finer JS, TS, JSX, TSX and JSON scopes |
-| File icons | 455 file icons, neutral fallback, and closed/open honey-kraft folders (458 mappings) |
+| File icons | 455 file icons, neutral fallback, and closed/open honey-kraft folders (507 mappings) |
 | Terminal | Background, foreground, cursor, selection, and 16 ANSI colors |
 | Bundled fonts | `WenKai Paper`, `IBM Plex Sans`, `Maple Mono CN`, and `IBM Plex Mono` |
 | Out of scope | Explicit 24-bit CLI truecolor, window layout, and Orca host behaviors |

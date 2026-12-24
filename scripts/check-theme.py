@@ -1,6 +1,6 @@
 """Check shipped theme contrast, syntax/tab rules, optional paper-grain variants and icon assets."""
 from pathlib import Path
-import json,re,struct,zlib,xml.etree.ElementTree as ET
+import ast,json,re,struct,zlib,xml.etree.ElementTree as ET
 ROOT=Path(__file__).resolve().parents[1]
 HEX6=re.compile(r'#[0-9A-Fa-f]{6}')
 FONT_STYLE=re.compile(r'(?:(?:italic|bold|underline|strikethrough)(?: (?:italic|bold|underline|strikethrough))*)?')
@@ -155,14 +155,19 @@ catalogue=json.loads((ROOT/'icons/catalogue.json').read_text())
 maps=[icons[k] for k in ('icons','fileNames','fileExtensions','folderNames','folderNamesExpanded')]
 assert sum(map(len,maps))<=512
 assert icons['folderNames']==icons['folderNamesExpanded']=={},'Every folder must use the same neutral fallback'
-paths=[]
 for mapping in maps:
     assert len({k.lower() for k in mapping})==len(mapping)
-    for value in mapping.values():
-        assert value.startswith('icons/') and '..' not in value
-        paths.append(value)
-assert len(paths)==len(set(paths)), 'Each mapping requires a distinct asset'
-assert len(catalogue)==len(icons['fileNames'])+len(icons['fileExtensions'])
+    assert all(value.startswith('icons/') and '..' not in value for value in mapping.values())
+# Only names in the generator's ALIASES table may share an asset; "*." marks a suffix there.
+generator=ast.parse((ROOT/'scripts/build-icons.py').read_text(encoding='utf-8'))
+table=next(ast.literal_eval(node.value) for node in generator.body if isinstance(node,ast.Assign) and getattr(node.targets[0],'id','')=='ALIASES')
+aliases={key:target for target,keys in table.items() for key in keys.split()}
+files={**icons['fileNames'],**{f'*.{key}':path for key,path in icons['fileExtensions'].items()}}
+own={key:path for key,path in files.items() if key not in aliases}
+for key,target in aliases.items(): assert files.get(key)==own[target],('Alias must share the mark of',target,key)
+paths=[*icons['icons'].values(),*own.values()]
+assert len(paths)==len(set(paths)), 'Each mapping outside ALIASES requires a distinct asset'
+assert len(catalogue)==len(own)
 shape_signatures=set()
 for value in paths:
     data=(ROOT/value).read_text();assert len(data.encode())<=65536
@@ -187,4 +192,4 @@ backgrounds=list(dict.fromkeys(['#F1F0EC','#E6E4DF','#E3E1DB','#F8F7F4','#201F1D
 colors=['#A3763A','#817E77','#6D8190','#4D83B5','#6083A0','#2E88A7','#A97416','#578B46','#3C8B87','#996FA9','#C6605D','#C26540','#7F8332','#A07650','#BE5F8F','#7677C4']
 minimum=min(contrast(c,b) for c in colors for b in backgrounds)
 assert minimum>=3,(minimum)
-print(len(paths),'active SVGs,',sum(map(len,maps)),'mappings; unique geometry, catalogue, neutral folders and SVG safety checked; minimum icon contrast',round(minimum,2))
+print(len(paths),'active SVGs,',sum(map(len,maps)),'mappings,',len(aliases),'of them aliases; unique geometry, catalogue, neutral folders and SVG safety checked; minimum icon contrast',round(minimum,2))
