@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.8.2 — Slimmer package, paper-theme terminal entries, and syntax, contrast, font & icon fixes
+
+- **Slimmer package:** `678` files / `36.38 MiB` → `528` files / `8.53 MiB`. The showcase website, its media and the `2880 × 1800` capture masters moved to the `site` branch (GitHub Pages now serves `site:/docs`). The plugin keeps the PNG store icon and seven full-size `1600 × 1000` static WebP store images, and the unused v0.4 root icons are gone.
+- **Terminal themes for all four editions:** `竹笺` and `墨竹` now have their own `terminalThemes` entries (same colors as `素宣` / `松烟`), so Orca's **Use theme colors** picks the one with the matching name.
+- **Syntax:** plain `constant` and `markup.italic` no longer fall back to Orca's own red, blue and purple; object-literal keys, list markers and other constants are now colored, TypeScript type colons and `${ }` stay quiet in the operator grey, and dark decorators now use the control-flow color, as light ones already did. The rule count stays `26`.
+- **Contrast:** light links move to `#266BA6`, light Chat code blocks to `#FFFFFF`, and the light Git "modified" color is darker; light comments, numbers, constants, primitive types and functions reach `4.5:1` on the current line. Dark `--accent` becomes `#34312D` so the focused menu row stands off the popover, while menu and divider hairlines keep their previous values.
+- **Fonts:** Chinese italic comments stay in `Maple Mono CN` on its 2:1 grid, `WenKai Paper` Bold now covers weights `500–700`, and each `Maple Mono CN` weight regains `540` symbols, including `☐ ☑ ⚠`, Braille spinners, Greek and Cyrillic.
+- **Icons:** `49` related files such as `SKILL.md`, `.mcp.json`, `eslint.config.ts`, `Podfile` and `.zshrc` now share the mark of their tool or language (`507 / 512` mappings, no new artwork); `.v` is labelled Verilog.
+- **Orca 1.4.321 and tooling:** the READMEs and store screenshots use the current setting names (`Background opacity` / `背景不透明度`, `Use theme colors` / `使用主题配色`), store links point to the canonical `orca.dev`, the Codex theme installer upgrades files from earlier releases with a `.bak` backup, and the offline checks are stricter.
+
+安装包大幅瘦身：`678` 个文件 / `36.38 MiB` 减至 `528` 个 / `8.53 MiB`，展示网页、网页素材与 `2880 × 1800` 原图移至 `site` 分支（GitHub Pages 改由 `site:/docs` 提供），插件内只保留商店图标与 7 张 `1600 × 1000` 静态 WebP。「竹笺」「墨竹」新增同名终端主题（配色与「素宣」「松烟」相同），「使用主题配色」可直接选中同名项。语法与对比度：补齐 `constant` 与 `markup.italic` 的颜色，TypeScript 类型冒号保持灰色，深色装饰器与控制流同色；浅色链接改为 `#266BA6`、对话代码块改为纯白，深色 `--accent` 调为 `#34312D`，菜单与分隔细线保持原值。字体：中文斜体注释继续使用 Maple Mono CN 并保持 2:1 对齐，文楷 Bold 覆盖 500–700 字重，每个字重补回 540 个终端符号（含 ☐ ☑ ⚠ 与盲文转轮）。新增 49 个图标别名（共 `507 / 512` 项映射）。说明文字与商店截图改用 Orca 1.4.321 的设置名称（背景不透明度、使用主题配色），Codex 主题安装脚本升级旧版文件前自动留存 `.bak` 备份。插件仍为纯数据类型（`execution: "data"`）。
+
 ## 0.8.1 — Paper-grain 0.78 opacity guidance, redesigned store/README cover & refreshed gallery
 
 - **Paper-grain `0.78` (`0.75–0.80`) Background Opacity guidance:** Added clear reminders across Orca Community Store metadata (`orca-plugin.json`), annotated `store-paper-{light,dark}.png` Terminal + Chat screenshots, both GitHub READMEs (pinned directly beneath the cover art), and the bilingual showcase site (`docs/index.html`, `docs/zh-CN.html`) explaining that Orca defaults to `1.0` opacity and must be set to **`0.78`** (`0.75–0.80`, with **Left sidebar = Default**) to reveal `竹笺` / `墨竹` laid ribs, *kōzo* fibres, and pale-gold bamboo strokes.

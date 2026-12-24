@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "claude-paper",
   "name": "Claude Paper Theme",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "Paper-grain (Bamboo Laid / Ink Bamboo — set Background opacity to 0.78 to reveal grain & bamboo) & solid Orca themes, 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"
