@@ -11,7 +11,7 @@ Four optional font families distributed under **SIL Open Font License 1.1** (not
   - Unmodified WOFF2 faces from [IBM/plex](https://github.com/IBM/plex/tree/48e8676114c04f29033b4b53da4ec579f8846297/packages/plex-sans), commit `48e8676114c04f29033b4b53da4ec579f8846297`, [OFL.txt](OFL.txt). Latin/Greek/Cyrillic; Chinese uses system fallback.
 - **Maple Mono CN** (Recommended terminal & editor font / 推荐终端与代码字体):
   - Derived from **Maple Mono** (`v7.9`) by **subframe7536** ([subframe7536/maple-font](https://github.com/subframe7536/maple-font)), [OFL-MapleMono.txt](OFL-MapleMono.txt).
-  - `MapleMonoCN-Regular.woff2` (`971,436 B`) and `MapleMonoCN-Bold.woff2` (`995,448 B`) cover **3,764 Han characters** (2:1 CJK/Latin width alignment) and retain rounded corners and programming ligatures. `MapleMono-Italic.woff2` and `MapleMono-BoldItalic.woff2` are unmodified upstream italic faces.
+  - `MapleMonoCN-Regular.woff2` (`984,420 B`) and `MapleMonoCN-Bold.woff2` (`1,008,984 B`) cover **3,765 Han characters** (2:1 CJK/Latin width alignment) and retain rounded corners and programming ligatures. They also include the symbols that terminal programs print, such as `☐ ☑ ⚠` and Braille spinners, plus Greek and Cyrillic, all on the same character grid. `⎿` still comes from a system font, because Maple draws it like a capital L. `MapleMono-Italic.woff2` and `MapleMono-BoldItalic.woff2` are unmodified upstream italic faces.
 - **IBM Plex Mono** (Optional monospace alternative / 可选等宽字体):
   - Unmodified WOFF2 faces from [IBM/plex](https://github.com/IBM/plex/tree/48e8676114c04f29033b4b53da4ec579f8846297/packages/plex-mono), commit `48e8676114c04f29033b4b53da4ec579f8846297`, [OFL.txt](OFL.txt).
 
@@ -21,7 +21,7 @@ Orca does not allow plugins to overwrite existing user font settings automatical
 - **Interface font / 界面字体**: **WenKai Paper** (or **IBM Plex Sans**)
 - **Terminal & Editor font / 终端与编辑器字体**: **Maple Mono CN** (or **IBM Plex Mono**)
 
-The 16 bundled WOFF2 files total **6,032,696 bytes** (5.75 MiB).
+The 16 bundled WOFF2 files total **6,059,216 bytes** (5.78 MiB).
 
 ## Rebuilding / 重新生成
 
@@ -46,7 +46,7 @@ Run [the font builder](../scripts/build-fonts.py) from the repository root with 
 | `IBMPlexSans-SemiBold.woff2` | `f78048030eab62e860efa39a0df79e2e5581bf122eb95b9bc42c0b8a4988d205` | 67,060 |
 | `MapleMono-BoldItalic.woff2` | `7e6fab54d7a34886745e387ff8cc0f05c5a7c658883ba1954314dd5488ed7553` | 86,820 |
 | `MapleMono-Italic.woff2` | `6017607745733b64b023105ea593b5d0b9f7a98743694e79b6ab674210634e6d` | 84,096 |
-| `MapleMonoCN-Bold.woff2` | `a6fe0b30af47e9318d4b81945d81273c6de87b1d1ec0349dc85fafd999365b31` | 995,448 |
-| `MapleMonoCN-Regular.woff2` | `4db01c6b087284b54745517dc6f81c6466de59cb3e010d5de33c3044f726a101` | 971,436 |
+| `MapleMonoCN-Bold.woff2` | `f400c12347e7b2700531f7e5e25c4af1e4302c320927cf35de220aff3fa70f25` | 1,008,984 |
+| `MapleMonoCN-Regular.woff2` | `c91c8bd9e58fcc67a3c3a84896b505089f832507964b9900ad0a129aa6072866` | 984,420 |
 | `WenKaiPaper-Bold.woff2` | `6e33a878b99c91d4ace6df87435b78e243c16de0ec5bd459e14960cfc7796567` | 1,661,168 |
 | `WenKaiPaper-Regular.woff2` | `5dee4246c9065ac54bff5ef1347a85de4365a6121438dcf5d047e469c0afc8ea` | 1,632,980 |

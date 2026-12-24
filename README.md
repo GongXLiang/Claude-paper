@@ -79,7 +79,7 @@ The icon pack covers 340 file extensions and 115 exact filenames (`package.json`
 
 ## Fonts & CLI companions
 
-- **Bundled fonts:** `WenKai Paper` is a WOFF2 subset of LXGW WenKai GB v1.530. Its 6,765 Simplified Chinese characters cover GB2312 levels 1–2, Level 1 of the Table of General Standard Chinese Characters and the characters used in this project. `IBM Plex Sans` is the sans-serif alternative. For code and terminals, `Maple Mono CN` (v7.9, 3,764 CJK characters) provides 2:1 CJK/Latin alignment and programming ligatures alongside `IBM Plex Mono`. Rare characters fall back cleanly to system fonts. See [fonts/README.md](fonts/README.md) for subset details, checksums, and OFL notices.
+- **Bundled fonts:** `WenKai Paper` is a WOFF2 subset of LXGW WenKai GB v1.530. Its 6,765 Simplified Chinese characters cover GB2312 levels 1–2, Level 1 of the Table of General Standard Chinese Characters and the characters used in this project. `IBM Plex Sans` is the sans-serif alternative. For code and terminals, `Maple Mono CN` (v7.9, 3,765 CJK characters) provides 2:1 CJK/Latin alignment and programming ligatures alongside `IBM Plex Mono`. Rare characters fall back cleanly to system fonts. See [fonts/README.md](fonts/README.md) for subset details, checksums, and OFL notices.
 - **Claude Code:** You can optionally enable **Match Claude Code to Terminal Theme** in Orca's Appearance settings so Claude Code follows the terminal palette (picking another theme inside Claude Code stops the sync).
 - **Codex CLI:** Optional syntax themes (`claude-paper-light` and `claude-paper-dark`) are included under [extras/codex](extras/codex/README.md) for code blocks and diffs via `/theme`.
 

@@ -52,6 +52,18 @@ BASE = {cp for first, last in (
     (0x0020, 0x017F), (0x2000, 0x206F), (0x2190, 0x22FF), (0x2500, 0x25FF),
     (0x2700, 0x27BF), (0x3000, 0x303F), (0xFF00, 0xFFEF),
 ) for cp in range(first, last + 1)}
+# Symbols that terminal programs print, as in Maple's own italic faces: without them ☐, ⚠ and Braille spinners come
+# from a system font at another width.
+MAPLE_EXTRA = {cp for first, last in (
+    (0x0370, 0x052F),  # Greek and Cyrillic
+    (0x2070, 0x218F),  # superscripts, currency, letterlike symbols and number forms
+    (0x2300, 0x23FF),  # technical symbols
+    (0x2600, 0x26FF),  # ☐ ☑ ⚠
+    (0x2800, 0x28FF),  # Braille spinners and charts
+) for cp in range(first, last + 1)}
+# These look better in a system font. Maple's ⁱ is blank, and its corners are only as tall as a capital, so the ⎿
+# beside every Claude Code tool result would read as an L.
+MAPLE_EXTRA -= set(map(ord, "ⁱ⎾⎿⏋⏌"))
 RESERVED = ("LXGW", "霞鹜", "霞鶩", "落霞孤鹜", "落霞孤鶩", "Klee")
 IDENTITY = {1, 2, 3, 4, 6, 16, 17, 18, 20, 21, 22}
 
@@ -166,7 +178,7 @@ def build_plugin(cache: Path) -> None:
             faces[f"WenKaiPaper-{style}.woff2"] = data
             raw = archive.read(f"MapleMono-CN-{style}.ttf")
             with TTFont(BytesIO(raw), recalcTimestamp=False) as font:
-                data = make_subset(font, BASE | maple | {0x27DC})
+                data = make_subset(font, BASE | maple | MAPLE_EXTRA | {0x27DC})
             if han(cmap(data)) != maple or len(data) >= 1_640_000:
                 raise ValueError(f"Maple {style}: check coverage and size ({len(data)} B)")
             faces[f"MapleMonoCN-{style}.woff2"] = data

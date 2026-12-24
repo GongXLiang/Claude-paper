@@ -72,7 +72,7 @@ orca plugin install GongXLiang/Claude-paper --json
 
 ## 字体与终端适配
 
-插件内置四组开源字体，均采用 SIL OFL 1.1 协议，生僻字会自动回退到系统字体。界面字体推荐 `WenKai Paper`，它裁剪自霞鹜文楷 GB（LXGW WenKai GB v1.530），收录 6,765 个汉字，覆盖 GB2312 一、二级汉字、《通用规范汉字表》一级字和项目用字。另附 `IBM Plex Sans` 供偏爱无衬线风格的用户切换。代码与终端字体推荐 `Maple Mono CN`（v7.9，收录 3,764 个汉字），支持中英 2:1 等宽对齐和编程连字，另附 `IBM Plex Mono` 可选。完整的子集说明、校验值与许可原文见 [fonts/README.md](fonts/README.md)。
+插件内置四组开源字体，均采用 SIL OFL 1.1 协议，生僻字会自动回退到系统字体。界面字体推荐 `WenKai Paper`，它裁剪自霞鹜文楷 GB（LXGW WenKai GB v1.530），收录 6,765 个汉字，覆盖 GB2312 一、二级汉字、《通用规范汉字表》一级字和项目用字。另附 `IBM Plex Sans` 供偏爱无衬线风格的用户切换。代码与终端字体推荐 `Maple Mono CN`（v7.9，收录 3,765 个汉字），支持中英 2:1 等宽对齐和编程连字，另附 `IBM Plex Mono` 可选。完整的子集说明、校验值与许可原文见 [fonts/README.md](fonts/README.md)。
 
 在终端配合方面，使用 Claude Code 时可以在 Orca 外观设置中开启「Match Claude Code to Terminal Theme」，让它同步跟随终端色板。如果使用 Codex CLI，可以按 [extras/codex/README.md](extras/codex/README.md) 安装配套语法主题，再通过 `/theme` 手动选择 `claude-paper-light` 或 `claude-paper-dark`。
 

@@ -45,7 +45,7 @@ A selection is brief and has to stay visible itself, so its floor is lower. Igno
 
 ## Fonts and showcase
 
-WenKai Paper now uses LXGW WenKai GB v1.530 with 6,765 Han characters. Maple Mono CN v7.9 covers 3,764. The site uses dedicated `WenKaiPaper-Site` and `MapleMonoCN-Site` subsets.
+WenKai Paper now uses LXGW WenKai GB v1.530 with 6,765 Han characters. Maple Mono CN v7.9 covers 3,765. The site uses dedicated `WenKaiPaper-Site` and `MapleMonoCN-Site` subsets.
 
 Each of the 455 file marks belongs to one name or suffix. Another 49 names, such as `SKILL.md`, `mcp.json` and `eslint.config.ts`, share the mark of their tool or language through the `ALIASES` table in `scripts/build-icons.py`.
 

@@ -65,5 +65,5 @@ for entry in root.iterdir():
         else:
             files.append(entry)
 size = sum(p.stat().st_size for p in files)
-assert size <= 9 * 1024**2, f"Plugin exceeds 9 MiB: {size} bytes"
+assert size < 9 * 1024**2, f"Plugin must stay under 9 MiB: {size} bytes"
 print(f"Passed: store assets, README links, {len(files)} files, {size} bytes.")
