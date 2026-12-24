@@ -189,7 +189,18 @@ for (const name of ['WenKaiPaper-Site-Regular.woff2','WenKaiPaper-Site-Bold.woff
 }
 assert.deepEqual(Object.keys(theme.folderNames),[]);
 assert.deepEqual(Object.keys(theme.folderNamesExpanded),[]);
-assert.equal(catalogue.length,Object.keys(theme.fileExtensions).length+Object.keys(theme.fileNames).length);
+// Every catalogued file keeps its own icon. The remaining names are aliases of one, and the file search lists them all.
+const files=new Map([...Object.entries(theme.fileNames),...Object.entries(theme.fileExtensions).map(([key,path])=>['*.'+key,path])]);
+for(const row of catalogue){
+  const key=(row.kind==='name'?'':'*.')+row.key;
+  assert.equal(files.get(key),row.path,key);
+  files.delete(key);
+}
+for(const [key,path] of files)assert.ok(catalogue.some(row=>row.path===path),key);
+for(const page of ['index.html','zh-CN.html']){
+  const listed=[...readFileSync(resolve(root,'docs',page),'utf8').matchAll(/ data-a="([^"]+)"/g)].flatMap(match=>match[1].split(' '));
+  assert.deepEqual(listed.sort(),[...files.keys()].sort(),page);
+}
 assert.equal(new Set(catalogue.map(row=>row.path)).size,catalogue.length);
 for(const lang of ['en','zh'])assert.deepEqual(Object.keys(copy[lang].scenes),['chat','diff','agents','files']);
 assert.ok(existsSync(resolve(root,'docs/vendor/NOTICE.txt')));

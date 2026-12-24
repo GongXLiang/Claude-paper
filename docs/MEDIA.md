@@ -12,9 +12,9 @@ All repository screenshots, specimen strips, textures, and cover art live in [`d
   - **Editor themes**: `Same as app theme` (light & dark)
   - **Terminal themes**: `Claude Paper · 素宣` (light) / `Claude Paper · 松烟` (dark), `Match dark mode` disabled
   - **Background opacity**: `0.78`
-  - **Left sidebar appearance**: `Default` (`#F1F0EC` light / `#1B1A18` dark)
-  - **Icon theme**: `Claude Paper · 纸折图标` (`180` visual families, `455` file SVGs, `458` manifest mappings)
-  - **Typography**: `WenKai Paper` (`6,765` CJK + ASCII glyphs from LXGW WenKai GB v1.530) UI font; `Maple Mono CN` (`3,764` glyphs) editor/terminal font.
+  - **Sidebar appearance**: `Default` (`#F1F0EC` light / `#1B1A18` dark)
+  - **Icon theme**: `Claude Paper · 纸折图标` (`180` visual families, `455` file SVGs)
+  - **Typography**: `WenKai Paper` (`6,765` CJK + ASCII glyphs from LXGW WenKai GB v1.530) UI font; `Maple Mono CN` (`3,765` glyphs) editor/terminal font.
 - **Collaboration CLI sessions**: Real local public demo transcripts resumed in Orca's native split terminals (`claude --resume` + `codex resume`), operating exclusively on `date-kit`.
 
 ## Store exports
@@ -30,7 +30,7 @@ The `site` branch keeps all original PNGs. With `PLUGIN_ROOT` pointing at the pl
   - `diff`: Full-width native side-by-side diff (`examples/analyze.py`) paired with `Source Control` (`CHANGES 8` across `.yaml`, `.json`, `.md`, `.py`, `.tsx`, `.js`, `.test.js`, `.ts`).
   - `agents`: Native split terminals showing `Claude Code` (left) and `OpenAI Codex CLI` (right) over translucent `竹笺` / `墨竹` paper grain and champagne-gold bamboo strokes.
   - `files`: Full-width rendered `README.md` Markdown preview (`WenKai Paper` display typography) beside the expanded 180-family Explorer with honey-kraft folders.
-- **`store-paper-light.png` & `store-paper-dark.png`** (`1600×1000`): Rendered from [`scripts/media-store-shots.html`](../scripts/media-store-shots.html) over `cover-scene-light-large.png` and `cover-scene-large.png` (Claude Code CLI terminal + Native Chat + Explorer), framing the pale-gold bamboo cluster with a connected bilingual callout explaining why **Background opacity** must be set to `0.78` (`0.75–0.80`) instead of Orca's default `1.0`.
+- **`store-paper-light.png` & `store-paper-dark.png`** (`1600×1000`): Rendered from [`scripts/media-store-shots.html`](../scripts/media-store-shots.html) over `cover-scene-light-large.png` and `cover-scene-large.png` (Claude Code CLI terminal + Native Chat + Explorer), framing the pale-gold bamboo cluster with a connected bilingual callout explaining why **Background opacity** (**背景不透明度**, under **Settings → Appearance → Terminal → Advanced**) must be set to `0.78` (`0.75–0.80`) instead of Orca's default `1.0`.
 - **`store-code-diff-dark.png` & `store-code-diff-dark-large.png`** (`1600×1000` & `2880×1800`): Ink Bamboo code & diff split capture showing `examples/DateBadge.tsx` (`26`-rule TSX highlighting) on the left beside inline `examples/analyze.py (diff)` and `Source Control` (`CHANGES 6`) on the right.
 - **`cover.png`** (`1600×1000`, `<= 1 MiB`): Rendered from [`scripts/media-cover.html`](../scripts/media-cover.html) over a dark sumi-bamboo desk split by a `103°` paper fold and double registration rule, layering unclipped `16:10` captures (`cover-scene-light-large.png` for Bamboo Laid CLI + Chat and `cover-chat-dark-large.png` for Ink Bamboo Dual Chat + Files), a brass `grain 0.78` macro loupe, a stepped four-strip palette (`Bamboo Laid #F8F7F4`, `Ink Bamboo #1B1A18`, dual-mode `Cinnabar #AC4B2B/#D97757`, and dual-mode `Ink Blue #2970AD/#6DA9DC`), a fanned `455 Paper Fold` icon pocket, and a vertical colophon with vermilion seal (`纸`).
 - **`site-paper-{light,dark}.png`** (`320×320`): Seamless pure laid-rib / *kōzo* fibre substrate tiles (zero bamboo leaf repetition, `|seam_z| < 2`) used for the website paper ground.

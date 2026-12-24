@@ -849,19 +849,23 @@
     return [card, {row, k: row.dataset.k, l: row.dataset.l, c: row.dataset.c, svg: row.querySelector('svg')}];
   }));
   const pillsOf = new Map(styleCards.map(card => [card, [...card.querySelectorAll('.style-pill')]]));
+  // A pill answers to its own pattern and to the aliases that share its icon.
+  const namesOf = new Map([...pillsOf.values()].flat().map(pill => [pill, [
+    {k: pill.dataset.k.toLowerCase(), exact: pill.dataset.t === 'n'},
+    ...(pill.dataset.a?.split(' ') || []).map(a => ({k: a.replace('*', ''), exact: !a.startsWith('*')})),
+  ]]));
   function orcaPick(q) {
     let best = null, size = 0;
-    for (const pills of pillsOf.values()) {
-      for (const pill of pills) {
-        const k = pill.dataset.k.toLowerCase();
-        if (pill.dataset.t === 'n') {if (k === q) return pill;}
-        else if (q.length > k.length && q.endsWith(k) && k.length > size) {best = pill; size = k.length;}
+    for (const [pill, names] of namesOf) {
+      for (const {k, exact} of names) {
+        if (exact) {if (k === q) return {pill, k};}
+        else if (q.length > k.length && q.endsWith(k) && k.length > size) {best = {pill, k}; size = k.length;}
       }
     }
     return best;
   }
-  function showRow(card, pill) {
-    const h = home.get(card), src = pill ? {k: pill.dataset.k, l: pill.dataset.l, c: pill.dataset.c, svg: pill.querySelector('svg')} : h;
+  function showRow(card, pill, k) {
+    const h = home.get(card), src = pill ? {k, l: pill.dataset.l, c: pill.dataset.c, svg: pill.querySelector('svg')} : h;
     if (h.row.dataset.k === src.k) return;
     Object.assign(h.row.dataset, {k: src.k, l: src.l, c: src.c});
     h.row.querySelector('svg').replaceWith(src.svg.cloneNode(true));
@@ -873,10 +877,12 @@
     const pick = q ? orcaPick(q) : null;
     let families = 0, files = 0;
     for (const card of styleCards) {
-      const hits = q ? pillsOf.get(card).filter(p => p === pick || p.dataset.k.toLowerCase().includes(q) || p.dataset.l.toLowerCase().includes(q)) : [];
+      const named = p => p === pick?.pill ? pick.k : namesOf.get(p).find(({k}) => k.includes(q))?.k;
+      const hits = q ? pillsOf.get(card).filter(p => named(p) || p.dataset.l.toLowerCase().includes(q)) : [];
       for (const pill of pillsOf.get(card)) pill.classList.toggle('is-match', hits.includes(pill));
       card.hidden = !!q && !hits.length;
-      showRow(card, hits.find(p => p === pick) || hits.find(p => p.dataset.k === home.get(card).k) || hits[0]);
+      const shown = hits.find(p => p === pick?.pill) || hits.find(p => p.dataset.k === home.get(card).k) || hits[0];
+      showRow(card, shown, shown && (named(shown) || shown.dataset.k));
       if (hits.length) {families++; files += hits.length;}
     }
     const attr = lens === 'color' ? 'hue' : 'purpose';

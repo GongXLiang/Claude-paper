@@ -231,12 +231,12 @@
     "copied_short": "Copied",
     "copy_error": "Couldn't copy. Select the command and copy it by hand.",
     "step_two": "02 / SETTINGS → APPEARANCE",
-    "step_two_body": "Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) with Left sidebar = Default. Under Advanced, set Background opacity = 0.78 (0.75–0.80) — Orca's default 1.0 hides the paper grain & bamboo leaves. Choose 素宣 / 松烟 for solid paper and Claude Paper · 纸折图标 for icons.",
+    "step_two_body": "Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark), and click Use theme colors if it appears below a theme. Under Terminal → Advanced, set Background opacity = 0.78 (0.75–0.80) — Orca's default 1.0 hides the paper grain & bamboo leaves — and keep Sidebar appearance = Default. Choose 素宣 / 松烟 for solid paper and Claude Paper · 纸折图标 for icons.",
     "step_three": "03 / CHAT APPEARANCE",
-    "step_three_body": "Leave Match Terminal Appearance off for the Chat colors shown here, or turn it on to use your terminal font in Chat.",
+    "step_three_body": "Under Settings → Chat UI, leave Match terminal interface off for the Chat colors shown here, or turn it on to use your terminal font in Chat.",
     "requirements": "Requires Orca 1.4.255 or later. The four fonts are optional; choose them in Appearance. Orca's layout is unchanged.",
     "integrations_title": "Claude Code, Codex and fonts",
-    "claude_body": "Claude Code: to make it follow the terminal palette, turn on Match Claude Code to Terminal Theme in Orca's Appearance settings. Orca provides this switch as a global setting.",
+    "claude_body": "Claude Code: to make it follow the terminal palette, turn on Match Claude Code to terminal theme under Settings → Appearance → Terminal. Orca provides this switch as a global setting.",
     "codex_body": "Install the two companion themes, then choose claude-paper-light or claude-paper-dark via /theme in Codex CLI.",
     "codex_link": "Codex setup and theme files",
     "font_body": "Bundles WenKai Paper (a subset of LXGW WenKai GB, {cjk_count} Simplified Chinese characters), IBM Plex Sans, Maple Mono CN (2:1 CJK width, ligatures) and IBM Plex Mono, all under SIL OFL 1.1.",
@@ -256,7 +256,7 @@
       ],
       [
         "Files and folders",
-        "{icon_count} file icons plus 3 base marks ({mapping_count} in all); every folder in honey-kraft"
+        "{icon_count} file icons plus 3 base marks for {mapping_count} mappings; every folder in honey-kraft"
       ],
       [
         "Terminal",
@@ -344,7 +344,7 @@
     "focus_cap_1": "终端：16 色 ANSI 取自同一纸本色板，Maple Mono CN 保持中英严格 2:1 等宽对齐。",
     "focus_cap_2": "对话与字体：WenKai Paper 排印正文，墨蓝文件链接与无框陶土行内代码各自克制。",
     "focus_cap_3": "改动卡片：.ts / .tsx / .py / .json / .yaml / .md 六种图标并排，配低饱和增删统计。",
-    "focus_cap_4": "纸纹基底：Orca 默认 1.0 不透明会遮住纹理；在高级中将背景透明度设为 0.78（0.75–0.80），即可让终端与对话以 1:1 手感透出纸纹与淡金竹叶。",
+    "focus_cap_4": "纸纹基底：Orca 默认 1.0 不透明会遮住纹理；在「终端 → 高级」中将背景不透明度设为 0.78（0.75–0.80），即可让终端与对话以 1:1 手感透出纸纹与淡金竹叶。",
     "focus_cap_5": "文件树：牛皮纸目录统一视觉底色，{icon_count} 枚文件标在 16 px 小字号下依旧分明。",
     "focus_note_1_title": "CLAUDE CODE CLI",
     "focus_note_1_l1": "素宣与松烟两套 16 色 ANSI",
@@ -521,12 +521,12 @@
     "copied_short": "已复制",
     "copy_error": "无法自动复制，请选中安装命令手动复制。",
     "step_two": "02 / 设置 → 外观",
-    "step_two_body": "浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（或纯色「素宣 / 松烟」），左侧栏设为「默认」，图标选「Claude Paper · 纸折图标」。关键：在「高级」中将背景透明度调至 0.78（0.75–0.80），否则默认 1.0 会完全遮住纸纹与竹叶。",
+    "step_two_body": "浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（或纯色「素宣 / 松烟」），主题下方如果出现「使用主题配色」就点一下；图标选「Claude Paper · 纸折图标」，侧边栏外观保持「默认」。关键：在「终端 → 高级」中将背景不透明度调至 0.78（0.75–0.80），否则默认 1.0 会完全遮住纸纹与竹叶。",
     "step_three": "03 / 对话配色",
-    "step_three_body": "保持「匹配终端外观」关闭即可呈现本页对话配色；若偏好终端字体，也可开启。",
+    "step_three_body": "在「设置 → 聊天界面」中保持「匹配终端外观」关闭，即可呈现本页对话配色；若偏好终端字体，也可开启。",
     "requirements": "需要 Orca 1.4.255 或更高版本。四套字体均为可选，在界面或终端字体设置中选择；Orca 的布局保持原样。",
     "integrations_title": "Claude Code、Codex 与字体",
-    "claude_body": "Claude Code：如需跟随终端配色，可在 Orca「外观」中开启 Match Claude Code to Terminal Theme。这个开关由 Orca 提供，属于全局设置。",
+    "claude_body": "Claude Code：如需跟随终端配色，可在「设置 → 外观 → 终端」中开启「Claude Code 跟随终端主题」。这个开关由 Orca 提供，属于全局设置。",
     "codex_body": "安装两份配套主题后，在 Codex CLI 中用 /theme 选择 claude-paper-light 或 claude-paper-dark。",
     "codex_link": "Codex 配置说明与主题文件",
     "font_body": "随插件提供 WenKai Paper（取自霞鹜文楷 GB 的子集，含 {cjk_count} 个简体汉字）、IBM Plex Sans、Maple Mono CN（中英 2:1 等宽，支持连字）与 IBM Plex Mono，均采用 SIL OFL 1.1。",
@@ -546,7 +546,7 @@
       ],
       [
         "文件与文件夹",
-        "{icon_count} 枚文件图标，另有默认文件与文件夹开合 3 枚（共 {mapping_count} 枚）；文件夹统一牛皮纸色"
+        "{icon_count} 枚文件图标，另有默认文件与文件夹开合 3 枚，共 {mapping_count} 条映射；文件夹统一牛皮纸色"
       ],
       [
         "终端",

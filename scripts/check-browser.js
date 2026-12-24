@@ -109,9 +109,10 @@
     check(all('.style-grid>:not([hidden])').every(el => el.matches('.style-sec') ? (section = el.dataset.key) : el.dataset[attr] === section), lens + ' order');
     check(!$('.style-index[data-lens-for=' + lens + ']').hidden && all('.style-index:not([hidden])').length === 1, lens + ' index');
   }
-  // Search: substrings, plus the file Orca would pick for a full name (exact name first, then the longest suffix).
+  // Search: substrings, plus the file Orca would pick for a full name (exact name first, then the longest suffix),
+  // including aliases that share another file's icon.
   const search = $('#style-search'), type = value => {search.value = value; search.dispatchEvent(new Event('input',{bubbles:true}));};
-  for (const [query,k] of [['Cargo.lock','cargo.lock'],['backup.tar.gz','.tar.gz'],['App.d.ts','.d.ts'],['main.rs','.rs']]) {
+  for (const [query,k] of [['Cargo.lock','cargo.lock'],['backup.tar.gz','.tar.gz'],['App.d.ts','.d.ts'],['main.rs','.rs'],['SKILL.md','skill.md'],['Podfile','podfile'],['app.podspec','.podspec']]) {
     type(query);
     check(all('.style-card:not([hidden]) .style-row').some(row => row.dataset.k === k) && !$('.style-result').hidden, 'search ' + query);
   }

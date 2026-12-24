@@ -47,8 +47,15 @@ assert {r['category'] for r in catalogue} <= PURPOSE_OF.keys() and {r['color'] f
 
 charset = (ROOT / 'fonts/charset-wenkai.txt').read_text(encoding='utf-8')
 cjk = sum(1 for ch in set(charset) if unicodedata.name(ch, '').startswith('CJK UNIFIED IDEOGRAPH'))
+# Names outside the catalogue are aliases: they share the mark of a catalogued file ("*." marks a suffix).
+catalogued = {(r['kind'], r['key']) for r in catalogue}
+aliases = {}
+for kind, table, prefix in (('name', 'fileNames', ''), ('extension', 'fileExtensions', '*.')):
+    for key, path in icons[table].items():
+        if (kind, key) not in catalogued: aliases.setdefault(path, []).append(prefix + key)
+assert aliases.keys() <= {r['path'] for r in catalogue}
 counts = dict(
-    icon_count=len(catalogue), mapping_count=len(catalogue) + 3, folder_count=1, folder_name_count=0,
+    icon_count=len(catalogue), mapping_count=sum(len(icons[k]) for k in ('icons', 'fileNames', 'fileExtensions')), folder_count=1, folder_name_count=0,
     extension_count=len(icons['fileExtensions']), filename_count=len(icons['fileNames']),
     style_family_count=len(style_groups), shape_count=len({r['shape'] for r in catalogue}),
     color_count=len(HUES),
@@ -152,7 +159,9 @@ for lang, strings in copy.items():
         fam = f"{rep['shape']} · {hues[rep['color']]}"
         pills = ''.join(
             f'<span class="style-pill" role="option" id="sp-{ci}-{mi}" aria-selected="false" title="{esc(r["label"])}" '
-            f'data-k="{esc(pattern(r))}" data-t="{r["kind"][0]}" data-l="{esc(r["label"])}" data-c="{esc(cats[r["category"]])}">{glyph(r["path"])}<code>{esc(pattern(r))}</code></span>'
+            f'data-k="{esc(pattern(r))}" data-t="{r["kind"][0]}" data-l="{esc(r["label"])}" data-c="{esc(cats[r["category"]])}"'
+            + (f' data-a="{esc(" ".join(aliases[r["path"]]))}"' if r['path'] in aliases else '')
+            + f'>{glyph(r["path"])}<code>{esc(pattern(r))}</code></span>'
             for mi, r in enumerate(rows))
         cards[ci] = (
             f'<details class="style-card" data-group-size="{n}"{span} data-f="{esc(fam)}" data-n="{n}" '
