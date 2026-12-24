@@ -96,8 +96,8 @@ orca plugin check . --json
 
 `.github/workflows/check.yml` runs the offline suite on Windows and Linux for pushes
 to main and pull requests, using Python 3.13 / Node.js 22. It also regenerates icons,
-galleries, CLI companion themes and pages and fails if the committed outputs differ.
-It also rejects untracked outputs reported by `git ls-files --others --exclude-standard -- icons docs extras/codex`.
+CLI companion themes and paper-grain theme variants and fails if the committed outputs differ.
+It also rejects untracked outputs reported by `git ls-files --others --exclude-standard -- icons themes extras/codex`.
 The workflow has read-only repository permissions; it neither installs Orca nor
 changes releases. Browser/native visual acceptance remains a separate check.
 
