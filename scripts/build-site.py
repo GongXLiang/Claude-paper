@@ -94,10 +94,11 @@ for lang, strings in copy.items():
     data['hero_font_2'] = 'WenKaiPaper-Site-Regular.woff2' if lang == 'zh' else 'IBMPlexSans-Regular.woff2'
     data['craft_layers_svg']=craft_layers_svg
     data['craft_boundary_svg']=craft_boundary_svg
-    data['gh_stars_snapshot']='9'
+    stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
+    stars=stats.get('githubStars') if stats else None
+    data['gh_stars_snapshot']=str(stars) if type(stars) is int and stars >= 0 else ''
     data['version']=manifest['version']
     data['asset_version']=hashlib.sha256(((SITE_ROOT/'docs/style.css').read_text(encoding='utf-8')+(SITE_ROOT/'docs/app.js').read_text(encoding='utf-8')).encode('utf-8')).hexdigest()[:12]
-    stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
     count=str(stats['installs']) if stats else '';stamp=stats['generatedAt'] if stats else ''
     date=datetime.fromisoformat(stamp.replace('Z','+00:00')).date().isoformat() if stats else ''
     data['store_url']='https://orca.dev/plugins/gongxliang/claude-paper'
