@@ -34,6 +34,8 @@ jobs:
           persist-credentials: false
       - name: Refresh dated snapshot
         id: stats
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/refresh-stats.py
           if ! git diff --quiet -- docs/install-stats.json; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
