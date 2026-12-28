@@ -21,7 +21,7 @@
     "theme_toggle_light": "Switch to Bamboo Laid",
     "theme_toggle_dark": "Switch to Ink Bamboo",
     "github_label": "GitHub",
-    "wordmark_sub": "THEME FOR ORCA · BAMBOO LAID · INK BAMBOO",
+    "wordmark_sub": "ORCA · PLAIN XUAN · BAMBOO LAID · PINE INK · INK BAMBOO",
     "title_one": "One paper, ",
     "title_two": "two lights.",
     "lead": "Four coordinated Orca sheets — Plain Xuan, Bamboo Laid, Pine Ink and Ink Bamboo — paired with {icon_count} Paper Fold icons and four optional fonts.",
@@ -220,7 +220,8 @@
     },
     "install_eyebrow": "SIGN-OFF · INSTALL",
     "install_title": "A fresh sheet for Orca.",
-    "install_summary": "Plain Xuan & Bamboo Laid · Pine Ink & Ink Bamboo · 180-family icons · Four optional OFL fonts",
+    "install_summary_1": "Plain Xuan & Bamboo Laid, Pine Ink & Ink Bamboo",
+    "install_summary_2": "180 icon families, four optional OFL fonts",
     "store_install": "Install from the Orca community store",
     "installs_prefix": "Orca store: ",
     "installs_unit": " installs",
@@ -231,9 +232,29 @@
     "copied_short": "Copied",
     "copy_error": "Couldn't copy. Select the command and copy it by hand.",
     "step_two": "02 / SETTINGS → APPEARANCE",
-    "step_two_body": "Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark), and click Use theme colors if it appears below a theme. Under Terminal → Advanced, set Background opacity = 0.78 (0.75–0.80) — Orca's default 1.0 hides the paper grain & bamboo leaves — and keep Sidebar appearance = Default. Choose 素宣 / 松烟 for solid paper and Claude Paper · 纸折图标 for icons.",
-    "step_three": "03 / CHAT APPEARANCE",
-    "step_three_body": "Under Settings → Chat UI, leave Match terminal interface off for the Chat colors shown here, or turn it on to use your terminal font in Chat.",
+    "step_two_items": [
+      [
+        "Light & dark",
+        "Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) — or 素宣 / 松烟 for solid paper"
+      ],
+      [
+        "Theme colors",
+        "Click Use theme colors if it appears below a theme"
+      ],
+      [
+        "Icons",
+        "Pick Claude Paper · 纸折图标"
+      ],
+      [
+        "Sidebar",
+        "Keep Sidebar appearance set to Default"
+      ]
+    ],
+    "step_three": "03 / TERMINAL → ADVANCED",
+    "step_three_lead": "Set Background opacity to 0.78 (0.75–0.80 works well).",
+    "step_three_body": "Orca’s default 1.0 is completely opaque and hides the paper grain and bamboo leaves.",
+    "step_four": "04 / CHAT APPEARANCE",
+    "step_four_body": "Under Settings → Chat UI, leave Match terminal interface off for the Chat colors shown here, or turn it on to use your terminal font in Chat.",
     "requirements": "Requires Orca 1.4.255 or later. The four fonts are optional; choose them in Appearance. Orca's layout is unchanged.",
     "integrations_title": "Claude Code, Codex and fonts",
     "claude_body": "Claude Code: to make it follow the terminal palette, turn on Match Claude Code to terminal theme under Settings → Appearance → Terminal. Orca provides this switch as a global setting.",
@@ -493,7 +514,7 @@
     "scenes": {
       "chat": [
         "对话与 TSX",
-        "左侧 DateBadge.tsx（PR #65093 细粒度着色）对照右侧原生对话 6 枚改动图标与纸纹"
+        "左侧 DateBadge.tsx 细粒度 TSX 语法着色，对照右侧原生对话 6 枚改动图标与纸纹"
       ],
       "diff": [
         "并排差异",
@@ -510,7 +531,8 @@
     },
     "install_eyebrow": "落款 · 安装",
     "install_title": "给 Orca，换张纸。",
-    "install_summary": "素宣 / 竹笺 · 松烟 / 墨竹 · 180 族纸折图标 · 四套 OFL 开源字体",
+    "install_summary_1": "素宣 / 竹笺 · 松烟 / 墨竹",
+    "install_summary_2": "180 族纸折图标 · 四套 OFL 开源字体",
     "store_install": "从 Orca 社区商店安装",
     "installs_prefix": "Orca 商店 ",
     "installs_unit": " 次安装",
@@ -521,9 +543,29 @@
     "copied_short": "已复制",
     "copy_error": "无法自动复制，请选中安装命令手动复制。",
     "step_two": "02 / 设置 → 外观",
-    "step_two_body": "浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（或纯色「素宣 / 松烟」），主题下方如果出现「使用主题配色」就点一下；图标选「Claude Paper · 纸折图标」，侧边栏外观保持「默认」。关键：在「终端 → 高级」中将背景不透明度调至 0.78（0.75–0.80），否则默认 1.0 会完全遮住纸纹与竹叶。",
-    "step_three": "03 / 对话配色",
-    "step_three_body": "在「设置 → 聊天界面」中保持「匹配终端外观」关闭，即可呈现本页对话配色；若偏好终端字体，也可开启。",
+    "step_two_items": [
+      [
+        "浅色与深色",
+        "浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（偏好净面可选「素宣 / 松烟」）"
+      ],
+      [
+        "主题配色",
+        "主题下方如出现「使用主题配色」，点一下即可"
+      ],
+      [
+        "文件图标",
+        "选「Claude Paper · 纸折图标」"
+      ],
+      [
+        "侧边栏外观",
+        "保持「默认」"
+      ]
+    ],
+    "step_three": "03 / 终端 → 高级",
+    "step_three_lead": "将「背景不透明度」设为 0.78（0.75–0.80 均可）。",
+    "step_three_body": "Orca 默认的 1.0 完全不透明，会彻底遮住纸纹与竹叶。",
+    "step_four": "04 / 对话配色",
+    "step_four_body": "在「设置 → 聊天界面」中保持「匹配终端外观」关闭，即可呈现本页对话配色；若偏好终端字体，也可开启。",
     "requirements": "需要 Orca 1.4.255 或更高版本。四套字体均为可选，在界面或终端字体设置中选择；Orca 的布局保持原样。",
     "integrations_title": "Claude Code、Codex 与字体",
     "claude_body": "Claude Code：如需跟随终端配色，可在「设置 → 外观 → 终端」中开启「Claude Code 跟随终端主题」。这个开关由 Orca 提供，属于全局设置。",

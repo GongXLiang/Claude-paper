@@ -632,11 +632,11 @@
       s
     });
     const STOPS = [
-      {box: {x: 188, y: 110, w: 392, h: 480}, s: 1.24},
-      {box: {x: 598, y: 148, w: 390, h: 244}, s: 1.32},
-      {box: {x: 602, y: 378, w: 382, h: 202}, s: 1.34},
-      {box: {x: 600, y: 550, w: 384, h: 148}, s: 1.36},
-      {box: {x: 1002, y: 120, w: 190, h: 460}, s: 1.38}
+      {box: {x: 181, y: 50, w: 407, h: 540}, s: 1.24},
+      {box: {x: 600, y: 148, w: 386, h: 222}, s: 1.32},
+      {box: {x: 602, y: 380, w: 382, h: 182}, s: 1.34},
+      {box: {x: 598, y: 66, w: 392, h: 78}, s: 1.36},
+      {box: {x: 1003, y: 93, w: 190, h: 522}, s: 1.38}
     ];
     const cam0 = {x: 0, y: 0, s: 1};
     const cams = [cam0, ...STOPS.map(st => camFor(st.box, st.s))];
@@ -751,61 +751,47 @@
   const searchInput = $('#style-search'), resultLine = $('.style-result'), emptyLine = $('.style-empty');
   styleCards.forEach((card, i) => {card.dataset.slotIdx = i;});
 
-  // Single-owner reversible scroll-scrubbed icon scatter-gather controller
-  let gridOwner = null, gridRaf = 0;
+  // Keep icon cards settled (preserving ScrollTrigger.refresh) and highlight the active sticky index tab.
+  let gridRaf = 0;
   function clearGridInline() {
     for (const el of styleCards) {el.style.removeProperty('transform'); el.style.removeProperty('opacity');}
   }
+  const indexLinks = [...styleStats.querySelectorAll('.style-index a')];
+  let activeIndexHash = '';
+  function updateStyleIndex() {
+    const nav = indexNavs.find(n => !n.hidden);
+    const gridRect = styleGrid.getBoundingClientRect();
+    let active = null;
+    if (nav && gridRect.bottom > 120) {
+      const threshold = Math.max(210, nav.getBoundingClientRect().bottom + 48);
+      const heads = [...styleGrid.querySelectorAll('.style-sec[id]:not([hidden])')];
+      for (const h of heads) {
+        if (h.getBoundingClientRect().top <= threshold) active = h;
+        else break;
+      }
+    }
+    const hash = active ? '#' + active.id : '';
+    for (const a of indexLinks) {
+      if (hash && a.hash === hash && !a.parentElement.hidden) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+    if (nav && hash && hash !== activeIndexHash && nav.scrollWidth > nav.clientWidth) {
+      const cur = nav.querySelector('a[aria-current]');
+      if (cur) {
+        const targetLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
+        nav.scrollTo({left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+      }
+    }
+    activeIndexHash = hash;
+  }
+  window.addEventListener('scroll', updateStyleIndex, {passive: true});
+  window.addEventListener('resize', updateStyleIndex, {passive: true});
+  updateStyleIndex();
   function rebuildGrid() {
     gridRaf = 0;
-    gridOwner?.revert();
-    gridOwner = null;
     clearGridInline();
-    const st = window.ScrollTrigger;
-    if (!window.gsap || !st || reducedMotion.matches || navigator.connection?.saveData) {
-      st?.refresh();
-      return;
-    }
-    const host = styleStats.querySelector('.style-grid');
-    if (!host) {st.refresh(); return;}
-    const visible = [...host.children].filter(el => el.classList.contains('style-card') && !el.hidden);
-    if (!visible.length || !host.clientWidth) {st.refresh(); return;}
-    const base = host.getBoundingClientRect();
-    // Cards settle about a third of a screen after they enter, so headings and rows read in the main reading zone.
-    const travel = Math.max(200, innerHeight * 0.34);
-    const span = base.height + travel;
-    const items = [];
-    for (let i = 0; i < visible.length; i++) {
-      const card = visible[i];
-      if (card.open) continue;
-      const r = card.getBoundingClientRect();
-      const x0 = r.left - base.left;
-      const slot = Number(card.dataset.slotIdx ?? i);
-      const a = slot * 2.39996;
-      let rawDx = Math.cos(a) * Math.min(185, 0.15 * base.width);
-      if (x0 < 24 && rawDx < 0) rawDx = Math.abs(rawDx);
-      if (base.width - x0 - r.width < 24 && rawDx > 0) rawDx = -Math.abs(rawDx);
-      const dx = Math.max(-x0, Math.min(base.width - x0 - r.width, rawDx));
-      const dy = (0.36 + 0.64 * Math.abs(Math.sin(a))) * Math.min(118, innerHeight * 0.13);
-      const rot = 12 * Math.sin(a);
-      const at = Math.max(0, Math.min(0.90, (r.top - base.top) / span));
-      items.push({target: card, at, from: {x: dx, y: dy, rotation: rot, opacity: 0.68}});
-    }
-    if (!items.length) {st.refresh(); return;}
-    gridOwner = gsap.context(() => {
-      const tl = gsap.timeline({paused: true});
-      tl.to({v: 0}, {v: 1, duration: 1, ease: 'none'}, 0);
-      const dur = Math.max(0.08, travel / span);
-      for (const item of items) {
-        tl.fromTo(item.target, item.from, {x: 0, y: 0, rotation: 0, opacity: 1, duration: dur, ease: 'power2.out'}, item.at);
-      }
-      st.create({
-        trigger: host, start: 'top 94%', end: 'bottom 42%',
-        animation: tl, scrub: true, invalidateOnRefresh: true
-      });
-    });
-    st.sort();
-    st.refresh();
+    window.ScrollTrigger?.refresh();
+    updateStyleIndex();
   }
   function scheduleGridRebuild() {
     cancelAnimationFrame(gridRaf);
@@ -914,7 +900,7 @@
   function setupLoupe(sheet) {
     const loupe = $('#loupe'), toggle = $('#loupe-toggle'), hint = $('.loupe-hint'), close = $('.loupe-close');
     const coarse = matchMedia('(hover: none), (max-width: 700px)');
-    const separator = styleCards[0].dataset.f.match(/\s+\S+\s+/)?.[0] || ' ';
+    const separator = ' · ';
     let on = false, pinned, active, target, hideTimer, announcement, raf;
     function clearActive() {
       if (!active) return;
@@ -1133,8 +1119,10 @@
       const m = clampX(W * 0.5 + s * Math.min(0.24 * W, 280));
       const u = Math.min(0.036 * W, 0.08 * H, 30);
       const c1 = clampX(m - 1.2 * s * u), c2 = clampX(m + 0.9 * s * u), c3 = clampX(m + 0.3 * s * u);
-      const d = `M ${x0.toFixed(1)},0 C ${x0.toFixed(1)},${(.24 * H).toFixed(1)} ${c1.toFixed(1)},${(.34 * H).toFixed(1)} ${m.toFixed(1)},${(.47 * H).toFixed(1)} L ${c2.toFixed(1)},${(.515 * H).toFixed(1)} C ${c3.toFixed(1)},${(.68 * H).toFixed(1)} ${x1.toFixed(1)},${(.78 * H).toFixed(1)} ${x1.toFixed(1)},${H.toFixed(1)}`;
-      const hiD = `M ${clampX(m - 3.0 * s * u).toFixed(1)},${(.39 * H).toFixed(1)} L ${clampX(m + 3.2 * s * u).toFixed(1)},${(.59 * H).toFixed(1)}`;
+      const yc = x => s === 1 ? B * (1 - x / W) : B * x / W;
+      const d = `M ${x0.toFixed(1)},0 C ${x0.toFixed(1)},${(.5 * yc(m)).toFixed(1)} ${c1.toFixed(1)},${(.78 * yc(m)).toFixed(1)} ${m.toFixed(1)},${yc(m).toFixed(1)} L ${c2.toFixed(1)},${yc(c2).toFixed(1)} C ${c3.toFixed(1)},${(.68 * H).toFixed(1)} ${x1.toFixed(1)},${(.78 * H).toFixed(1)} ${x1.toFixed(1)},${H.toFixed(1)}`;
+      const hiX0 = clampX(m - 3.0 * s * u), hiX1 = clampX(m + 3.2 * s * u);
+      const hiD = `M ${hiX0.toFixed(1)},${yc(hiX0).toFixed(1)} L ${hiX1.toFixed(1)},${yc(hiX1).toFixed(1)}`;
       st.B = B;
       st.gateSvg.setAttribute('viewBox', `0 0 ${W} ${B}`);
       st.gatePath.setAttribute('d', d);
@@ -1188,14 +1176,19 @@
 
     // 1. Focus Lens pin (refreshPriority: 10 so downstream triggers always measure after pin)
     if (focusStory && focusTl) {
+      const focusTrail = focusStory.querySelector('.gate-trail[data-trail-for="focus"]');
+      const syncFocusTrail = self => {
+        if (focusTrail) focusTrail.style.opacity = String(clamp(1 - self.progress / 0.04, 0, 1));
+      };
       gsap.matchMedia().add('(min-width: 960px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)', () => {
         focusTrigger = ScrollTrigger.create({
           trigger: '#focus-story', start: 'top 68px',
-          end: () => '+=' + Math.min(innerHeight * 3.4, 3000),
+          end: () => '+=' + Math.min(innerHeight * 2.2, 2000),
           pin: true, pinSpacing: true, anticipatePin: 1, scrub: 0.45,
-          refreshPriority: 10, animation: focusTl, invalidateOnRefresh: true
+          refreshPriority: 10, animation: focusTl, invalidateOnRefresh: true,
+          onUpdate: syncFocusTrail, onRefresh: syncFocusTrail
         });
-        return () => {focusTrigger?.kill(true); focusTrigger = null;};
+        return () => {focusTrigger?.kill(true); focusTrigger = null; focusTrail?.style.removeProperty('opacity');};
       });
     }
 

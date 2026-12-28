@@ -117,6 +117,10 @@ for lang, strings in copy.items():
     data['chat_caption'] = esc(chat_caption)
     data['crease_init_valuetext'] = esc(fmt(strings['crease_valuetext']).replace('{p}', '56').replace('{q}', '44'))
     data['scope_rows_html'] = ''.join('<tr>' + ''.join('<td>' + esc(fmt(v)) + '</td>' for v in row) + '</tr>' for row in strings['scope_rows'])
+    data['step_two_list_html'] = '<ul class="install-checklist">' + ''.join(
+        f'<li><strong>{esc(fmt(label))}</strong><span>{esc(fmt(detail))}</span></li>'
+        for label, detail in strings['step_two_items']
+    ) + '</ul>'
     data['folder_summary_html'] = ''.join(
         f'<span data-k="{key}" data-l="{data[label]}">{glyph("icons/" + key + ".svg")}{data[label]}</span>'
         for key, label in [('folder', 'folder_closed'), ('folder-open', 'folder_open')])
@@ -157,7 +161,8 @@ for lang, strings in copy.items():
     for ci, rows in enumerate(style_groups):
         rep, n = reps[ci], len(rows)
         span = ' data-span="full"' if n >= 8 else (' data-span="wide"' if n >= 4 else '')
-        fam = f"{rep['shape']} · {hues[rep['color']]}"
+        hue_name = hues[rep['color']]
+        fam = f"{cats[rep['category']]} · {hue_name}"
         pills = ''.join(
             f'<span class="style-pill" role="option" id="sp-{ci}-{mi}" aria-selected="false" title="{esc(r["label"])}" '
             f'data-k="{esc(pattern(r))}" data-t="{r["kind"][0]}" data-l="{esc(r["label"])}" data-c="{esc(cats[r["category"]])}"'
@@ -165,7 +170,7 @@ for lang, strings in copy.items():
             + f'>{glyph(r["path"])}<code>{esc(pattern(r))}</code></span>'
             for mi, r in enumerate(rows))
         cards[ci] = (
-            f'<details class="style-card" data-group-size="{n}"{span} data-f="{esc(fam)}" data-n="{n}" '
+            f'<details class="style-card" data-group-size="{n}"{span} data-f="{esc(hue_name)}" data-n="{n}" '
             f'data-purpose="{PURPOSE_OF[rep["category"]]}" data-hue="{rep["color"]}" data-op="{order["purpose", ci]}" data-oc="{order["color", ci]}">'
             f'<summary><span class="style-row" data-k="{esc(pattern(rep))}" data-l="{esc(rep["label"])}" data-c="{esc(cats[rep["category"]])}">{glyph(rep["path"])}'
             f'<span class="style-info"><code>{esc(pattern(rep))}</code><span class="style-label">{esc(rep["label"])}</span></span>'

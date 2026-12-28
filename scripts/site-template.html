@@ -113,7 +113,7 @@
      <div class="lens-world">
       <img id="focus-image" src="assets/cover-scene-light-large.png" width="2880" height="1800" fetchpriority="high" alt="{{focus_alt}}">
       <svg class="lens-reticle-svg" viewBox="0 0 1200 750" aria-hidden="true">
-       <rect class="lens-box" x="188" y="110" width="392" height="480" rx="10"/>
+       <rect class="lens-box" x="181" y="50" width="407" height="540" rx="10"/>
       </svg>
      </div>
      <div class="lens-overlay" aria-hidden="true">
@@ -122,7 +122,7 @@
         <path data-arrow="1" d="M 764 424 C 748 416, 734 406, 722 398"/>
         <path data-arrow="2" d="M 356 308 C 374 312, 390 318, 402 322"/>
         <path data-arrow="3" d="M 356 456 C 372 452, 384 446, 396 442"/>
-        <path data-arrow="4" d="M 368 410 C 376 446, 382 472, 385 492"/>
+        <path data-arrow="4" d="M 300 236 C 318 216, 346 204, 376 196"/>
         <path data-arrow="5" d="M 864 205 C 888 205, 908 212, 924 222"/>
        </svg>
        <div class="lens-note lens-note-1" data-note="1">
@@ -260,10 +260,12 @@
    <div class="plate" style="--crease:56">
     <a id="scene-link" class="plate-day" data-lightbox data-side="light" href="assets/chat-light-large.png"><img id="scene-image" src="assets/chat-light.png" srcset="assets/chat-light.png 1600w, assets/chat-light-large.png 2880w" sizes="(max-width:1023px) calc(100vw - 40px), 940px" width="1600" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt="{{chat_alt}} — {{plate_alt_suffix}}"></a>
     <a id="scene-link-night" class="plate-night" data-lightbox data-side="dark" href="assets/chat-dark-large.png" tabindex="-1" aria-hidden="true"><img id="scene-image-night" src="assets/chat-dark.png" srcset="assets/chat-dark.png 1600w, assets/chat-dark-large.png 2880w" sizes="(max-width:1023px) calc(100vw - 40px), 940px" width="1600" height="1000" loading="lazy" decoding="async" fetchpriority="low" alt=""></a>
-    <span class="plate-tag plate-tag-day" data-short="{{light_short}}" aria-hidden="true">{{light}}</span>
-    <span class="plate-tag plate-tag-night" data-short="{{dark_short}}" aria-hidden="true">{{dark}}</span>
     <div class="crease" aria-hidden="true"></div><span class="crease-tab" aria-hidden="true"><b>‹ ›</b></span>
     <input id="crease-range" class="crease-range" type="range" min="0" max="100" value="56" aria-label="{{compare_range}}" aria-valuetext="{{crease_init_valuetext}}">
+   </div>
+   <div class="plate-tags" aria-hidden="true">
+    <span class="plate-tag plate-tag-day">{{light}}</span>
+    <span class="plate-tag plate-tag-night">{{dark}}</span>
    </div>
    <figcaption class="stage-foot"><p><span class="plate-number" aria-hidden="true">01 / 04</span><span id="scene-caption">{{chat_caption}}</span></p><a class="enlarge" data-enlarge data-lightbox href="assets/chat-light-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a></figcaption>
   </figure>
@@ -281,7 +283,7 @@
   <div class="install-intro">
    <p class="eyebrow">{{install_eyebrow}}</p>
    <h2 id="install-title">{{install_title}}</h2>
-   <p>{{install_summary}}</p>
+   <p class="install-summary"><span>{{install_summary_1}}</span><span>{{install_summary_2}}</span></p>
    <a class="store-link" href="{{store_url}}">{{store_install}} ↗</a>{{stats_html}}
    <div class="palette" role="group" aria-label="{{palette_label}}">
     <span><i aria-hidden="true" style="background:#F8F7F4"></i><span class="swatch-label">{{light}}<code>#F8F7F4</code></span></span>
@@ -293,8 +295,9 @@
   <div class="install-card">
    <p class="step-label">{{step_one}}</p>
    <div class="command"><code id="install-command">orca plugin install GongXLiang/Claude-paper --json</code><button data-copy-command data-copied="{{copied}}" data-copied-short="{{copied_short}}" data-copy-error="{{copy_error}}" hidden>{{copy}}</button></div>
-   <p class="step-label">{{step_two}}</p><p>{{step_two_body}}</p>
-   <p class="step-label">{{step_three}}</p><p>{{step_three_body}}</p>
+   <p class="step-label">{{step_two}}</p>{{step_two_list_html}}
+   <p class="step-label">{{step_three}}</p><p class="step-callout"><strong>{{step_three_lead}}</strong> {{step_three_body}}</p>
+   <p class="step-label">{{step_four}}</p><p>{{step_four_body}}</p>
    <details class="integration-notes" id="integrations"><summary>{{integrations_title}}</summary><p>{{claude_body}}</p><p>{{codex_body}} <a href="https://github.com/GongXLiang/Claude-paper/tree/main/extras/codex">{{codex_link}} ↗</a></p><p>{{font_body}}</p></details>
    <small>{{requirements}}</small>
    <div class="paper-seal" aria-hidden="true"><svg viewBox="0 0 64 64" width="52" height="52"><rect x="4" y="4" width="56" height="56" rx="7" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="9" y="9" width="46" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><text x="32" y="42" text-anchor="middle" fill="currentColor" font-size="30" font-weight="700">{{seal_char}}</text></svg></div>
