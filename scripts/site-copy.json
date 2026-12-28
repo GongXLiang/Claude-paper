@@ -17,6 +17,7 @@
     "preview": "Two Lights",
     "install": "Install",
     "other_language": "中文",
+    "current_language_short": "EN",
     "switch_label": "切换为中文",
     "theme_toggle_light": "Switch to Bamboo Laid",
     "theme_toggle_dark": "Switch to Ink Bamboo",
@@ -42,7 +43,7 @@
     "gate_5_num": "Signed",
     "focus_eyebrow": "FOLD I · UP CLOSE",
     "focus_title_one": "Look closer. ",
-    "focus_title_two": "It holds up.",
+    "focus_title_two": "Every detail holds.",
     "focus_alt": "Orca workspace in Bamboo Laid paper grain: Claude Code CLI on the left, Native Chat and paper texture in the middle, Explorer on the right",
     "focus_stop_0": "Overview",
     "focus_stop_1": "Terminal",
@@ -72,12 +73,12 @@
     "focus_note_5_l1": "One honey-kraft for every folder",
     "focus_note_5_l2": "{style_family_count} icon families on a 16 px grid",
     "files_eyebrow": "FOLD II · FILE ICONS",
-    "files_title_one": "Plain folders. ",
+    "files_title_one": "Quiet folders. ",
     "files_title_two": "Distinct files.",
-    "files_intro": "{icon_count} file icons and 3 base marks, drawn on a 16 px grid. Shape tells you the kind of file; color tells you which one.",
+    "files_intro": "{icon_count} file icons and 3 base marks, drawn on a 16 px grid. Outline marks the category; color identifies the file.",
     "folder_closed": "Any folder",
     "folder_open": "Open folder",
-    "folder_limit": "Every folder is the same honey-kraft; only open and closed look different.",
+    "folder_limit": "Every folder shares the same honey-kraft tone, distinguishing only closed and open states.",
     "icon_size": "Icon size",
     "style_stats_summary": "{icon_count} file icons in {style_family_count} families, drawn with {shape_count} outlines in {color_count} colors. Browse by purpose or color, or type a file name to find its icon; open a family to see every file it covers.",
     "style_lens_label": "Arrange icon families",
@@ -191,8 +192,8 @@
     "craft_stat_fonts": "Bundled OFL fonts",
     "craft_stat_scripts": "Runtime scripts",
     "type_eyebrow": "BUNDLED FONTS · SIL OFL 1.1",
-    "type_title": "You’re reading WenKai Paper.",
-    "type_body": "WenKai Paper for prose, IBM Plex Sans for interface text, Maple Mono CN and IBM Plex Mono for code. All four use SIL OFL 1.1, and all are optional: pick them in Orca's Appearance settings.",
+    "type_title": "Set live in WenKai Paper.",
+    "type_body": "WenKai Paper for prose, IBM Plex Sans for interface text, and Maple Mono CN with IBM Plex Mono for code. All four are released under SIL OFL 1.1 and remain optional in Orca's Appearance settings.",
     "type_specimen_fonts": "WenKai Paper + IBM Plex Sans",
     "type_sample_title": "Midnight bug, fixed · 跨午夜问题已修复",
     "type_sample_prose": "formatDate now uses the local time zone, an explicit zone still wins, and three new tests cover midnight.",
@@ -200,7 +201,7 @@
     "type_sample_code": "09 Nov 2026",
     "type_link": "Font subsets, hashes & OFL notices",
     "safety_eyebrow": "DATA ONLY · NO RUNTIME",
-    "safety_title": "Colors, icons, fonts. No code.",
+    "safety_title": "Colors, icons, fonts — zero runtime code.",
     "safety_body": "The manifest declares execution: \"data\". Orca loads the themes, icons and fonts through its public plugin interfaces; the plugin never modifies Orca, runs nothing in the background and makes no network requests.",
     "example_link": "Read the English example",
     "media_record": "Media notes",
@@ -217,7 +218,7 @@
     "plate_alt_suffix": "Bamboo Laid left of the crease, Ink Bamboo right",
     "detail_image": "Detail view",
     "static_gallery": "More scenes:",
-    "load_error": "That screen didn't load. The current one stays; try again.",
+    "load_error": "Preview unavailable. The current plate remains visible; please try again.",
     "previous_preview": "Previous scene",
     "next_preview": "Next scene",
     "lightbox_label": "Enlarged theme preview",
@@ -255,29 +256,29 @@
     "copy": "Copy",
     "copied": "Install command copied.",
     "copied_short": "Copied",
-    "copy_error": "Couldn't copy. Select the command and copy it by hand.",
+    "copy_error": "Clipboard unavailable. Select and copy the command manually.",
     "step_two": "02 / SETTINGS → APPEARANCE",
     "step_two_items": [
       [
         "Light & dark",
-        "Pick Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) — or 素宣 / 松烟 for solid paper"
+        "Select Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) — or 素宣 / 松烟 for solid paper"
       ],
       [
         "Theme colors",
-        "Click Use theme colors if it appears below a theme"
+        "Click Use theme colors if shown below the theme"
       ],
       [
         "Icons",
-        "Pick Claude Paper · 纸折图标"
+        "Select Claude Paper · 纸折图标"
       ],
       [
         "Sidebar",
-        "Keep Sidebar appearance set to Default"
+        "Leave Sidebar appearance on Default"
       ]
     ],
     "step_three": "03 / TERMINAL → ADVANCED",
-    "step_three_lead": "Set Background opacity to 0.78 (0.75–0.80 works well).",
-    "step_three_body": "Orca’s default 1.0 is completely opaque and hides the paper grain and bamboo leaves.",
+    "step_three_lead": "Set Background opacity to 0.78 (recommended range: 0.75–0.80).",
+    "step_three_body": "Orca’s default 1.0 is fully opaque and conceals the paper grain and bamboo leaves.",
     "step_four": "04 / CHAT APPEARANCE",
     "step_four_body": "Under Settings → Chat UI, leave Match terminal interface off for the Chat colors shown here, or turn it on to use your terminal font in Chat.",
     "requirements": "Requires Orca 1.4.255 or later. The four fonts are optional; choose them in Appearance. Orca's layout is unchanged.",
@@ -325,9 +326,9 @@
         "Controlled by Orca and user settings"
       ]
     ],
-    "example_title": "One task, in two languages.",
+    "example_title": "One example, two languages.",
     "example_panel_demo": "RUNNABLE EXAMPLE · DATE-KIT",
-    "example_panel_media": "HOW THE SCREENSHOTS WERE MADE",
+    "example_panel_media": "SCREENSHOT PROVENANCE",
     "example_body": "The public date-kit example uses the built-in Intl.DateTimeFormat and has no dependencies. The English and Chinese guides describe the same behavior and tests.",
     "example_prompt": "Let formatDate use the local time zone by default, while keeping an explicit time-zone argument. Add tests around midnight.",
     "provenance": "Captured in a separate, public demo profile. Every screenshot is a full Orca window, and the side-by-side shot shows two real CLI panes. No private chats or account details appear.",
@@ -353,6 +354,7 @@
     "preview": "两种光",
     "install": "安装",
     "other_language": "English",
+    "current_language_short": "中文",
     "switch_label": "Switch to English",
     "theme_toggle_light": "切换到竹笺（浅色纸纹）",
     "theme_toggle_dark": "切换到墨竹（深色纸纹）",
@@ -386,7 +388,7 @@
     "focus_stop_3": "改动",
     "focus_stop_4": "纸纹",
     "focus_stop_5": "文件树",
-    "focus_cap_0": "竹笺 0.78 透明度下的真实工作区；接下来从左到右逐层放大五处细节。",
+    "focus_cap_0": "竹笺 0.78 不透明度下的真实工作区，以下从左至右逐一检视五处细节。",
     "focus_cap_1": "终端：16 色 ANSI 取自同一纸本色板，Maple Mono CN 保持中英严格 2:1 等宽对齐。",
     "focus_cap_2": "对话与字体：WenKai Paper 排印正文，墨蓝文件链接与无框陶土行内代码各自克制。",
     "focus_cap_3": "改动卡片：.ts / .tsx / .py / .json / .yaml / .md 六种图标并排，配低饱和增删统计。",
@@ -402,20 +404,20 @@
     "focus_note_3_l1": ".ts .tsx .py .json .yaml .md",
     "focus_note_3_l2": "陶土色发送按钮",
     "focus_note_4_title": "纸纹细节 · 1:1 切片",
-    "focus_note_4_l1": "960 × 960 无缝横纹与棉纤维",
-    "focus_note_4_l2": "淡金竹叶，0.78 透明度最均衡",
+    "focus_note_4_l1": "960 × 960 连续帘纹与棉纤维",
+    "focus_note_4_l2": "淡金竹叶，0.78 不透明度质感均衡",
     "focus_note_5_title": "文件树 · 纸折图标",
-    "focus_note_5_l1": "文件夹统一牛皮纸金，只分开合",
+    "focus_note_5_l1": "文件夹统一牛皮纸金，仅分开合",
     "focus_note_5_l2": "{style_family_count} 个样式族，16 px 网格绘制",
     "files_eyebrow": "第二折 · 纸折图标",
-    "files_title_one": "文件夹低调，",
-    "files_title_two": "文件好认。",
-    "files_intro": "{icon_count} 枚文件图标和 3 枚基础图标，都画在 16 px 网格上。轮廓分门类，颜色找文件。",
+    "files_title_one": "文件夹内敛，",
+    "files_title_two": "文件一目了然。",
+    "files_intro": "{icon_count} 枚文件图标与 3 枚基础图标均绘制于 16 px 网格之上：以轮廓区分门类，以色彩辨识类型。",
     "folder_closed": "任意文件夹",
     "folder_open": "展开时",
-    "folder_limit": "文件夹一律牛皮纸色，只分开合。",
+    "folder_limit": "所有文件夹统一采用牛皮纸色，仅区分收起与展开状态。",
     "icon_size": "图标尺寸",
-    "style_stats_summary": "{icon_count} 枚文件图标分为 {style_family_count} 个样式组，用到 {shape_count} 种轮廓、{color_count} 种颜色。可按用途或颜色浏览，也可输入文件名查找它的图标；展开任一组，可查看它覆盖的全部文件。",
+    "style_stats_summary": "{icon_count} 枚文件图标归为 {style_family_count} 个样式族，由 {shape_count} 种轮廓与 {color_count} 种色彩组合而成。可按用途或色彩浏览，亦可通过文件名检索对应图标；展开任一分组即可查看所涵盖的全部文件。",
     "style_lens_label": "浏览方式",
     "style_lens_purpose": "按用途",
     "style_lens_color": "按颜色",
@@ -497,8 +499,8 @@
     },
     "craft_eyebrow": "第三折 · 工艺",
     "craft_title_one": "四道工艺，",
-    "craft_title_two": "叠成一套主题。",
-    "craft_body": "颜色、语法、图标、字体四道工艺彼此配合：79 个色彩令牌、{syntax_rule_count} 条语法配色、{mapping_count} 条图标映射、四套开源字体。",
+    "craft_title_two": "合为一套主题。",
+    "craft_body": "色彩、语法、图标与字体四层协同构成完整纯数据包：包含 79 个色彩令牌、{syntax_rule_count} 条语法规则、{mapping_count} 条图标映射与四套开源字体。",
     "craft_layers_label": "四道纯数据工艺",
     "craft_layers": [
       {
@@ -527,8 +529,8 @@
     "craft_stat_fonts": "内置开源字体",
     "craft_stat_scripts": "运行时脚本",
     "type_eyebrow": "内置中英文字体 · SIL OFL 1.1",
-    "type_title": "你正在读的就是 WenKai Paper。",
-    "type_body": "正文用 WenKai Paper，界面英文用 IBM Plex Sans，代码用 Maple Mono CN 与 IBM Plex Mono。四套字体均采用 SIL OFL 1.1，都是可选项，在 Orca「外观」设置中选用。",
+    "type_title": "本页正文即以 WenKai Paper 排印。",
+    "type_body": "正文采用 WenKai Paper，界面西文采用 IBM Plex Sans，代码采用 Maple Mono CN 与 IBM Plex Mono。四套字体均遵循 SIL OFL 1.1 协议，均为可选项，可在 Orca「外观」设置中按需启用。",
     "type_specimen_fonts": "WenKai Paper",
     "type_sample_title": "跨午夜问题已修复 · Midnight bug, fixed",
     "type_sample_prose": "formatDate 现在默认使用本地时区，显式传入的时区仍然优先；新增 3 个跨午夜测试。",
@@ -536,7 +538,7 @@
     "type_sample_code": "09 Nov 2026",
     "type_link": "查看字体子集、校验与许可",
     "safety_eyebrow": "纯数据 · 不运行代码",
-    "safety_title": "颜色、图标、字体，不含一行代码。",
+    "safety_title": "仅含色彩、图标与字体，零运行代码。",
     "safety_body": "清单声明 execution: \"data\"。Orca 通过公开的插件接口读取主题、图标和字体；插件不修改 Orca，不在后台运行，也不发起网络请求。",
     "example_link": "阅读中文示例",
     "media_record": "素材记录",
@@ -580,7 +582,7 @@
       ]
     },
     "install_eyebrow": "落款 · 安装",
-    "install_title": "给 Orca，换张纸。",
+    "install_title": "为 Orca 铺开新纸。",
     "install_summary_1": "素宣 / 竹笺 · 松烟 / 墨竹",
     "install_summary_2": "180 族纸折图标 · 四套 OFL 开源字体",
     "store_install": "从 Orca 社区商店安装",
@@ -596,15 +598,15 @@
     "step_two_items": [
       [
         "浅色与深色",
-        "浅色选「Claude Paper · 竹笺」，深色选「Claude Paper · 墨竹」（偏好净面可选「素宣 / 松烟」）"
+        "浅色选用「Claude Paper · 竹笺」，深色选用「Claude Paper · 墨竹」（偏好素面可选用「素宣 / 松烟」）"
       ],
       [
         "主题配色",
-        "主题下方如出现「使用主题配色」，点一下即可"
+        "若主题下方显示「使用主题配色」，点击启用即可"
       ],
       [
         "文件图标",
-        "选「Claude Paper · 纸折图标」"
+        "选用「Claude Paper · 纸折图标」"
       ],
       [
         "侧边栏外观",
@@ -612,8 +614,8 @@
       ]
     ],
     "step_three": "03 / 终端 → 高级",
-    "step_three_lead": "将「背景不透明度」设为 0.78（0.75–0.80 均可）。",
-    "step_three_body": "Orca 默认的 1.0 完全不透明，会彻底遮住纸纹与竹叶。",
+    "step_three_lead": "将「背景不透明度」设为 0.78（推荐 0.75–0.80）。",
+    "step_three_body": "Orca 默认值 1.0 为完全不透明，会遮蔽纸纹与竹叶纹理。",
     "step_four": "04 / 对话配色",
     "step_four_body": "在「设置 → 聊天界面」中保持「匹配终端外观」关闭，即可呈现本页对话配色；若偏好终端字体，也可开启。",
     "requirements": "需要 Orca 1.4.255 或更高版本。四套字体均为可选，在界面或终端字体设置中选择；Orca 的布局保持原样。",
@@ -661,9 +663,9 @@
         "由 Orca 及用户设置决定"
       ]
     ],
-    "example_title": "同一个任务，中英两种表达。",
+    "example_title": "同一示例，中英对照。",
     "example_panel_demo": "公开示例 · DATE-KIT",
-    "example_panel_media": "截图如何拍摄",
+    "example_panel_media": "截图与素材说明",
     "example_body": "公开 date-kit 示例使用原生 Intl.DateTimeFormat，无需额外依赖。中英文指南说明相同行为与测试。",
     "example_prompt": "让 formatDate 默认使用本地时区，同时保留显式时区参数，并补充跨午夜的测试。",
     "provenance": "在独立的公开演示配置中截取。每张都是完整的 Orca 窗口；分屏场景是同一工作区里并排运行的两个真实 CLI。画面中没有私人对话或账户信息。",

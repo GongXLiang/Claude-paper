@@ -24,9 +24,10 @@
   const aliases = {terminal:'agents',cli:'agents',icons:'files',editor:'chat'};
   if (aliases[params.get('scene')]) params.set('scene', aliases[params.get('scene')]);
   let chosen = root.dataset.preference || null;
+  let heroLogicalTheme = root.dataset.theme;
   let sceneChosen = params.has('scene');
   let rendered = tabs[0], wanted = rendered, sequence = 0, activeSweep;
-  let statusTimer, focusImgSeq = 0, sweepTimer = 0;
+  let statusTimer, focusImgSeq = 0, sweepAnim = null, sweepBeam = null;
   const duration = ms => reducedMotion.matches ? 0 : ms;
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
   const frame = () => new Promise(requestAnimationFrame);
@@ -55,13 +56,18 @@
 
   function triggerLightSweep(mode) {
     if (!lightSweep || reducedMotion.matches) return;
-    clearTimeout(sweepTimer);
-    lightSweep.classList.remove('is-sweeping-dark', 'is-sweeping-light');
-    void lightSweep.offsetWidth;
-    lightSweep.classList.add(mode === 'dark' ? 'is-sweeping-dark' : 'is-sweeping-light');
-    sweepTimer = setTimeout(() => {
-      lightSweep.classList.remove('is-sweeping-dark', 'is-sweeping-light');
-    }, 660);
+    sweepAnim?.cancel();
+    if (!sweepBeam) {
+      sweepBeam = document.createElement('span');
+      sweepBeam.className = 'light-sweep-beam';
+      lightSweep.append(sweepBeam);
+    }
+    const fromX = mode === 'dark' ? '-45%' : '45%';
+    const toX = mode === 'dark' ? '45%' : '-45%';
+    sweepAnim = sweepBeam.animate(
+      [{opacity: 0.9, transform: `translateX(${fromX})`}, {opacity: 0, transform: `translateX(${toX})`}],
+      {duration: 620, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'none'}
+    );
   }
 
   const narrow = matchMedia('(max-width: 700px)');
@@ -99,8 +105,17 @@
 
   const heroSheetsWrap = $('.hero-sheets');
   const heroSheetButtons = [...document.querySelectorAll('[data-hero-sheet]')];
-  let heroDrag = null, heroSwapTimer = 0, heroSwapSeq = 0, suppressHeroClick = false;
+  let heroDrag = null, heroSwapSeq = 0, suppressHeroClick = false, heroAnims = [];
   const heroRubberBand = (delta, limit) => limit * Math.tanh(delta / limit);
+  const clearHeroAnims = () => {
+    for (const anim of heroAnims) anim.cancel();
+    heroAnims = [];
+    for (const b of heroSheetButtons) {
+      b.removeAttribute('data-swapping');
+      b.style.removeProperty('transform');
+      b.style.removeProperty('opacity');
+    }
+  };
   function cancelHeroDrag() {
     if (!heroDrag) return;
     const {card, pointerId, back} = heroDrag;
@@ -110,36 +125,82 @@
     if (back) back.style.removeProperty('transform');
     if (card.hasPointerCapture?.(pointerId)) card.releasePointerCapture(pointerId);
   }
-  function swapHero(dx = 0, dy = 0, restoreFocus = false) {
-    cancelHeroDrag();
-    clearTimeout(heroSwapTimer);
-    const seq = ++heroSwapSeq;
-    const currentMode = root.dataset.theme;
-    const nextMode = opposite();
-    const outCard = heroSheetButtons.find(b => b.dataset.heroSheet === currentMode);
-    const inCard = heroSheetButtons.find(b => b.dataset.heroSheet === nextMode);
-    heroSheetButtons.forEach(b => {b.removeAttribute('data-swapping'); b.style.removeProperty('transform');});
-    if (outCard && !reducedMotion.matches) {
-      const mag = Math.hypot(dx, dy);
-      const ax = mag > 8 ? (dx / mag) * 76 : 68;
-      const ay = mag > 8 ? (dy / mag) * 44 : -26;
-      const rot = ax >= 0 ? 5.5 : -5.5;
-      outCard.setAttribute('data-swapping', '');
-      outCard.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 24px) rotate(${rot}deg) scale(.99)`;
-      chooseTheme(nextMode);
-      heroSwapTimer = setTimeout(() => {
-        if (seq !== heroSwapSeq) return;
-        outCard.removeAttribute('data-swapping');
-        outCard.style.removeProperty('transform');
-      }, 150);
+  function commitHeroTheme(nextMode) {
+    chosen = nextMode;
+    try {localStorage.setItem('claude-paper:theme', chosen);} catch {}
+    const update = () => {
+      applyTheme(nextMode, {skipSweep: true, fromHero: true});
+      syncUrl();
+    };
+    if (typeof document.startViewTransition === 'function' && !reducedMotion.matches) {
+      root.classList.add('vt-theme');
+      const vt = document.startViewTransition(update);
+      vt.finished.catch(() => {}).finally(() => root.classList.remove('vt-theme'));
     } else {
-      chooseTheme(nextMode);
+      update();
     }
-    if (restoreFocus && inCard) inCard.focus({preventScroll: true});
+  }
+  function swapHero(dx = 0, dy = 0, restoreFocus = false) {
+    const seq = ++heroSwapSeq;
+    const outCard = heroSheetButtons.find(b => b.dataset.heroSheet === heroLogicalTheme);
+    const nextMode = heroLogicalTheme === 'dark' ? 'light' : 'dark';
+    const inCard = heroSheetButtons.find(b => b.dataset.heroSheet === nextMode);
+    const outStart = outCard ? getComputedStyle(outCard).transform : 'none';
+    const inStart = inCard ? getComputedStyle(inCard).transform : 'none';
+    cancelHeroDrag();
+    clearHeroAnims();
+    heroLogicalTheme = nextMode;
+    if (!outCard || !inCard || reducedMotion.matches || typeof outCard.animate !== 'function') {
+      chooseTheme(nextMode);
+      if (restoreFocus && inCard) inCard.focus({preventScroll: true});
+      return;
+    }
+    const cs = getComputedStyle(heroSheetsWrap);
+    const frontSlot = cs.getPropertyValue('--front-slot').trim();
+    const backSlot = cs.getPropertyValue('--back-slot').trim();
+    const mag = Math.hypot(dx, dy);
+    const ax = mag > 8 ? (dx / mag) * 86 : 82;
+    const ay = mag > 8 ? (dy / mag) * 48 : -24;
+    const rot = ax >= 0 ? 5.2 : -5.2;
+    const apex = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 28px) rotate(${rot}deg) scale(.985)`;
+    outCard.setAttribute('data-front', '');
+    outCard.setAttribute('data-swapping', '');
+    inCard.removeAttribute('data-front');
+    if (restoreFocus) inCard.focus({preventScroll: true});
+    const phase1 = outCard.animate(
+      [{transform: outStart}, {transform: apex}],
+      {duration: 145, easing: 'cubic-bezier(.22,.68,.3,1)', fill: 'forwards'}
+    );
+    const inGlide = inCard.animate(
+      [{transform: inStart, opacity: 0.95}, {transform: frontSlot, opacity: 1}],
+      {duration: 320, easing: 'cubic-bezier(.22,.84,.28,1)', fill: 'forwards'}
+    );
+    heroAnims = [phase1, inGlide];
+    phase1.onfinish = () => {
+      if (seq !== heroSwapSeq) return;
+      outCard.removeAttribute('data-swapping');
+      outCard.removeAttribute('data-front');
+      inCard.setAttribute('data-front', '');
+      const phase2 = outCard.animate(
+        [{transform: apex, opacity: 1}, {transform: backSlot, opacity: 0.95}],
+        {duration: 175, easing: 'cubic-bezier(.22,.84,.32,1)', fill: 'forwards'}
+      );
+      heroAnims = [inGlide, phase2];
+      phase2.onfinish = () => {
+        if (seq !== heroSwapSeq) return;
+        clearHeroAnims();
+        commitHeroTheme(nextMode);
+      };
+    };
   }
 
-  function applyTheme(mode, {initial = false} = {}) {
-    if (mode !== root.dataset.theme) triggerLightSweep(mode);
+  function applyTheme(mode, {initial = false, skipSweep = false, fromHero = false} = {}) {
+    if (!fromHero) {
+      ++heroSwapSeq;
+      clearHeroAnims();
+    }
+    heroLogicalTheme = mode;
+    if (!skipSweep && mode !== root.dataset.theme) triggerLightSweep(mode);
     root.dataset.theme = panel.dataset.mode = mode;
     $('meta[name="theme-color"]').content = mode === 'light' ? '#F8F7F4' : '#1B1A18';
     navThemeToggle.setAttribute('aria-label', mode === 'dark' ? navThemeToggle.dataset.labelLight : navThemeToggle.dataset.labelDark);
@@ -528,8 +589,10 @@
   for (const type of ['pointerenter','focus','touchstart']) {
     languageLink.addEventListener(type, prefetchLanguage, {once:true, passive:true});
   }
+  let hopping = false;
   languageLink.addEventListener('click', event => {
     if (event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (hopping) {event.preventDefault(); return;}
     const url = new URL(languageHref({withHash:false}));
     const to = url.pathname.split('/').pop() || 'index.html';
     const ui = {
@@ -542,7 +605,11 @@
       sessionStorage.setItem(HOP_KEY, JSON.stringify({v:1, to, at:Date.now(), vh:innerHeight, ui, ...captureHop()}));
     } catch {}
     event.preventDefault();
-    location.assign(url);
+    if (reducedMotion.matches) {location.assign(url); return;}
+    hopping = true;
+    root.dataset.hopOut = '';
+    languageLink.classList.add('is-switching');
+    setTimeout(() => location.assign(url), 150);
   }, {capture:true});
 
   async function restoreHop() {
@@ -579,6 +646,10 @@
       // A blocked or malformed storage entry must never trap the page under the veil.
     } finally {
       delete root.dataset.hop;
+      if (!reducedMotion.matches) {
+        languageLink.classList.add('is-landed');
+        setTimeout(() => languageLink.classList.remove('is-landed'), 340);
+      }
       history.scrollRestoration = 'auto';
       // ScrollTrigger also caches the head script's manual setting for future refreshes.
       window.ScrollTrigger?.clearScrollMemory('auto');
@@ -595,12 +666,37 @@
   applyTheme(root.dataset.theme, {initial:true});
   go(tabs.find(tab => tab.dataset.scene === params.get('scene')) || tabs[0], {initial:true});
   languageLink.href = languageHref({withHash:true});
-  // Navigation scrolled state, active chapter underline, and mobile frosted drawer
-  let navInk = null;
+  // Navigation scrolled state, bouncy paper pill indicator, and mobile frosted drawer
+  let navInk = null, activeNavLink = null, hoveredNavLink = null, navPressTimer = 0;
+  const drawerLinks = navDrawer ? [...navDrawer.querySelectorAll('a[href^="#"]')] : [];
+  const positionNavPill = (target, {hover = false} = {}) => {
+    if (!navLinksWrap || !navInk) return;
+    navLinksWrap.classList.toggle('is-hovering', Boolean(hover && target && target !== activeNavLink));
+    if (target) {
+      navLinksWrap.style.setProperty('--nx', target.offsetLeft + 'px');
+      navLinksWrap.style.setProperty('--nw', String(target.offsetWidth));
+      navLinksWrap.style.setProperty('--na', '1');
+    } else {
+      navLinksWrap.style.setProperty('--na', '0');
+    }
+  };
   if (navLinksWrap && navLinks.length) {
     navInk = document.createElement('span');
     navInk.className = 'nav-ink'; navInk.ariaHidden = 'true';
     navLinksWrap.append(navInk);
+    for (const a of navLinks) {
+      a.addEventListener('pointerenter', () => {hoveredNavLink = a; positionNavPill(a, {hover: true});});
+      a.addEventListener('focus', () => {hoveredNavLink = a; positionNavPill(a, {hover: true});});
+      a.addEventListener('click', () => {
+        clearTimeout(navPressTimer);
+        navLinksWrap.classList.add('is-pressed');
+        navPressTimer = setTimeout(() => navLinksWrap.classList.remove('is-pressed'), 140);
+      });
+    }
+    navLinksWrap.addEventListener('pointerleave', () => {hoveredNavLink = null; positionNavPill(activeNavLink, {hover: false});});
+    navLinksWrap.addEventListener('focusout', e => {
+      if (!navLinksWrap.contains(e.relatedTarget)) {hoveredNavLink = null; positionNavPill(activeNavLink, {hover: false});}
+    });
   }
   const closeDrawer = (restoreFocus = false) => {
     if (!navDrawer || navDrawer.hidden) return;
@@ -623,26 +719,30 @@
       if (!navDrawer.hidden && !navHeader.contains(e.target)) closeDrawer(false);
     });
   }
-  const navSections = navLinks.map(a => ({link: a, section: document.getElementById(a.getAttribute('href').slice(1))})).filter(x => x.section);
+  const navSections = navLinks.map(a => ({link: a, href: a.getAttribute('href'), section: document.getElementById(a.getAttribute('href').slice(1))})).filter(x => x.section);
   const updateNavState = () => {
     if (navHeader) navHeader.classList.toggle('scrolled', scrollY > 24);
     if (innerWidth > 920) closeDrawer(false);
     if (!navLinksWrap || !navInk || !navSections.length) return;
     const probeY = scrollY + innerHeight * 0.32;
-    let activeLink = null;
+    let nextActive = null, nextHref = '';
     for (const item of navSections) {
       const rect = item.section.getBoundingClientRect();
       const top = rect.top + scrollY, bottom = top + item.section.offsetHeight;
-      if (probeY >= top - 40 && probeY < bottom + 80) {activeLink = item.link; break;}
+      if (probeY >= top - 40 && probeY < bottom + 80) {nextActive = item.link; nextHref = item.href; break;}
     }
-    navLinks.forEach(a => a.classList.toggle('is-active', a === activeLink));
-    if (activeLink) {
-      navLinksWrap.style.setProperty('--nx', activeLink.offsetLeft + 'px');
-      navLinksWrap.style.setProperty('--nw', activeLink.offsetWidth);
-      navLinksWrap.style.setProperty('--na', '1');
-    } else {
-      navLinksWrap.style.setProperty('--na', '0');
-    }
+    activeNavLink = nextActive;
+    navLinks.forEach(a => {
+      const active = a === activeNavLink;
+      a.classList.toggle('is-active', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    drawerLinks.forEach(a => {
+      if (nextHref && a.getAttribute('href') === nextHref) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    positionNavPill(hoveredNavLink || activeNavLink, {hover: Boolean(hoveredNavLink)});
   };
   window.addEventListener('scroll', updateNavState, {passive: true});
   updateNavState();
@@ -1496,12 +1596,12 @@
       // Subtle reversible bamboo-sprig wind sway on scroll
       const sprigs = [...document.querySelectorAll('.bamboo-sprig')];
       sprigs.forEach((sprig, idx) => {
-        const sign = sprig.closest('[data-dir="-1"]') ? -1 : 1;
-        const trig = sprig.closest('.fold-gate, .hero') || sprig;
+        const sign = sprig.dataset.side === 'left' ? -1 : 1;
+        const trig = sprig.closest('.fold-gate, .hero, section') || sprig;
         items.push(gsap.fromTo(sprig,
-          {rotation: -2.2 * sign, y: 10},
-          {rotation: 2.2 * sign, y: -12 + (idx % 2) * 4, ease: 'none',
-            scrollTrigger: {trigger: trig, start: 'top 92%', end: 'bottom 12%', scrub: true, invalidateOnRefresh: true}
+          {rotation: -2.0 * sign, y: 10},
+          {rotation: 2.0 * sign, y: -12 + (idx % 2) * 4, ease: 'none',
+            scrollTrigger: {trigger: trig, start: 'top 94%', end: 'bottom 10%', scrub: true, invalidateOnRefresh: true}
           }
         ));
       });
@@ -1519,11 +1619,15 @@
     scheduleGridRebuild();
   }
 
-  // Add-on #8 · Interactive pale-gold bamboo sprigs (pointer parallax + click rustle + drifting leaf motes)
+  // Authentic pale-gold bamboo sprigs (cursor-proximity dodge + ambient/click lanceolate motes)
   const bambooSprigs = [...document.querySelectorAll('.bamboo-sprig')];
   if (bambooSprigs.length) {
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-    let moteLayer = null, parallaxRaf = 0, lastPx = 0, lastPy = 0;
+    const DODGE_RADIUS = 215;
+    const dodgeState = bambooSprigs.map(el => ({
+      el, dodge: el.querySelector('.bamboo-dodge'), tx: 0, ty: 0, tr: 0, cx: 0, cy: 0, cr: 0
+    })).filter(item => item.dodge);
+    let moteLayer = null, dodgeRaf = 0, pointerActive = false, mouseX = -9999, mouseY = -9999, ambientTimer = 0;
     const ensureMoteLayer = () => {
       if (!moteLayer) {
         moteLayer = document.createElement('div');
@@ -1533,42 +1637,101 @@
       }
       return moteLayer;
     };
-    const spawnLeafMotes = (cx, cy) => {
+    const spawnLeafMotes = (cx, cy, {ambient = false} = {}) => {
       if (reducedMotion.matches) return;
       const host = ensureMoteLayer();
-      const count = 2 + Math.floor(Math.random() * 2);
+      const count = ambient ? 1 : (2 + Math.floor(Math.random() * 2));
       while (host.childElementCount + count > 12 && host.firstElementChild) host.firstElementChild.remove();
       for (let i = 0; i < count; i++) {
         const mote = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        mote.setAttribute('viewBox', '0 0 24 12');
+        mote.setAttribute('viewBox', '0 0 36 10');
         mote.setAttribute('class', 'bamboo-mote');
         mote.setAttribute('aria-hidden', 'true');
         const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        leaf.setAttribute('d', 'M1 6 Q10 1 23 6 Q11 11 1 6 Z');
+        leaf.setAttribute('d', 'M 1 5.2 C 8.5 1.3, 19.5 1.8, 35 5.4 C 19.5 8.1, 8.5 8.4, 1 5.2 Z');
         leaf.setAttribute('fill', 'currentColor');
-        mote.append(leaf);
-        const dir = i % 2 === 0 ? -1 : 1;
-        const dx = dir * (22 + Math.random() * 22);
-        const dy = 88 + Math.random() * 56;
-        const r0 = -18 + Math.random() * 36;
-        const r1 = r0 + dir * (22 + Math.random() * 18);
-        const r2 = r1 + dir * (26 + Math.random() * 24);
-        const dur = 2.1 + Math.random() * 0.7;
-        mote.style.left = (cx - 9 + (Math.random() - 0.5) * 28).toFixed(1) + 'px';
-        mote.style.top = (cy - 5 + (Math.random() - 0.5) * 18).toFixed(1) + 'px';
+        const vein = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        vein.setAttribute('d', 'M 3 5.2 Q 16 4.6, 30 5.3');
+        vein.setAttribute('class', 'bamboo-vein');
+        mote.append(leaf, vein);
+        const dir = ambient ? (Math.random() > 0.5 ? 1 : -1) : (i % 2 === 0 ? -1 : 1);
+        const dx = dir * (ambient ? (28 + Math.random() * 34) : (24 + Math.random() * 26));
+        const dy = ambient ? (150 + Math.random() * 110) : (96 + Math.random() * 62);
+        const sway = dir * (ambient ? (14 + Math.random() * 12) : (8 + Math.random() * 10));
+        const r0 = -22 + Math.random() * 44;
+        const r1 = r0 + dir * (20 + Math.random() * 18);
+        const r2 = r1 + dir * (22 + Math.random() * 22);
+        const dur = ambient ? (5.0 + Math.random() * 1.8) : (2.4 + Math.random() * 1.0);
+        const op = ambient ? (0.26 + Math.random() * 0.08) : (0.36 + Math.random() * 0.10);
+        mote.style.left = (cx - 14 + (Math.random() - 0.5) * 32).toFixed(1) + 'px';
+        mote.style.top = (cy - 4 + (Math.random() - 0.5) * 18).toFixed(1) + 'px';
         mote.style.setProperty('--dx', dx.toFixed(1) + 'px');
         mote.style.setProperty('--dy', dy.toFixed(1) + 'px');
+        mote.style.setProperty('--sway', sway.toFixed(1) + 'px');
         mote.style.setProperty('--r0', r0.toFixed(1) + 'deg');
         mote.style.setProperty('--r1', r1.toFixed(1) + 'deg');
         mote.style.setProperty('--r2', r2.toFixed(1) + 'deg');
         mote.style.setProperty('--dur', dur.toFixed(2) + 's');
-        mote.style.setProperty('--mote-op', (0.36 + Math.random() * 0.12).toFixed(2));
+        mote.style.setProperty('--mote-op', op.toFixed(2));
         const cleanup = () => mote.remove();
         mote.addEventListener('animationend', cleanup, {once: true});
-        setTimeout(cleanup, Math.ceil(dur * 1000) + 120);
+        setTimeout(cleanup, Math.ceil(dur * 1000) + 140);
         host.append(mote);
       }
     };
+    const tickDodge = () => {
+      dodgeRaf = 0;
+      if (reducedMotion.matches || !finePointer.matches) return;
+      const rects = dodgeState.map(item => item.el.getBoundingClientRect());
+      let moving = false;
+      for (let i = 0; i < dodgeState.length; i++) {
+        const item = dodgeState[i], r = rects[i];
+        if (pointerActive && r.width > 0 && r.bottom > -DODGE_RADIUS && r.top < innerHeight + DODGE_RADIUS) {
+          const sx = r.left + r.width * 0.5, sy = r.top + r.height * 0.5;
+          const dx = sx - mouseX, dy = sy - mouseY;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < DODGE_RADIUS) {
+            const f = Math.pow(1 - dist / DODGE_RADIUS, 1.6);
+            const ux = dx / dist, uy = dy / dist;
+            item.tx = ux * 16 * f;
+            item.ty = uy * 13 * f;
+            item.tr = clamp(ux * 4.5 * f, -4.5, 4.5);
+          } else {item.tx = 0; item.ty = 0; item.tr = 0;}
+        } else {item.tx = 0; item.ty = 0; item.tr = 0;}
+        item.cx += (item.tx - item.cx) * 0.14;
+        item.cy += (item.ty - item.cy) * 0.14;
+        item.cr += (item.tr - item.cr) * 0.14;
+        const settled = Math.abs(item.cx) < 0.04 && Math.abs(item.cy) < 0.04 && Math.abs(item.cr) < 0.02 &&
+          item.tx === 0 && item.ty === 0 && item.tr === 0;
+        if (settled) {
+          item.cx = item.cy = item.cr = 0;
+          item.dodge.style.removeProperty('transform');
+        } else {
+          item.dodge.style.transform = `translate3d(${item.cx.toFixed(2)}px,${item.cy.toFixed(2)}px,0) rotate(${item.cr.toFixed(2)}deg)`;
+          if (Math.abs(item.tx - item.cx) > 0.04 || Math.abs(item.ty - item.cy) > 0.04 || Math.abs(item.tr - item.cr) > 0.02) moving = true;
+        }
+      }
+      if (moving) dodgeRaf = requestAnimationFrame(tickDodge);
+    };
+    const kickDodge = () => {if (!dodgeRaf && !reducedMotion.matches && finePointer.matches) dodgeRaf = requestAnimationFrame(tickDodge);};
+    const resetDodge = () => {
+      pointerActive = false;
+      cancelAnimationFrame(dodgeRaf); dodgeRaf = 0;
+      for (const item of dodgeState) {
+        item.tx = item.ty = item.tr = item.cx = item.cy = item.cr = 0;
+        item.dodge.style.removeProperty('transform');
+      }
+    };
+    window.addEventListener('pointermove', event => {
+      if (!finePointer.matches || reducedMotion.matches) return;
+      pointerActive = true;
+      mouseX = event.clientX;
+      mouseY = event.clientY;
+      kickDodge();
+    }, {passive: true});
+    document.documentElement.addEventListener('pointerleave', () => {pointerActive = false; kickDodge();});
+    window.addEventListener('blur', () => {pointerActive = false; kickDodge();});
+
     const rustleTimers = new WeakMap();
     bambooSprigs.forEach(sprig => {
       sprig.addEventListener('click', event => {
@@ -1576,37 +1739,38 @@
         const prev = rustleTimers.get(sprig);
         if (prev) clearTimeout(prev);
         sprig.classList.remove('is-rustling');
-        void sprig.offsetWidth;
-        sprig.classList.add('is-rustling');
-        rustleTimers.set(sprig, setTimeout(() => sprig.classList.remove('is-rustling'), 720));
+        sprig.getAnimations?.().forEach(() => {});
+        requestAnimationFrame(() => {
+          sprig.classList.add('is-rustling');
+          rustleTimers.set(sprig, setTimeout(() => sprig.classList.remove('is-rustling'), 720));
+        });
         const rect = sprig.getBoundingClientRect();
         const cx = event.clientX || (rect.left + rect.width * 0.5);
         const cy = event.clientY || (rect.top + rect.height * 0.45);
         spawnLeafMotes(cx, cy);
       });
     });
-    const resetParallax = () => {
-      for (const s of bambooSprigs) {s.style.removeProperty('--px'); s.style.removeProperty('--py');}
+
+    const startAmbientMotes = () => {
+      clearInterval(ambientTimer);
+      if (reducedMotion.matches || navigator.connection?.saveData) return;
+      ambientTimer = setInterval(() => {
+        if (document.hidden || reducedMotion.matches) return;
+        const visible = bambooSprigs.map(el => el.getBoundingClientRect()).filter(r => r.width > 0 && r.bottom > 40 && r.top < innerHeight - 40);
+        if (!visible.length) return;
+        const pick = visible[Math.floor(Math.random() * visible.length)];
+        spawnLeafMotes(pick.left + pick.width * (0.35 + Math.random() * 0.3), pick.top + pick.height * (0.28 + Math.random() * 0.34), {ambient: true});
+      }, 7800);
     };
-    window.addEventListener('pointermove', event => {
-      if (!finePointer.matches || reducedMotion.matches) return;
-      lastPx = event.clientX / Math.max(1, innerWidth) - 0.5;
-      lastPy = event.clientY / Math.max(1, innerHeight) - 0.5;
-      if (parallaxRaf) return;
-      parallaxRaf = requestAnimationFrame(() => {
-        parallaxRaf = 0;
-        for (let i = 0; i < bambooSprigs.length; i++) {
-          const sign = bambooSprigs[i].closest('[data-dir="-1"]') ? -1 : 1;
-          bambooSprigs[i].style.setProperty('--px', (lastPx * 10 * sign).toFixed(2) + 'px');
-          bambooSprigs[i].style.setProperty('--py', (lastPy * 8).toFixed(2) + 'px');
-        }
-      });
-    }, {passive: true});
+    startAmbientMotes();
     reducedMotion.addEventListener('change', event => {
       if (event.matches) {
-        resetParallax();
+        clearInterval(ambientTimer);
+        resetDodge();
         for (const s of bambooSprigs) s.classList.remove('is-rustling');
         moteLayer?.replaceChildren();
+      } else {
+        startAmbientMotes();
       }
     });
   }
@@ -1636,7 +1800,22 @@
   };
   document.fonts?.ready?.then(onFontsSettled).catch(() => {});
   document.fonts?.addEventListener?.('loadingdone', onFontsSettled);
-  window.addEventListener('pageshow', event => {if (event.persisted) scheduleGridRebuild();});
+  window.addEventListener('pageshow', event => {
+    delete root.dataset.hopOut;
+    languageLink.classList.remove('is-switching', 'is-landed');
+    hopping = false;
+    if (event.persisted) scheduleGridRebuild();
+  });
+  const warmPaperTextures = () => {
+    if (navigator.connection?.saveData) return;
+    for (const src of ['assets/site-paper-light.png', 'assets/site-paper-dark.png']) {
+      const img = new Image();
+      img.src = src;
+      img.decode?.().catch(() => {});
+    }
+  };
+  if (document.readyState === 'complete') warmPaperTextures();
+  else window.addEventListener('load', warmPaperTextures, {once: true});
 
   // Honest GitHub Stars refresh (session-cached; keeps offline build-time snapshot)
   const starBadge = document.querySelector('[data-gh-stars]');

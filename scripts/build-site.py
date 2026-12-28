@@ -1,6 +1,6 @@
 """Build the bilingual static pages from shared copy, template and icon catalogue."""
 from datetime import datetime
-import hashlib, html, json, re, unicodedata
+import hashlib, html, json, math, re, unicodedata
 from pathlib import Path
 import os
 
@@ -70,6 +70,175 @@ def fmt(value): return value.format_map(Keep(counts))
 def inline_svg(path):
     raw=(SITE_ROOT/path).read_text(encoding='utf-8').strip()
     return re.sub(r'^<svg\b[^>]*?>',lambda m:m.group(0).replace(' xmlns="http://www.w3.org/2000/svg"',''),raw,count=1)
+def _bamboo_blade(nx, ny, deg, length, half_w, arch, opacity):
+    rad = math.radians(deg)
+    ux, uy = math.cos(rad), math.sin(rad)
+    # Normal oriented gently downward for natural gravitational arch.
+    px, py = -uy, ux
+    if py < 0:
+        px, py = -px, -py
+    def pt(t, across, droop_k=1.0):
+        droop = arch * (t ** 1.7) * droop_k
+        return (nx + ux * length * t + px * (across + droop),
+                ny + uy * length * t + py * (across + droop))
+    tx, ty = pt(1.0, 0.0)
+    u1, u2 = pt(0.24, half_w, 0.35), pt(0.58, half_w * 0.52, 0.85)
+    l1, l2 = pt(0.56, -half_w * 0.44, 0.85), pt(0.25, -half_w * 0.96, 0.35)
+    v0, vm, v1 = pt(0.06, 0.0, 0.1), pt(0.46, 0.0, 0.65), pt(0.86, 0.0, 0.95)
+    op = f' opacity="{opacity:.2f}"' if opacity < 0.995 else ''
+    blade = (f'<path d="M {nx:.1f} {ny:.1f} C {u1[0]:.1f} {u1[1]:.1f}, {u2[0]:.1f} {u2[1]:.1f}, {tx:.1f} {ty:.1f} '
+             f'C {l1[0]:.1f} {l1[1]:.1f}, {l2[0]:.1f} {l2[1]:.1f}, {nx:.1f} {ny:.1f} Z" stroke="none"{op}/>')
+    vein = (f'<path class="bamboo-vein" d="M {v0[0]:.1f} {v0[1]:.1f} Q {vm[0]:.1f} {vm[1]:.1f}, {v1[0]:.1f} {v1[1]:.1f}"/>')
+    return blade + vein
+def _bamboo_node(x, y, tang_deg, tick=2.9):
+    rad = math.radians(tang_deg + 90)
+    dx, dy = math.cos(rad) * tick, math.sin(rad) * tick
+    return f'<path d="M {x - dx:.1f} {y - dy:.1f} L {x + dx:.1f} {y + dy:.1f}" fill="none" stroke-width="1.35" opacity=".72"/>'
+def bamboo_sprig_svg(role, side, viewbox, stems, nodes, blades):
+    stem_svg = ''.join(f'<path d="{d}" fill="none" stroke-width="{w}" opacity=".62"/>' for d, w in stems)
+    node_svg = ''.join(_bamboo_node(*n) for n in nodes)
+    blade_svg = ''.join(_bamboo_blade(*b) for b in blades)
+    return (f'<svg class="bamboo-sprig bamboo-sprig--{role}" data-side="{side}" viewBox="{viewbox}" aria-hidden="true">'
+            f'<g class="bamboo-dodge"><g class="bamboo-sway" fill="currentColor" stroke="currentColor" stroke-linecap="round">'
+            f'{stem_svg}{node_svg}{blade_svg}</g></g></svg>')
+BAMBOO_SVGS = {
+    'bamboo_hero': bamboo_sprig_svg(
+        'hero', 'right', '0 0 260 250',
+        [('M 254 8 Q 214 58 170 112 Q 134 156 96 196', 1.45),
+         ('M 206 68 Q 178 60 146 66', 0.95),
+         ('M 164 120 Q 158 148 144 176', 0.90)],
+        [(206, 68, 130, 3.2), (164, 120, 132, 2.9), (124, 166, 134, 2.6)],
+        [
+            # Upper branchlet: 3 narrow arching blades fanning inward-left
+            (206, 68, 178, 86, 3.8, 11, 0.88),
+            (206, 68, 152, 74, 3.4, 9, 0.72),
+            (176, 63, 198, 76, 3.5, 10, 0.96),
+            # Mid node: classic 4-blade 个/介 bamboo fan
+            (164, 120, 146, 98, 4.3, 13, 0.94),
+            (164, 120, 172, 92, 4.0, 12, 0.80),
+            (164, 120, 118, 78, 3.5, 9, 0.70),
+            (164, 120, 206, 66, 3.1, 8, 0.66),
+            # Lower tip cluster: 3 slender drooping blades
+            (124, 166, 148, 84, 3.8, 12, 0.90),
+            (124, 166, 172, 68, 3.3, 9, 0.74),
+            (150, 156, 112, 72, 3.2, 8, 0.68),
+        ],
+    ),
+    'bamboo_gate_1': bamboo_sprig_svg(
+        'gate', 'right', '0 0 220 170',
+        [('M 212 162 Q 178 122 142 84 Q 118 58 92 38', 1.35),
+         ('M 164 108 Q 142 98 118 96', 0.90)],
+        [(164, 108, -135, 3.0), (122, 64, -138, 2.7)],
+        [
+            (164, 108, -166, 78, 3.6, 10, 0.90),
+            (164, 108, -136, 72, 3.3, 8, 0.72),
+            (164, 108, 168, 64, 3.1, 9, 0.68),
+            (122, 64, -172, 82, 3.7, 11, 0.96),
+            (122, 64, -142, 62, 3.1, 8, 0.78),
+            (122, 64, -110, 56, 2.9, 6, 0.66),
+        ],
+    ),
+    'bamboo_gate_2': bamboo_sprig_svg(
+        'gate', 'left', '0 0 220 170',
+        [('M 8 162 Q 44 120 82 80 Q 108 54 134 36', 1.35),
+         ('M 58 104 Q 82 96 108 98', 0.90)],
+        [(58, 104, -44, 3.0), (100, 62, -40, 2.7)],
+        [
+            (58, 104, -14, 80, 3.6, 10, 0.92),
+            (58, 104, -42, 70, 3.2, 8, 0.74),
+            (58, 104, 14, 62, 3.0, 9, 0.68),
+            (100, 62, -8, 84, 3.7, 11, 0.96),
+            (100, 62, -34, 66, 3.2, 8, 0.76),
+            (100, 62, -62, 56, 2.9, 6, 0.66),
+        ],
+    ),
+    'bamboo_gate_3': bamboo_sprig_svg(
+        'gate', 'right', '0 0 220 170',
+        [('M 212 158 Q 186 112 152 72 Q 126 42 98 22', 1.30),
+         ('M 176 98 Q 152 88 128 84', 0.85)],
+        [(176, 98, -126, 2.9), (138, 56, -132, 2.6)],
+        [
+            (176, 98, -172, 76, 3.5, 10, 0.88),
+            (176, 98, -148, 66, 3.2, 8, 0.72),
+            (176, 98, 160, 60, 3.0, 8, 0.68),
+            (138, 56, 178, 82, 3.7, 12, 0.96),
+            (138, 56, -154, 70, 3.2, 9, 0.76),
+            (138, 56, -122, 58, 2.9, 6, 0.64),
+        ],
+    ),
+    'bamboo_gate_4': bamboo_sprig_svg(
+        'gate', 'left', '0 0 220 170',
+        [('M 8 158 Q 36 114 70 74 Q 96 44 126 24', 1.30),
+         ('M 48 100 Q 72 86 98 84', 0.85)],
+        [(48, 100, -52, 2.9), (86, 56, -46, 2.6)],
+        [
+            (48, 100, -6, 78, 3.6, 11, 0.90),
+            (48, 100, -30, 66, 3.1, 8, 0.74),
+            (48, 100, 22, 60, 3.0, 8, 0.68),
+            (86, 56, 8, 82, 3.7, 11, 0.96),
+            (86, 56, -24, 68, 3.2, 9, 0.78),
+            (86, 56, -54, 54, 2.9, 6, 0.66),
+        ],
+    ),
+    'bamboo_gate_5': bamboo_sprig_svg(
+        'gate', 'right', '0 0 210 155',
+        [('M 202 146 Q 170 108 134 72 Q 108 46 84 28', 1.25)],
+        [(154, 92, -135, 2.8), (118, 56, -138, 2.5)],
+        [
+            (154, 92, -168, 72, 3.5, 10, 0.88),
+            (154, 92, -138, 62, 3.1, 7, 0.70),
+            (118, 56, 174, 76, 3.6, 11, 0.94),
+            (118, 56, -148, 64, 3.1, 8, 0.76),
+            (118, 56, -118, 54, 2.8, 6, 0.64),
+        ],
+    ),
+    'bamboo_files_top': bamboo_sprig_svg(
+        'flank bamboo-sprig--flank-right', 'right', '0 0 190 150',
+        [('M 184 14 Q 154 48 122 86 Q 104 108 86 126', 1.20)],
+        [(148, 54, 132, 2.7), (114, 94, 134, 2.4)],
+        [
+            (148, 54, 166, 74, 3.4, 10, 0.90),
+            (148, 54, 140, 62, 3.0, 8, 0.72),
+            (114, 94, 154, 68, 3.3, 9, 0.86),
+            (114, 94, 180, 56, 2.9, 8, 0.68),
+            (114, 94, 124, 58, 2.9, 6, 0.66),
+        ],
+    ),
+    'bamboo_files_bot': bamboo_sprig_svg(
+        'flank bamboo-sprig--flank-left', 'left', '0 0 185 145',
+        [('M 6 136 Q 38 100 72 64 Q 90 44 108 28', 1.20)],
+        [(46, 92, -45, 2.6), (80, 56, -42, 2.4)],
+        [
+            (46, 92, -12, 70, 3.3, 10, 0.90),
+            (46, 92, 16, 58, 2.9, 8, 0.68),
+            (80, 56, -4, 74, 3.4, 10, 0.94),
+            (80, 56, -34, 58, 3.0, 7, 0.72),
+        ],
+    ),
+    'bamboo_craft_flank': bamboo_sprig_svg(
+        'flank bamboo-sprig--flank-left', 'left', '0 0 190 150',
+        [('M 6 140 Q 42 104 78 66 Q 98 46 116 28', 1.20)],
+        [(52, 94, -46, 2.7), (88, 56, -42, 2.5)],
+        [
+            (52, 94, -18, 72, 3.3, 9, 0.88),
+            (52, 94, 12, 60, 2.9, 8, 0.70),
+            (88, 56, -6, 76, 3.4, 10, 0.94),
+            (88, 56, -36, 60, 3.0, 7, 0.74),
+            (88, 56, 18, 54, 2.8, 6, 0.64),
+        ],
+    ),
+    'bamboo_install_flank': bamboo_sprig_svg(
+        'flank bamboo-sprig--flank-left', 'left', '0 0 180 140',
+        [('M 6 132 Q 38 96 72 60 Q 90 42 106 28', 1.15)],
+        [(46, 88, -46, 2.6), (78, 54, -44, 2.4)],
+        [
+            (46, 88, -14, 68, 3.2, 9, 0.86),
+            (46, 88, 16, 56, 2.8, 7, 0.68),
+            (78, 54, -4, 70, 3.3, 9, 0.92),
+            (78, 54, -34, 56, 2.9, 7, 0.72),
+        ],
+    ),
+}
 craft_boundary_svg=inline_svg('docs/assets/craft-boundary.svg')
 craft_layer_visuals = (
     '<span class="cl-swatches"><i style="background:#F8F7F4"></i><i style="background:#E6CFA1"></i><i style="background:#AC4B2B"></i><i style="background:#1B1A18"></i></span>',
@@ -113,6 +282,7 @@ for lang, strings in copy.items():
         + '</ol>'
     )
     data['craft_boundary_svg']=craft_boundary_svg
+    data.update(BAMBOO_SVGS)
     stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
     stars=stats.get('githubStars') if stats else None
     data['gh_stars_snapshot']=str(stars) if type(stars) is int and stars >= 0 else ''
