@@ -73,23 +73,29 @@
   --brass-c:#B8955A;
   --brass-d:#7A5C30;
   --brass-hi:#F3E3C0;
-  /* Mini brass loupe button SVG tokens */
-  --lb-rim-a:#7E5E2E;
-  --lb-rim-b:#DEC082;
-  --lb-rim-c:#B68E4C;
-  --lb-rim-d:#6B4E24;
-  --lb-hi:#FFF4D6;
-  --lb-edge:rgb(58 40 16 / .46);
-  --lb-on-b:#F3D693;
-  --lb-on-c:#CF9F4F;
-  --lb-on-d:#8D6526;
-  --lb-lens-hi:rgb(255 253 248 / .94);
-  --lb-lens-mid:rgb(245 239 226 / .80);
-  --lb-lens-edge:rgb(206 186 146 / .58);
-  --lb-on-lens-hi:rgb(255 247 224 / .95);
-  --lb-on-lens-mid:rgb(243 214 150 / .72);
-  --lb-on-lens-edge:rgb(204 148 76 / .58);
-  --lb-night:rgb(32 31 29 / .22);
+  /* Standalone brass & walnut loupe button SVG tokens */
+  --lb-rim-b:#DFC180;
+  --lb-rim-c:#B28C48;
+  --lb-rim-d:#6F5325;
+  --lb-rim-e:#BC9A58;
+  --lb-hi:#FFF6DC;
+  --lb-edge:rgb(62 43 16 / .34);
+  --lb-on-b:#F6DA92;
+  --lb-on-c:#D4A44D;
+  --lb-on-d:#8D6523;
+  --lb-wood-hi:#745338;
+  --lb-wood-mid:#4D3422;
+  --lb-wood-sh:#28190F;
+  --lb-wood-rim:#3E2A1B;
+  --lb-lens-hi:rgb(255 253 248 / .48);
+  --lb-lens-mid:rgb(246 241 230 / .18);
+  --lb-lens-edge:rgb(176 156 120 / .24);
+  --lb-on-lens-hi:rgb(255 247 222 / .74);
+  --lb-on-lens-mid:rgb(244 216 148 / .42);
+  --lb-on-lens-edge:rgb(208 148 72 / .34);
+  --lb-inner-sh:rgb(44 30 12 / .34);
+  --lb-caustic:rgb(255 246 218 / .72);
+  --lb-pip:#C85532;
   /* The wallpaper's two gold inks (its build-paper-grain.py) and how much of them the page takes */
   --leaf:#A87618;
   --leaf-pale:#C69532;
@@ -138,22 +144,28 @@
   --brass-c:#8A7350;
   --brass-d:#4A3C27;
   --brass-hi:rgb(255 248 232 / .35);
-  --lb-rim-a:#8E703E;
-  --lb-rim-b:#E2C383;
-  --lb-rim-c:#BC9757;
-  --lb-rim-d:#6F552C;
-  --lb-hi:#FFF3D2;
-  --lb-edge:rgb(14 11 7 / .65);
-  --lb-on-b:#F7DE9E;
-  --lb-on-c:#D8AA58;
-  --lb-on-d:#8E6728;
-  --lb-lens-hi:rgb(255 248 232 / .28);
-  --lb-lens-mid:rgb(184 166 134 / .18);
-  --lb-lens-edge:rgb(36 31 24 / .55);
-  --lb-on-lens-hi:rgb(255 238 190 / .58);
-  --lb-on-lens-mid:rgb(228 184 108 / .34);
-  --lb-on-lens-edge:rgb(138 92 40 / .48);
-  --lb-night:rgb(16 15 13 / .38);
+  --lb-rim-b:#E5C786;
+  --lb-rim-c:#BF9956;
+  --lb-rim-d:#74582A;
+  --lb-rim-e:#CBA865;
+  --lb-hi:#FFF5D6;
+  --lb-edge:rgb(10 8 5 / .58);
+  --lb-on-b:#FCE2A2;
+  --lb-on-c:#DEB05B;
+  --lb-on-d:#946B27;
+  --lb-wood-hi:#8E6747;
+  --lb-wood-mid:#63432B;
+  --lb-wood-sh:#322014;
+  --lb-wood-rim:#4C3321;
+  --lb-lens-hi:rgb(255 248 232 / .20);
+  --lb-lens-mid:rgb(218 202 172 / .08);
+  --lb-lens-edge:rgb(16 13 9 / .30);
+  --lb-on-lens-hi:rgb(255 240 192 / .50);
+  --lb-on-lens-mid:rgb(232 188 106 / .28);
+  --lb-on-lens-edge:rgb(162 106 44 / .38);
+  --lb-inner-sh:rgb(10 7 4 / .52);
+  --lb-caustic:rgb(255 236 184 / .62);
+  --lb-pip:#E47A56;
   --glint:color-mix(in srgb,var(--accent) 38%,transparent);
   color-scheme:dark;
 }
@@ -903,27 +915,35 @@ h2:has(.ink-em):lang(zh-CN){text-wrap:wrap}
   box-shadow:inset 0 1px 2px rgb(0 0 0 / .24),0 0 0 3px var(--loupe-active-ring),0 6px 16px -4px rgb(var(--shade) / .42);
 }
 .loupe-glyph{
-  width:20px;height:20px;flex:none;display:block;overflow:visible;
-  transition:transform 220ms var(--spring),filter 180ms var(--ease);
+  width:22px;height:22px;flex:none;display:block;overflow:visible;
+  transition:transform 220ms var(--spring),filter 200ms var(--ease);
 }
-.loupe-toggle:hover .loupe-glyph{transform:rotate(-6deg) scale(1.05)}
-.loupe-toggle[aria-pressed=true] .loupe-glyph{transform:rotate(-8deg) scale(1.06);filter:drop-shadow(0 1px 2px rgb(0 0 0 / .35))}
-.loupe-glyph .lb-neck{fill:none;stroke:var(--lb-rim-d);stroke-width:2.5;stroke-linecap:round}
-.loupe-glyph .lb-handle-edge{fill:none;stroke:var(--lb-edge);stroke-width:4.1;stroke-linecap:round}
-.loupe-glyph .lb-handle{fill:none;stroke:url(#lb-handle);stroke-width:3.1;stroke-linecap:round}
-.loupe-glyph .lb-handle-hi{fill:none;stroke:var(--lb-hi);stroke-width:.75;stroke-linecap:round;opacity:.8}
+.loupe-toggle:hover .loupe-glyph{transform:translateY(-1px) rotate(-6deg) scale(1.05)}
+.loupe-toggle[aria-pressed=true] .loupe-glyph{transform:rotate(-8deg) scale(1.05)}
+.loupe-glyph .lb-handle{fill:url(#lb-wood);stroke:var(--lb-edge);stroke-width:.65;stroke-linejoin:round}
+.loupe-glyph .lb-handle-hi{fill:none;stroke:rgb(255 236 206 / .32);stroke-width:.95;stroke-linecap:round}
+.loupe-glyph .lb-ferrule{fill:url(#lb-ferrule);stroke:var(--lb-edge);stroke-width:.55;stroke-linejoin:round}
+.loupe-glyph .lb-ferrule-hi{fill:none;stroke:var(--lb-hi);stroke-width:.8;stroke-linecap:round;opacity:.75}
+.loupe-glyph .lb-collar{fill:none;stroke:var(--lb-rim-d);stroke-width:1.15;stroke-linecap:round}
 .loupe-glyph .lb-glass{fill:url(#lb-lens)}
-.loupe-glyph .lb-split{fill:var(--lb-night)}
-.loupe-glyph .lb-sheen{fill:none;stroke:#fff;stroke-width:1.15;stroke-linecap:round;opacity:.78}
-.loupe-glyph .lb-ring-edge{fill:none;stroke:var(--lb-edge);stroke-width:3.2}
-.loupe-glyph .lb-ring{fill:none;stroke:url(#lb-rim);stroke-width:2.2}
-.loupe-glyph .lb-glint{fill:none;stroke:var(--lb-hi);stroke-width:.85;stroke-linecap:round;opacity:.88}
+.loupe-glyph .lb-glare-soft{fill:none;stroke:rgb(255 255 255 / .36);stroke-width:2.8;stroke-linecap:round}
+.loupe-glyph .lb-glare{fill:none;stroke:rgb(255 255 255 / .82);stroke-width:1.15;stroke-linecap:round}
+.loupe-glyph .lb-caustic{fill:none;stroke:var(--lb-caustic);stroke-width:1.35;stroke-linecap:round;opacity:.68}
+.loupe-glyph .lb-inner-sh{fill:none;stroke:var(--lb-inner-sh);stroke-width:1.25;stroke-linecap:round}
+.loupe-glyph .lb-inner-hi{fill:none;stroke:var(--lb-hi);stroke-width:.8;stroke-linecap:round;opacity:.55}
+.loupe-glyph .lb-ring-edge{fill:none;stroke:var(--lb-edge);stroke-width:.75}
+.loupe-glyph .lb-ring{fill:none;stroke:url(#lb-rim);stroke-width:3.2}
+.loupe-glyph .lb-bezel-hi{fill:none;stroke:var(--lb-hi);stroke-width:.9;stroke-linecap:round;opacity:.85}
+.loupe-glyph .lb-bezel-bounce{fill:none;stroke:var(--lb-hi);stroke-width:.7;stroke-linecap:round;opacity:.42}
+.loupe-glyph .lb-pip{display:none}
 .loupe-toggle[aria-pressed=true] .lb-ring{stroke:url(#lb-rim-on)}
-.loupe-toggle[aria-pressed=true] .lb-handle{stroke:url(#lb-handle-on)}
+.loupe-toggle[aria-pressed=true] .lb-ferrule{fill:url(#lb-ferrule-on)}
 .loupe-toggle[aria-pressed=true] .lb-glass{fill:url(#lb-lens-on)}
-.loupe-toggle[aria-pressed=true] .lb-split{fill:rgb(217 119 87 / .18)}
-.loupe-toggle[aria-pressed=true] .lb-sheen{opacity:.95}
-.loupe-toggle[aria-pressed=true] .lb-glint{opacity:1}
+.loupe-toggle[aria-pressed=true] .lb-glare-soft{stroke:rgb(255 255 255 / .52)}
+.loupe-toggle[aria-pressed=true] .lb-glare{stroke:rgb(255 255 255 / .96)}
+.loupe-toggle[aria-pressed=true] .lb-caustic{opacity:.95}
+.loupe-toggle[aria-pressed=true] .lb-bezel-hi{opacity:1}
+.loupe-toggle[aria-pressed=true] .lb-bezel-bounce{opacity:.68}
 /* JS only toggles [hidden]; the wording follows the pointer type */
 .loupe-hint{font:400 12px/1.3 var(--mono);color:var(--muted);white-space:nowrap}
 .loupe-hint::before{content:attr(data-fine)}
@@ -958,21 +978,53 @@ h2:has(.ink-em):lang(zh-CN){text-wrap:wrap}
 /* Section index: one paper tab per heading; color tabs carry their swatch */
 .style-index{
   position:sticky;top:72px;z-index:5;display:flex;align-items:center;gap:10px;
-  margin:0 -34px 6px;padding:10px 34px;
+  margin:0 -34px 6px;padding:7px 34px;
   background:color-mix(in srgb,var(--sheet) 93%,transparent);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 .style-index-pills{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
-.style-index-loupe{flex:none;margin-left:auto;width:36px;height:36px;padding:0;border-radius:50%;gap:0}
-.style-index-loupe .loupe-glyph{width:22px;height:22px}
-.style-index-loupe::after{
-  content:'';position:absolute;top:1px;right:1px;width:7px;height:7px;border-radius:50%;
-  background:var(--accent-line);border:1.5px solid var(--sheet);
-  opacity:0;transform:scale(.4);transition:opacity 180ms var(--ease),transform 220ms var(--spring);
-  pointer-events:none;
+/* Standalone tactile brass & walnut loupe resting directly on the paper — zero enclosing ring or badge */
+.style-index-loupe,
+:root[data-theme=dark] .style-index-loupe,
+.style-index-loupe:hover,
+:root[data-theme=dark] .style-index-loupe:hover,
+.style-index-loupe[aria-pressed=true],
+:root[data-theme=dark] .style-index-loupe[aria-pressed=true],
+.style-index-loupe[aria-pressed=true]:hover{
+  flex:none;margin-left:auto;width:44px;height:44px;padding:0;
+  border:0;border-radius:12px;background:transparent;box-shadow:none;transform:none;
 }
-.style-index-loupe[aria-pressed=true]::after{opacity:1;transform:none}
+.style-index-loupe:active{transform:scale(.95)}
+.style-index-loupe:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.style-index-loupe .loupe-glyph{
+  width:44px;height:44px;
+  filter:drop-shadow(0 2.5px 4px rgb(var(--shade) / .22)) drop-shadow(0 1px 1.2px rgb(var(--shade) / .14));
+}
+:root[data-theme=dark] .style-index-loupe .loupe-glyph{
+  filter:drop-shadow(0 3px 6px rgb(0 0 0 / .62)) drop-shadow(0 1px 1.5px rgb(0 0 0 / .44));
+}
+.style-index-loupe:hover .loupe-glyph{
+  transform:translateY(-1.5px) rotate(-6deg) scale(1.05);
+  filter:drop-shadow(0 5px 8px rgb(var(--shade) / .28)) drop-shadow(0 1.5px 2px rgb(var(--shade) / .16));
+}
+:root[data-theme=dark] .style-index-loupe:hover .loupe-glyph{
+  filter:drop-shadow(0 5px 10px rgb(0 0 0 / .72)) drop-shadow(0 0 5px rgb(229 199 134 / .24));
+}
+.style-index-loupe[aria-pressed=true] .loupe-glyph{
+  transform:translateY(-1px) rotate(-8deg) scale(1.06);
+  filter:drop-shadow(0 0 6px rgb(214 156 68 / .42)) drop-shadow(0 3px 6px rgb(var(--shade) / .26));
+}
+:root[data-theme=dark] .style-index-loupe[aria-pressed=true] .loupe-glyph{
+  filter:drop-shadow(0 0 8px rgb(238 190 96 / .46)) drop-shadow(0 3px 7px rgb(0 0 0 / .68));
+}
+.style-index-loupe .lb-pip{
+  display:block;fill:var(--lb-pip);stroke:var(--sheet);stroke-width:1.45;
+  opacity:0;transform:scale(.35);transform-origin:37.4px 26.8px;
+  transition:opacity 180ms var(--ease),transform 240ms var(--spring);
+}
+.style-index-loupe .lb-pip-hi{fill:rgb(255 246 232 / .85);stroke:none}
+.style-index-loupe[aria-pressed=true] .lb-pip{opacity:1;transform:none}
 .style-index a[aria-current]{
   background:color-mix(in srgb,var(--accent) 13%,transparent);
   color:var(--ink-strong);box-shadow:inset 0 0 0 1px var(--accent-line);
@@ -1610,11 +1662,11 @@ td:first-child{color:var(--ink-strong);width:26%;font-weight:600}
   .specimen-controls{gap:10px 12px}
   .specimen-tools{margin-left:0}
   .style-search{flex:1 1 100%}
-  .style-index{top:62px;align-items:center;gap:8px;margin:0 -16px 6px;padding:8px 16px}
+  .style-index{top:62px;align-items:center;gap:8px;margin:0 -16px 6px;padding:6px 16px}
   .style-index-pills{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-block:2px}
   .style-index-pills::-webkit-scrollbar{display:none}
   .style-index a{min-height:36px;padding:6px 12px;font-size:12.5px}
-  .style-index-loupe{width:36px;height:36px;padding:0}
+  .style-index-loupe{width:44px;height:44px;padding:0}
   .style-card.is-folded{display:none}
   .style-more{
     grid-column:1 / -1;justify-self:stretch;min-height:40px;padding:8px 14px;
@@ -1689,9 +1741,11 @@ td:first-child{color:var(--ink-strong);width:26%;font-weight:600}
   .loupe-glass{background:Canvas}
   .loupe-glass::after,.loupe-pixel-grid,.loupe-ruler{display:none}
   .loupe-specimen,.lt-tile,.style-index i,.style-sec i{forced-color-adjust:none}
-  .loupe-toggle .lb-ring,.loupe-toggle .lb-handle,.loupe-toggle .lb-neck{stroke:CanvasText}
-  .loupe-toggle[aria-pressed=true] .lb-ring,.loupe-toggle[aria-pressed=true] .lb-handle,.loupe-toggle[aria-pressed=true] .lb-neck{stroke:HighlightText}
-  .loupe-toggle .lb-glass,.loupe-toggle .lb-split,.loupe-toggle .lb-ring-edge,.loupe-toggle .lb-handle-edge,.loupe-toggle .lb-sheen,.loupe-toggle .lb-glint,.loupe-toggle .lb-handle-hi{display:none}
+  .loupe-toggle .lb-ring{stroke:CanvasText}
+  .loupe-toggle .lb-handle,.loupe-toggle .lb-ferrule{fill:CanvasText;stroke:none}
+  .loupe-toggle[aria-pressed=true] .lb-ring{stroke:HighlightText}
+  .loupe-toggle[aria-pressed=true] .lb-handle,.loupe-toggle[aria-pressed=true] .lb-ferrule{fill:HighlightText}
+  .loupe-toggle .lb-glass,.loupe-toggle .lb-glare-soft,.loupe-toggle .lb-glare,.loupe-toggle .lb-caustic,.loupe-toggle .lb-inner-sh,.loupe-toggle .lb-inner-hi,.loupe-toggle .lb-ring-edge,.loupe-toggle .lb-bezel-hi,.loupe-toggle .lb-bezel-bounce,.loupe-toggle .lb-handle-hi,.loupe-toggle .lb-ferrule-hi,.loupe-toggle .lb-collar{display:none}
   .loupe-tag,.loupe[data-layout=dock]{border:1px solid CanvasText}
 }
 @media(prefers-reduced-motion:reduce){
