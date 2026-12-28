@@ -180,7 +180,7 @@
     {{style_controls_html}}
     <div class="specimen-tools">
      <div id="icon-size" class="size-seg" role="group" aria-label="{{icon_size}}"><button type="button" data-icon-size="16" aria-pressed="false">16 px</button><button type="button" data-icon-size="20" aria-pressed="true">20 px</button></div>
-     <button type="button" class="loupe-toggle" id="loupe-toggle" data-loupe-toggle aria-pressed="false" aria-controls="loupe"><svg class="loupe-glyph" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg><span>{{loupe_label}}</span></button>
+     <button type="button" class="loupe-toggle" id="loupe-toggle" data-loupe-toggle data-label-on="{{loupe_enable}}" data-label-off="{{loupe_disable}}" aria-pressed="false" aria-controls="loupe" title="{{loupe_enable}}">{{loupe_svg}}<span>{{loupe_label}}</span></button>
      <span class="loupe-hint" data-fine="{{loupe_hint}}" data-coarse="{{loupe_hint_touch}}" aria-hidden="true" hidden></span>
     </div>
    </div>

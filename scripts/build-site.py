@@ -154,6 +154,27 @@ def bamboo_ink():
     defs = along('primary', '--leaf', dry) + along('accent', '--leaf-pale', dry)
     defs += along('twig', '--leaf', ((0, 0), (.07, .5), (.14, 1), (.76, .92), (.88, .46), (1, 0)))
     defs += ''.join(f'<radialGradient id="glow-{n}">{fade(c, wet)}</radialGradient>' for n, c in (('primary', '--leaf'), ('accent', '--leaf-pale')))
+    defs += (
+        '<linearGradient id="lb-rim" x1="12%" y1="10%" x2="88%" y2="90%">'
+        '<stop offset="0%" stop-color="var(--lb-hi)"/><stop offset="22%" stop-color="var(--lb-rim-b)"/>'
+        '<stop offset="56%" stop-color="var(--lb-rim-c)"/><stop offset="86%" stop-color="var(--lb-rim-d)"/>'
+        '<stop offset="100%" stop-color="var(--lb-rim-a)"/></linearGradient>'
+        '<linearGradient id="lb-rim-on" x1="10%" y1="8%" x2="90%" y2="92%">'
+        '<stop offset="0%" stop-color="#FFF9E6"/><stop offset="26%" stop-color="var(--lb-on-b)"/>'
+        '<stop offset="62%" stop-color="var(--lb-on-c)"/><stop offset="100%" stop-color="var(--lb-on-d)"/></linearGradient>'
+        '<linearGradient id="lb-handle" x1="0%" y1="100%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="var(--lb-rim-d)"/><stop offset="48%" stop-color="var(--lb-rim-b)"/>'
+        '<stop offset="85%" stop-color="var(--lb-hi)"/><stop offset="100%" stop-color="var(--lb-rim-c)"/></linearGradient>'
+        '<linearGradient id="lb-handle-on" x1="0%" y1="100%" x2="100%" y2="0%">'
+        '<stop offset="0%" stop-color="var(--lb-on-d)"/><stop offset="48%" stop-color="var(--lb-on-b)"/>'
+        '<stop offset="86%" stop-color="#FFF9E6"/><stop offset="100%" stop-color="var(--lb-on-c)"/></linearGradient>'
+        '<radialGradient id="lb-lens" cx="34%" cy="28%" r="72%">'
+        '<stop offset="0%" stop-color="var(--lb-lens-hi)"/><stop offset="58%" stop-color="var(--lb-lens-mid)"/>'
+        '<stop offset="100%" stop-color="var(--lb-lens-edge)"/></radialGradient>'
+        '<radialGradient id="lb-lens-on" cx="34%" cy="28%" r="72%">'
+        '<stop offset="0%" stop-color="var(--lb-on-lens-hi)"/><stop offset="60%" stop-color="var(--lb-on-lens-mid)"/>'
+        '<stop offset="100%" stop-color="var(--lb-on-lens-edge)"/></radialGradient>'
+    )
     boxes = {}
     for name, strokes in bamboo_strokes().items():
         marks, points = zip(*(bamboo_stroke(*stroke) for stroke in strokes))
@@ -163,6 +184,20 @@ def bamboo_ink():
         defs += f'<g id="sprig-{name}">{"".join(marks)}</g>'
     return f'<svg class="bamboo-ink" width="0" height="0" aria-hidden="true"><defs>{defs}</defs></svg>', boxes
 BAMBOO_INK, SPRIGS = bamboo_ink()
+LOUPE_SVG = (
+    '<svg class="loupe-glyph" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">'
+    '<path class="lb-neck" d="M14.7 14.7 16.5 16.5"/>'
+    '<path class="lb-handle-edge" d="M16.2 16.2 20.6 20.6"/>'
+    '<path class="lb-handle" d="M16.2 16.2 20.6 20.6"/>'
+    '<path class="lb-handle-hi" d="M16.7 15.9 20.3 19.5"/>'
+    '<circle class="lb-glass" cx="10.2" cy="10.2" r="5.5"/>'
+    '<path class="lb-split" d="M11.44 4.84 A5.5 5.5 0 0 1 8.96 15.56 Z"/>'
+    '<path class="lb-sheen" d="M7.0 8.5 A3.8 3.8 0 0 1 10.6 6.4"/>'
+    '<circle class="lb-ring-edge" cx="10.2" cy="10.2" r="6.7"/>'
+    '<circle class="lb-ring" cx="10.2" cy="10.2" r="6.7"/>'
+    '<path class="lb-glint" d="M5.5 6.8 A6.6 6.6 0 0 1 12.6 4.0"/>'
+    '</svg>'
+)
 
 # Where they grow: (sprig, side, inset, top, width, turn°, mirrored, ink, from which window size). L and R measure from the
 # window, l and r from the text column (a negative inset reaches into the margin), c from the middle. Sizes: s everywhere,
@@ -287,6 +322,7 @@ for lang, strings in copy.items():
         + '</ol>'
     )
     data['craft_boundary_svg']=craft_boundary_svg
+    data['loupe_svg']=LOUPE_SVG
     data.update({'bamboo_ink': BAMBOO_INK, **{'bamboo_' + name: grove(name) for name in GROVE}})
     stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
     stars=stats.get('githubStars') if stats else None
@@ -350,9 +386,8 @@ for lang, strings in copy.items():
         + ''.join(f'<a href="#fam-{key}">{"" if lens == "purpose" else f"<i style=\"background:{PALETTE[key]}\"></i>"}'
                   f'<span>{esc(purposes[key] if lens == "purpose" else hues[key])}</span><b>{len(members)}</b></a>' for key, members in sections.items())
         + '</div>'
-        f'<button type="button" class="loupe-toggle style-index-loupe" data-loupe-toggle aria-pressed="false" aria-controls="loupe" aria-label="{data["loupe_label"]}">'
-        f'<svg class="loupe-glyph" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg>'
-        f'<span>{data["loupe_label"]}</span></button>'
+        f'<button type="button" class="loupe-toggle style-index-loupe" data-loupe-toggle data-label-on="{data["loupe_enable"]}" data-label-off="{data["loupe_disable"]}" aria-pressed="false" aria-controls="loupe" aria-label="{data["loupe_enable"]}" title="{data["loupe_enable"]}">'
+        f'{LOUPE_SVG}</button>'
         '</nav>' for lens, sections in lenses.items())
     data['style_empty_html'] = (f'<p class="style-result" role="status" data-text="{data["style_search_result"]}" hidden></p>'
                                 f'<p class="style-empty" hidden>{glyph("icons/file.svg")}<span data-text="{data["style_search_empty"]}"></span></p>')

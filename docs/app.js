@@ -107,7 +107,7 @@
   // Theme switch · the light sweep. A warm 103° beam crosses the page and the other paper is lit in its wake.
   // A view transition holds the old page as a picture, so the edge, the beam and the Hero cards run on one
   // clock by transform and opacity alone; style, layout and paint are finished before anything moves.
-  const SWEEP = 760, LEAN = Math.tan(13 * Math.PI / 180), RIM = 130;
+  const SWEEP = 760, HURRY = 120, LEAN = Math.tan(13 * Math.PI / 180), RIM = 130;
   let sweep = null, hopping = null;
   const canSweep = () => typeof document.startViewTransition === 'function' && !reducedMotion.matches && !document.hidden;
   function labelToggle() {
@@ -150,12 +150,21 @@
   }
   async function startSweep(flight) {
     const from = root.dataset.theme;
-    const run = {forward:true, lit:false, anims:[], aim(mode) {
+    const run = {forward:true, lit:false, hurried:false, anims:[], aim(mode) {
       // A second click turns the light round where it is, instead of cutting to a new sweep.
       const forward = mode !== from;
       if (!run.lit || run.forward === forward) return;
       run.forward = forward;
       for (const anim of run.anims) anim.reverse();
+    }, hurry() {
+      // Scrolling during a sweep smoothly fast-forwards the remaining light wipe (~120 ms) instead of snapping dead.
+      if (run.hurried) return;
+      run.hurried = true;
+      if (!run.lit || !run.anims.length) return;
+      const t = run.anims[0].currentTime || 0, rem = run.forward ? SWEEP - t : t;
+      if (rem <= HURRY) return;
+      const rate = clamp(rem / HURRY, 1, 8);
+      for (const anim of run.anims) anim.updatePlaybackRate((anim.playbackRate < 0 ? -1 : 1) * rate);
     }};
     sweep = run;
     hopping?.end?.();
@@ -213,12 +222,13 @@
       play('group', 'theme-beam', slide(x0 + mid, x1 + mid), ease);
       play('image-pair', 'theme-beam', [{opacity:0}, {opacity:1, offset:.2}, {opacity:1, offset:.62}, {opacity:0}]);
       for (const c of cards) flyCard(play, c, flight, dark, card);
+      if (run.hurried) {run.hurried = false; run.hurry();}
     }).catch(end);
     vt.finished.then(end, end);
   }
   // Scrolling while a view transition holds a frozen old snapshot would misalign the live page beneath it;
-  // settle the sweep passively on scroll without ever blocking scrolling.
-  window.addEventListener('scroll', () => {if (sweep?.end && scrollY !== sweep.y) sweep.end();}, {passive:true});
+  // smoothly fast-forward the remaining sweep (~120 ms) on scroll without ever blocking scrolling.
+  window.addEventListener('scroll', () => {if (sweep?.hurry && scrollY !== sweep.y) sweep.hurry();}, {passive:true});
   // While pictures stand in for the page, the browser sends every click to <html>. Hand it to what it was aimed at:
   // a theme control turns the light round, anything else ends the sweep first.
   window.addEventListener('click', event => {
@@ -1369,9 +1379,18 @@
       close.hidden = !coarse.matches;
       scheduleGridRebuild();
     }
+    function labelLoupe() {
+      for (const btn of toggles) {
+        const text = on ? btn.dataset.labelOff : btn.dataset.labelOn;
+        if (!text) continue;
+        btn.title = text;
+        if (btn.classList.contains('style-index-loupe')) btn.setAttribute('aria-label', text);
+      }
+    }
     function setEnabled(value) {
       on = value;
       for (const btn of toggles) btn.setAttribute('aria-pressed', String(on));
+      labelLoupe();
       sheet.toggleAttribute('data-loupe', on);
       hint.hidden = !on;
       if (!on) hide(true);
@@ -1384,9 +1403,10 @@
     for (const btn of toggles) btn.addEventListener('click', () => setEnabled(!on));
     close.addEventListener('click', dismiss);
     coarse.addEventListener('change', () => {hide(true); syncLayout();});
+    labelLoupe();
     syncLayout();
 
-    loupeWords = () => {if (target) show(target);};
+    loupeWords = () => {labelLoupe(); if (target) show(target);};
     function position() {
       if (!target || coarse.matches) return;
       cancelAnimationFrame(raf);
