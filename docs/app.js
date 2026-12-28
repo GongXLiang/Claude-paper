@@ -162,7 +162,7 @@
     // Heavy pictures stay out of the sweep: the focus screenshot is decoded first when it is on screen, else afterwards.
     const lens = focusImage.getBoundingClientRect(), seen = lens.bottom > 0 && lens.top < innerHeight;
     if (seen) await Promise.race([decodeFocus(themeNow), delay(200)]);
-    const cards = flight ? holdCards() : [], w = root.clientWidth, h = innerHeight;
+    const cards = flight ? holdCards() : [], w = innerWidth, h = innerHeight;
     const page = lightSheet(w, h, clamp(w * .46, 220, 760)), beam = clamp(w * .8, 320, 1500) + h * LEAN;
     const card = cards.length && lightSheet(cards[0].w + 2 * RIM, cards[0].h + 2 * RIM, cards[0].w * .5);
     root.classList.add('vt-theme');
@@ -170,7 +170,7 @@
       if (themeNow === from) return vt.skipTransition();
       // Everything that needs style or layout happens in this one pass; the sweep itself never comes back for more.
       root.classList.add('vt-lit');
-      const size = {w, h, beam, sheet:page.width, soft:page.soft, 'pic-w':cards[0]?.w, 'pic-h':cards[0]?.h,
+      const size = {h, beam, sheet:page.width, soft:page.soft, 'pic-w':cards[0]?.w, 'pic-h':cards[0]?.h,
         'card-sheet':card.width, 'card-h':card.h, 'card-soft':card.soft};
       for (const [name, px] of Object.entries(size)) root.style.setProperty('--vt-' + name, (px || 0).toFixed(2) + 'px');
       root.style.setProperty('--vt-turn', themeNow === 'dark' ? '283deg' : '103deg');
