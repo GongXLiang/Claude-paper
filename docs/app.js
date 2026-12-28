@@ -165,6 +165,7 @@
     const cards = flight ? holdCards() : [], w = innerWidth, h = innerHeight;
     const page = lightSheet(w, h, clamp(w * .46, 220, 760)), beam = clamp(w * .8, 320, 1500) + h * LEAN;
     const card = cards.length && lightSheet(cards[0].w + 2 * RIM, cards[0].h + 2 * RIM, cards[0].w * .5);
+    run.y = scrollY;
     root.classList.add('vt-theme');
     const vt = document.startViewTransition(() => {
       if (themeNow === from) return vt.skipTransition();
@@ -215,6 +216,9 @@
     }).catch(end);
     vt.finished.then(end, end);
   }
+  // Scrolling while a view transition holds a frozen old snapshot would misalign the live page beneath it;
+  // settle the sweep passively on scroll without ever blocking scrolling.
+  window.addEventListener('scroll', () => {if (sweep?.end && scrollY !== sweep.y) sweep.end();}, {passive:true});
   // While pictures stand in for the page, the browser sends every click to <html>. Hand it to what it was aimed at:
   // a theme control turns the light round, anything else ends the sweep first.
   window.addEventListener('click', event => {
