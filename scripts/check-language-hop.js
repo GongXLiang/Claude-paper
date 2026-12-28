@@ -69,9 +69,60 @@ async function verify(browser, base) {
       await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     });
   }
-  async function hop(page) {
-    const link = page.locator('[data-language-link]');
-    await Promise.all([page.waitForURL(url('zh-CN.html')), link.click()]);
+  const bar = page => page.evaluate(() => ['.nav-bar', '.nav-links', ...[1, 2, 3, 4].map(n => `.nav-links a:nth-of-type(${n})`),
+    '.lang-switch', '#nav-theme-toggle', '.nav-cta', '#nav-menu-btn'].map(sel => {
+    const r = document.querySelector(sel).getBoundingClientRect();
+    return [sel, r.x, r.y, r.width, r.height];
+  }));
+  // The switch happens inside the page: no load, no veil, no blank, and a menu whose every box stays where it was.
+  // The letters that roll wear the face of the word they belong to, so no word changes shape as the roll begins or ends.
+  async function hop(page, to = 'zh-CN.html') {
+    const before = await bar(page), [entries, faces] = await page.evaluate(() => {
+      const menu = [...document.querySelectorAll('.nav-links a,.nav-cta span')].filter(el => el.offsetParent);
+      const face = el => ['fontFamily', 'fontSize', 'fontWeight'].map(name => getComputedStyle(el)[name]).join(' ');
+      window.menuFaces = () => menu.map(face);
+      window.stayed = true;
+      window.dimmed = 1;
+      addEventListener('click', () => {window.clickedAt = performance.now();}, {capture:true, once:true});
+      new MutationObserver((_, seen) => {
+        seen.disconnect();
+        requestAnimationFrame(() => {
+          window.spokenAt = performance.now();
+          window.rolling = menu.map(el => ['out', 'in'].map(side => [...new Set([...el.querySelectorAll('.letters .' + side)].map(face))].join()));
+        });
+      }).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+      window.watch = setInterval(() => {window.dimmed = Math.min(window.dimmed, Number(getComputedStyle(document.querySelector('main')).opacity));}, 15);
+      return [history.length, window.menuFaces()];
+    });
+    await Promise.all([page.waitForURL(url(to)), page.locator('[data-language-link]').click()]);
+    await page.waitForFunction(() => window.spokenAt && !document.documentElement.classList.contains('vt-tongue') && !document.querySelector('.letters'));
+    await stable(page);
+    const state = await page.evaluate(() => {
+      clearInterval(window.watch);
+      return [window.stayed, window.veiled, window.dimmed, history.length, window.spokenAt - window.clickedAt, document.documentElement.lang,
+        location.search, history.scrollRestoration, sessionStorage.getItem('claude-paper:hop')];
+    });
+    assert.deepEqual(state.slice(0, 4), [true, undefined, 1, entries], 'The page was reloaded, veiled or dimmed');
+    assert.ok(state[4] <= 600, 'New words after ' + state[4] + ' ms');
+    assert.deepEqual(state.slice(5), [to === 'index.html' ? 'en' : 'zh-CN', '', 'auto', null]);
+    const after = await bar(page), moved = before.flatMap(([sel, ...box], i) => box.map((v, k) => [sel, Math.abs(v - after[i][k + 1])]));
+    assert.ok(moved.every(([, d]) => d < .02), 'The menu moved: ' + JSON.stringify(moved.filter(([, d]) => d >= .02)));
+    const [rolling, settled, still] = await page.evaluate(() => [window.rolling, window.menuFaces(), matchMedia('(prefers-reduced-motion: reduce)').matches]);
+    assert.deepEqual(rolling, faces.map((face, i) => still ? ['', ''] : [face, settled[i]]), 'A rolling letter wears the wrong face');
+    return state[4];
+  }
+  // The long way round, for text that is no longer ours: a browser's page translation wraps every text node in <font>.
+  async function translatedHop(page) {
+    await page.evaluate(() => {
+      const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT), words = [];
+      while (walk.nextNode()) if (walk.currentNode.data.trim()) words.push(walk.currentNode);
+      for (const text of words) {
+        const font = document.createElement('font');
+        text.replaceWith(font);
+        font.append(text);
+      }
+    });
+    await Promise.all([page.waitForURL(url('zh-CN.html')), page.locator('[data-language-link]').click()]);
     await page.waitForFunction(() => window.revealedAt && !document.documentElement.hasAttribute('data-hop'));
     await stable(page);
     const state = await page.evaluate(() => [window.veiled, window.revealedAt, location.search,
@@ -80,13 +131,13 @@ async function verify(browser, base) {
     assert.deepEqual(state.slice(2), ['', 'auto', null]);
     return state[1];
   }
-  async function fraction(page, sel, f) {
+  async function fraction(page, sel, f, go = hop) {
     await page.evaluate(([selector, fraction]) => {
       const el = document.querySelector(selector);
       scrollTo({top:scrollY + el.getBoundingClientRect().top + fraction * el.offsetHeight - innerHeight * .32, behavior:'instant'});
     }, [sel,f]);
     await stable(page);
-    const ms = await hop(page);
+    const ms = await go(page);
     const value = await page.evaluate(selector => {
       const el = document.querySelector(selector);
       return (innerHeight * .32 - el.getBoundingClientRect().top) / el.offsetHeight;
@@ -103,6 +154,20 @@ async function verify(browser, base) {
   });
   await stable(page);
   results.files = await fraction(page, '#files', .42);
+  assert.equal(await page.locator('#scope[open],#integrations[open],#example[open]').count(), 3);
+  assert.equal(await page.locator('[data-style-lens=color][aria-pressed=true]').count(), 1);
+  assert.equal(await page.locator('#icon-style-stats').getAttribute('data-size'), '16');
+  results.back = await fraction(page, '#files', .42, p => hop(p, 'index.html'));
+  await page.close();
+
+  page = await open();
+  await page.evaluate(() => {
+    for (const id of ['scope','integrations','example']) document.getElementById(id).open = true;
+    document.querySelector('[data-style-lens=color]').click();
+    document.querySelector('[data-icon-size="16"]').click();
+  });
+  await stable(page);
+  results.translated = await fraction(page, '#files', .42, translatedHop);
   assert.equal(await page.locator('#scope[open],#integrations[open],#example[open]').count(), 3);
   assert.equal(await page.locator('[data-style-lens=color][aria-pressed=true]').count(), 1);
   assert.equal(await page.locator('#icon-style-stats').getAttribute('data-size'), '16');

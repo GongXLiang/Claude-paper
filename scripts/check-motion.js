@@ -15,6 +15,9 @@
   $('.focus-mode button[data-mode=light]').click();
   await ready('chat');
   await sleep(400);
+  // Without view transitions a theme switch is 240 ms of colour transitions under a passing beam.
+  const sweeps = 'startViewTransition' in document;
+  if (sweeps) document.startViewTransition = undefined;
   const colors = new Set(), dark = $('.focus-mode button[data-mode=dark]');
   const canvas = () => getComputedStyle(document.documentElement).getPropertyValue('--canvas');
   colors.add(canvas());
@@ -26,6 +29,46 @@
     colors.add(canvas());
   }
   assert(colors.size > 3, 'page colors interpolate');
+  // With them, a sheet of the new theme crosses the page behind a beam: right to left into the light, left to right into the dark.
+  const crossings = {};
+  if (sweeps) {
+    delete document.startViewTransition;
+    const root = document.documentElement, part = name => getComputedStyle(root, '::view-transition-' + name);
+    for (const [mode, dir] of [['light',-1],['dark',1]]) {
+      const edge = [], beam = [], until = performance.now() + 4000;
+      $('.focus-mode button[data-mode=' + mode + ']').click();
+      while (performance.now() < until) {
+        await frame();
+        if (!document.getAnimations().some(a => a.effect.pseudoElement === '::view-transition-group(theme-new)')) {
+          if (edge.length) break;
+          continue;
+        }
+        edge.push(new DOMMatrix(part('group(theme-new)').transform).e);
+        beam.push(Number(part('image-pair(theme-beam)').opacity));
+      }
+      assert(new Set(edge).size >= 12 && edge.every((x,i) => !i || dir * (x - edge[i-1]) >= 0), mode + ' sheet crosses the page in one direction');
+      assert(Math.max(...beam) > .95 && beam[0] < .5 && beam.at(-1) < .5, mode + ' beam rises and fades');
+      await frame();
+      assert(root.dataset.theme === mode && !root.matches('.vt-theme,.vt-lit') && !document.activeViewTransition, mode + ' settles');
+      crossings[mode] = edge.length;
+    }
+    // The Hero cards change places in the same light. Their new pictures start unseen, so no shadow jumps in with the first frame.
+    scrollTo({top:0, behavior:'instant'});
+    await frame();
+    for (const mode of ['light','dark']) {
+      const ghost = name => document.getAnimations().find(a => a.effect.pseudoElement === '::view-transition-new(' + name + ')');
+      const until = performance.now() + 4000;
+      $('.hero-sheet[data-front]').click();
+      while (performance.now() < until && !(ghost('sheet-in') && ghost('sheet-under'))) await frame();
+      const fades = ['sheet-in','sheet-under'].map(name => (ghost(name)?.effect.getKeyframes() || []).map(k => Number(k.opacity)));
+      assert(fades.every(o => o[0] === 0 && o.at(-1) === 1), mode + ' cards take on their new shadow with the light');
+      while (performance.now() < until && root.matches('.vt-theme,.vt-lit')) await frame();
+      await frame();
+      assert(root.dataset.theme === mode && $('.hero-sheet[data-front]').dataset.heroSheet === mode, mode + ' card lands in front');
+    }
+    $('.plate').scrollIntoView({block:'center', behavior:'instant'});
+    await sleep(400);
+  }
   await Promise.all(['light','dark'].map(side => {
     const img = new Image();
     img.src = 'assets/agents-' + side + '.png';
@@ -70,5 +113,5 @@
   assert(dialog.open && dialog.classList.contains('is-closing'),'Escape transition');
   await sleep(240);
   assert(!dialog.open && document.activeElement === a,'focus restoration');
-  return {checks:results.length,results,interpolatedColors:colors.size,frames:samples.length,maxLayers,samples};
+  return {checks:results.length,results,interpolatedColors:colors.size,crossings,frames:samples.length,maxLayers,samples};
 })()

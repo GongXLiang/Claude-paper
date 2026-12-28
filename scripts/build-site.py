@@ -1,6 +1,6 @@
 """Build the bilingual static pages from shared copy, template and icon catalogue."""
 from datetime import datetime
-import hashlib, html, json, math, re, unicodedata
+import ast, hashlib, html, json, math, re, unicodedata
 from pathlib import Path
 import os
 
@@ -70,175 +70,138 @@ def fmt(value): return value.format_map(Keep(counts))
 def inline_svg(path):
     raw=(SITE_ROOT/path).read_text(encoding='utf-8').strip()
     return re.sub(r'^<svg\b[^>]*?>',lambda m:m.group(0).replace(' xmlns="http://www.w3.org/2000/svg"',''),raw,count=1)
-def _bamboo_blade(nx, ny, deg, length, half_w, arch, opacity):
-    rad = math.radians(deg)
-    ux, uy = math.cos(rad), math.sin(rad)
-    # Normal oriented gently downward for natural gravitational arch.
-    px, py = -uy, ux
-    if py < 0:
-        px, py = -px, -py
-    def pt(t, across, droop_k=1.0):
-        droop = arch * (t ** 1.7) * droop_k
-        return (nx + ux * length * t + px * (across + droop),
-                ny + uy * length * t + py * (across + droop))
-    tx, ty = pt(1.0, 0.0)
-    u1, u2 = pt(0.24, half_w, 0.35), pt(0.58, half_w * 0.52, 0.85)
-    l1, l2 = pt(0.56, -half_w * 0.44, 0.85), pt(0.25, -half_w * 0.96, 0.35)
-    v0, vm, v1 = pt(0.06, 0.0, 0.1), pt(0.46, 0.0, 0.65), pt(0.86, 0.0, 0.95)
-    op = f' opacity="{opacity:.2f}"' if opacity < 0.995 else ''
-    blade = (f'<path d="M {nx:.1f} {ny:.1f} C {u1[0]:.1f} {u1[1]:.1f}, {u2[0]:.1f} {u2[1]:.1f}, {tx:.1f} {ty:.1f} '
-             f'C {l1[0]:.1f} {l1[1]:.1f}, {l2[0]:.1f} {l2[1]:.1f}, {nx:.1f} {ny:.1f} Z" stroke="none"{op}/>')
-    vein = (f'<path class="bamboo-vein" d="M {v0[0]:.1f} {v0[1]:.1f} Q {vm[0]:.1f} {vm[1]:.1f}, {v1[0]:.1f} {v1[1]:.1f}"/>')
-    return blade + vein
-def _bamboo_node(x, y, tang_deg, tick=2.9):
-    rad = math.radians(tang_deg + 90)
-    dx, dy = math.cos(rad) * tick, math.sin(rad) * tick
-    return f'<path d="M {x - dx:.1f} {y - dy:.1f} L {x + dx:.1f} {y + dy:.1f}" fill="none" stroke-width="1.35" opacity=".72"/>'
-def bamboo_sprig_svg(role, side, viewbox, stems, nodes, blades):
-    stem_svg = ''.join(f'<path d="{d}" fill="none" stroke-width="{w}" opacity=".62"/>' for d, w in stems)
-    node_svg = ''.join(_bamboo_node(*n) for n in nodes)
-    blade_svg = ''.join(_bamboo_blade(*b) for b in blades)
-    return (f'<svg class="bamboo-sprig bamboo-sprig--{role}" data-side="{side}" viewBox="{viewbox}" aria-hidden="true">'
-            f'<g class="bamboo-dodge"><g class="bamboo-sway" fill="currentColor" stroke="currentColor" stroke-linecap="round">'
-            f'{stem_svg}{node_svg}{blade_svg}</g></g></svg>')
-BAMBOO_SVGS = {
-    'bamboo_hero': bamboo_sprig_svg(
-        'hero', 'right', '0 0 260 250',
-        [('M 254 8 Q 214 58 170 112 Q 134 156 96 196', 1.45),
-         ('M 206 68 Q 178 60 146 66', 0.95),
-         ('M 164 120 Q 158 148 144 176', 0.90)],
-        [(206, 68, 130, 3.2), (164, 120, 132, 2.9), (124, 166, 134, 2.6)],
-        [
-            # Upper branchlet: 3 narrow arching blades fanning inward-left
-            (206, 68, 178, 86, 3.8, 11, 0.88),
-            (206, 68, 152, 74, 3.4, 9, 0.72),
-            (176, 63, 198, 76, 3.5, 10, 0.96),
-            # Mid node: classic 4-blade 个/介 bamboo fan
-            (164, 120, 146, 98, 4.3, 13, 0.94),
-            (164, 120, 172, 92, 4.0, 12, 0.80),
-            (164, 120, 118, 78, 3.5, 9, 0.70),
-            (164, 120, 206, 66, 3.1, 8, 0.66),
-            # Lower tip cluster: 3 slender drooping blades
-            (124, 166, 148, 84, 3.8, 12, 0.90),
-            (124, 166, 172, 68, 3.3, 9, 0.74),
-            (150, 156, 112, 72, 3.2, 8, 0.68),
-        ],
-    ),
-    'bamboo_gate_1': bamboo_sprig_svg(
-        'gate', 'right', '0 0 220 170',
-        [('M 212 162 Q 178 122 142 84 Q 118 58 92 38', 1.35),
-         ('M 164 108 Q 142 98 118 96', 0.90)],
-        [(164, 108, -135, 3.0), (122, 64, -138, 2.7)],
-        [
-            (164, 108, -166, 78, 3.6, 10, 0.90),
-            (164, 108, -136, 72, 3.3, 8, 0.72),
-            (164, 108, 168, 64, 3.1, 9, 0.68),
-            (122, 64, -172, 82, 3.7, 11, 0.96),
-            (122, 64, -142, 62, 3.1, 8, 0.78),
-            (122, 64, -110, 56, 2.9, 6, 0.66),
-        ],
-    ),
-    'bamboo_gate_2': bamboo_sprig_svg(
-        'gate', 'left', '0 0 220 170',
-        [('M 8 162 Q 44 120 82 80 Q 108 54 134 36', 1.35),
-         ('M 58 104 Q 82 96 108 98', 0.90)],
-        [(58, 104, -44, 3.0), (100, 62, -40, 2.7)],
-        [
-            (58, 104, -14, 80, 3.6, 10, 0.92),
-            (58, 104, -42, 70, 3.2, 8, 0.74),
-            (58, 104, 14, 62, 3.0, 9, 0.68),
-            (100, 62, -8, 84, 3.7, 11, 0.96),
-            (100, 62, -34, 66, 3.2, 8, 0.76),
-            (100, 62, -62, 56, 2.9, 6, 0.66),
-        ],
-    ),
-    'bamboo_gate_3': bamboo_sprig_svg(
-        'gate', 'right', '0 0 220 170',
-        [('M 212 158 Q 186 112 152 72 Q 126 42 98 22', 1.30),
-         ('M 176 98 Q 152 88 128 84', 0.85)],
-        [(176, 98, -126, 2.9), (138, 56, -132, 2.6)],
-        [
-            (176, 98, -172, 76, 3.5, 10, 0.88),
-            (176, 98, -148, 66, 3.2, 8, 0.72),
-            (176, 98, 160, 60, 3.0, 8, 0.68),
-            (138, 56, 178, 82, 3.7, 12, 0.96),
-            (138, 56, -154, 70, 3.2, 9, 0.76),
-            (138, 56, -122, 58, 2.9, 6, 0.64),
-        ],
-    ),
-    'bamboo_gate_4': bamboo_sprig_svg(
-        'gate', 'left', '0 0 220 170',
-        [('M 8 158 Q 36 114 70 74 Q 96 44 126 24', 1.30),
-         ('M 48 100 Q 72 86 98 84', 0.85)],
-        [(48, 100, -52, 2.9), (86, 56, -46, 2.6)],
-        [
-            (48, 100, -6, 78, 3.6, 11, 0.90),
-            (48, 100, -30, 66, 3.1, 8, 0.74),
-            (48, 100, 22, 60, 3.0, 8, 0.68),
-            (86, 56, 8, 82, 3.7, 11, 0.96),
-            (86, 56, -24, 68, 3.2, 9, 0.78),
-            (86, 56, -54, 54, 2.9, 6, 0.66),
-        ],
-    ),
-    'bamboo_gate_5': bamboo_sprig_svg(
-        'gate', 'right', '0 0 210 155',
-        [('M 202 146 Q 170 108 134 72 Q 108 46 84 28', 1.25)],
-        [(154, 92, -135, 2.8), (118, 56, -138, 2.5)],
-        [
-            (154, 92, -168, 72, 3.5, 10, 0.88),
-            (154, 92, -138, 62, 3.1, 7, 0.70),
-            (118, 56, 174, 76, 3.6, 11, 0.94),
-            (118, 56, -148, 64, 3.1, 8, 0.76),
-            (118, 56, -118, 54, 2.8, 6, 0.64),
-        ],
-    ),
-    'bamboo_files_top': bamboo_sprig_svg(
-        'flank bamboo-sprig--flank-right', 'right', '0 0 190 150',
-        [('M 184 14 Q 154 48 122 86 Q 104 108 86 126', 1.20)],
-        [(148, 54, 132, 2.7), (114, 94, 134, 2.4)],
-        [
-            (148, 54, 166, 74, 3.4, 10, 0.90),
-            (148, 54, 140, 62, 3.0, 8, 0.72),
-            (114, 94, 154, 68, 3.3, 9, 0.86),
-            (114, 94, 180, 56, 2.9, 8, 0.68),
-            (114, 94, 124, 58, 2.9, 6, 0.66),
-        ],
-    ),
-    'bamboo_files_bot': bamboo_sprig_svg(
-        'flank bamboo-sprig--flank-left', 'left', '0 0 185 145',
-        [('M 6 136 Q 38 100 72 64 Q 90 44 108 28', 1.20)],
-        [(46, 92, -45, 2.6), (80, 56, -42, 2.4)],
-        [
-            (46, 92, -12, 70, 3.3, 10, 0.90),
-            (46, 92, 16, 58, 2.9, 8, 0.68),
-            (80, 56, -4, 74, 3.4, 10, 0.94),
-            (80, 56, -34, 58, 3.0, 7, 0.72),
-        ],
-    ),
-    'bamboo_craft_flank': bamboo_sprig_svg(
-        'flank bamboo-sprig--flank-left', 'left', '0 0 190 150',
-        [('M 6 140 Q 42 104 78 66 Q 98 46 116 28', 1.20)],
-        [(52, 94, -46, 2.7), (88, 56, -42, 2.5)],
-        [
-            (52, 94, -18, 72, 3.3, 9, 0.88),
-            (52, 94, 12, 60, 2.9, 8, 0.70),
-            (88, 56, -6, 76, 3.4, 10, 0.94),
-            (88, 56, -36, 60, 3.0, 7, 0.74),
-            (88, 56, 18, 54, 2.8, 6, 0.64),
-        ],
-    ),
-    'bamboo_install_flank': bamboo_sprig_svg(
-        'flank bamboo-sprig--flank-left', 'left', '0 0 180 140',
-        [('M 6 132 Q 38 96 72 60 Q 90 42 106 28', 1.15)],
-        [(46, 88, -46, 2.6), (78, 54, -44, 2.4)],
-        [
-            (46, 88, -14, 68, 3.2, 9, 0.86),
-            (46, 88, 16, 56, 2.8, 7, 0.68),
-            (78, 54, -4, 70, 3.3, 9, 0.92),
-            (78, 54, -34, 56, 2.9, 7, 0.72),
-        ],
-    ),
+# Bamboo · the sprigs of the Cloud Paper wallpaper, as vectors. Strokes and brush come from the pinned plugin (bamboo_layers
+# in its build-paper-grain.py), so a leaf here has the belly, the needle tip and the wash of a leaf in Orca.
+def _smooth(a, b, x):
+    t = min(1, max(0, (x - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+def _num(v, digits=1):
+    v = f'{v:.{digits}f}'.rstrip('0').rstrip('.')
+    return '0' if v in ('-0', '') else re.sub(r'^(-?)0\.', r'\1.', v)
+def _pair(x, y): return _num(x) + (' ' if not _num(y).startswith('-') else '') + _num(y)
+
+def bamboo_strokes():
+    """The wallpaper's paint calls: each twig opens a sprig with the leaves around it; the rest drift alone."""
+    source = ast.parse((ROOT / 'scripts/build-paper-grain.py').read_text(encoding='utf-8'))
+    body = next(n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == 'bamboo_layers').body
+    found = []
+    for call in (n.value for n in body if isinstance(n, ast.Expr) and isinstance(n.value, ast.Call)):
+        ink, (x, y, *shape) = call.args[0].id, [ast.literal_eval(v) for v in call.args[2:]]
+        named = {k.arg: ast.literal_eval(k.value) for k in call.keywords}
+        stroke = (ink, x, y, *shape, *([named['width'], named['strength'], named['nodes']] if named else [None]))
+        if named or math.dist((x, y), found[-1][0][1:3]) > 100: found.append([])
+        found[-1].append(stroke)
+    assert [len(f) for f in found] == [6, 4, 4, 5, 1, 1, 1, 1], 'The wallpaper has new sprigs'
+    return dict(zip(('a', 'b', 'c', 'd', 'leaf-1', 'leaf-2'), found))
+
+def bamboo_stroke(ink, x, y, length, angle, curve, width, strength, nodes):
+    """One brush stroke: nested outlines carry the soft edge, a gradient along the spine the ink running dry, and a glow
+    the wet middle. Drawn from the origin along +x at length 100, then moved into place."""
+    leaf = nodes is None
+    soft = .70 if leaf else .58
+    if leaf:
+        half = lambda s: width * max(0, math.sin(math.pi * s ** .68)) ** 1.18 * (1 - .16 * s)
+        knots, levels = (0, .025, .1, .26, .48, .74, 1), (1, .92, .84, .76)
+    else:
+        half = lambda s: width * (1.05 - .35 * s) + sum(.62 * width * math.exp(-((s - n) / .025) ** 2) for n in nodes)
+        knots, levels = sorted({0, .25, .6, 1} | {n + d for n in nodes for d in (-.06, -.025, 0, .025, .06) if n + d < 1}), (.88, .7)
+    count = max(math.ceil(length * 1.6), 64)
+    spine = [(0, 0)]
+    for i in range(count):
+        turn = curve * (i / (count - 1)) ** 2
+        spine.append((spine[-1][0] + math.cos(turn) / (count - 1), spine[-1][1] + math.sin(turn) / (count - 1)))
+    def at(s, reach):
+        i = min(count - 1, int(s * (count - 1))); f = s * (count - 1) - i
+        (x0, y0), (x1, y1) = spine[i], spine[i + 1]
+        turn, w = curve * s * s, reach * half(s) / length
+        return 100 * (x0 + (x1 - x0) * f - math.sin(turn) * w), 100 * (y0 + (y1 - y0) * f + math.cos(turn) * w)
+    def outline(level):
+        path, pen = '', None
+        for side in (level, -level):
+            ks = knots if side > 0 else knots[::-1]
+            for a, b in zip(ks, ks[1:]):
+                third, ends = (b - a) / 3, []
+                for s, sign in ((a, 1), (b, -1)):
+                    lo, hi = max(0, s - .004), min(1, s + .004)
+                    here, (x0, y0), (x1, y1) = at(s, side), at(lo, side), at(hi, side)
+                    ends.append((here, (here[0] + sign * third * (x1 - x0) / (hi - lo), here[1] + sign * third * (y1 - y0) / (hi - lo))))
+                (start, c0), (stop, c1) = ends
+                if pen is None: pen = tuple(round(v, 1) for v in start); path = 'M' + _pair(*pen)
+                steps = [_pair(c[0] - pen[0], c[1] - pen[1]) for c in (c0, c1, stop)]
+                path += 'c' + ''.join(t if i == 0 or t[0] == '-' else ' ' + t for i, t in enumerate(steps))
+                pen = tuple(round(q + round(v - q, 1), 1) for q, v in zip(pen, stop))
+        return path + 'z'
+    def wash(r): return (1 - _smooth(soft, soft + .34, r)) * (.86 + .14 * math.cos(math.pi * min(r, 1)))
+    marks, laid = '', 0
+    for level, inner in zip(levels, [*levels[1:], None]):
+        want = strength * .85 * wash((level + inner) / 2 if inner else min(level, soft) if leaf else .35)
+        marks += f'<path fill-opacity="{_num(1 - (1 - want) / (1 - laid), 3)}" d="{outline(level)}"/>'
+        laid = want
+    if leaf:
+        bow = _num(100 * curve * .42 ** 3 / 3)
+        marks += (f'<ellipse cx="42" cy="{bow}" rx="40" ry="{_num(80 * width / length)}" fill="url(#glow-{ink})" fill-opacity="{_num(strength * .3, 3)}"'
+                  f' transform="rotate({_num(math.degrees(curve * .42 ** 2))} 42 {bow})"/>')
+    size, turn = length / 100, angle
+    edge = [at(s, r) for s in (0, .1, .25, .5, .75, 1) for r in (1, -1)]
+    box = [(x + size * (u * math.cos(turn) - v * math.sin(turn)), y + size * (u * math.sin(turn) + v * math.cos(turn))) for u, v in edge]
+    return (f'<g fill="url(#ink-{ink if leaf else "twig"})" transform="translate({_num(x)} {_num(y)})rotate({_num(math.degrees(angle))})scale({_num(size, 2)})">{marks}</g>', box)
+
+def bamboo_ink():
+    fade = lambda color, stops: ''.join(f'<stop offset="{o}" stop-color="var({color})" stop-opacity="{a}"/>' for o, a in stops)
+    dry = ((0, 0), (.04, .5), (.08, 1), (.3, .9), (.6, .74), (1, .48))
+    wet = ((0, 1), (.35, .72), (.7, .24), (1, 0))
+    along = lambda name, color, stops: f'<linearGradient id="ink-{name}" gradientUnits="userSpaceOnUse" x2="100">{fade(color, stops)}</linearGradient>'
+    defs = along('primary', '--leaf', dry) + along('accent', '--leaf-pale', dry)
+    defs += along('twig', '--leaf', ((0, 0), (.07, .5), (.14, 1), (.76, .92), (.88, .46), (1, 0)))
+    defs += ''.join(f'<radialGradient id="glow-{n}">{fade(c, wet)}</radialGradient>' for n, c in (('primary', '--leaf'), ('accent', '--leaf-pale')))
+    boxes = {}
+    for name, strokes in bamboo_strokes().items():
+        marks, points = zip(*(bamboo_stroke(*stroke) for stroke in strokes))
+        xs, ys = zip(*(p for box in points for p in box))
+        x, y = math.floor(min(xs)) - 1, math.floor(min(ys)) - 1
+        boxes[name] = (x, y, math.ceil(max(xs)) + 1 - x, math.ceil(max(ys)) + 1 - y, strokes[0][1:3])
+        defs += f'<g id="sprig-{name}">{"".join(marks)}</g>'
+    return f'<svg class="bamboo-ink" width="0" height="0" aria-hidden="true"><defs>{defs}</defs></svg>', boxes
+BAMBOO_INK, SPRIGS = bamboo_ink()
+
+# Where they grow: (sprig, side, inset, top, width, turn°, mirrored, ink, from which window size). L and R measure from the
+# window, l and r from the text column (a negative inset reaches into the margin), c from the middle. Sizes: s everywhere,
+# p only in the one-column layouts, m only in the two-column ones, x only where the margins are wide.
+GROVE = {
+    'hero': (('d', 'R', -8, '62px', 300, -6, 0, 1, 'm'), ('b', 'R', -14, '166px', 146, 0, 0, 1, 'p'), ('c', 'L', -22, '64px', 142, 12, 0, .8, 'm'), ('leaf-1', 'c', -34, '128px', 66, -14, 0, .85, 'm'),
+             ('b', 'c', -52, 'calc(100% - 176px)', 166, 4, 0, .9, 'm'), ('a', 'R', 76, 'calc(100% - 142px)', 138, -16, 0, .85, 'm')),
+    'gate_1': (('d', 'R', 96, '-14px', 164, 8, 0, 1, 's'), ('c', 'c', 66, '34px', 112, -10, 0, .8, 'm')),
+    'focus': (('d', 'L', -10, '44%', 164, 0, 0, .95, 'm'), ('a', 'R', -8, '27%', 160, 4, 0, .95, 'm'), ('leaf-2', 'c', -96, '58px', 62, 8, 0, .8, 'm')),
+    'gate_2': (('a', 'L', 54, '-22px', 160, 0, 0, 1, 's'), ('leaf-1', 'c', 60, '96px', 64, 18, 0, .8, 'm')),
+    'files': (('c', 'c', -22, '34px', 116, 6, 0, .9, 'm'), ('c', 'R', -14, '-64px', 130, 6, 0, .9, 'p'),
+              *(('dbadcbad'[i], 'l', -112 - 6 * (i % 3), f'{7 + 11.6 * i:.1f}%', (150, 132, 144, 160)[i % 4], (0, 6, -10, 14)[i % 4], 'dbadcbad'[i] in 'ac', .95, 's' if i % 2 else 'm') for i in range(8)),
+              *(('adbcabdc'[i], 'r', -112 - 6 * (i % 3), f'{12.4 + 11.6 * i:.1f}%', (144, 156, 134, 150)[i % 4], (4, -6, 0, 10)[i % 4], 'adbcabdc'[i] in 'bd', .95, 'm' if i % 2 else 's') for i in range(8)),
+              *(('cadbca'[i], 'L', 18 + 14 * (i % 2), f'{4 + 16.4 * i:.1f}%', (190, 168, 206)[i % 3], (-8, 10, 4)[i % 3], i % 2, .8, 'x') for i in range(6)),
+              *(('bcadcd'[i], 'R', 22 + 12 * (i % 2), f'{9 + 16.4 * i:.1f}%', (184, 200, 172)[i % 3], (6, -12, 8)[i % 3], i % 2 == 0, .8, 'x') for i in range(6))),
+    'gate_3': (('d', 'R', 60, '-20px', 178, -4, 0, 1, 's'), ('leaf-2', 'c', 130, '78px', 66, -12, 0, .8, 'm')),
+    'craft': (('d', 'l', -114, '9%', 158, 4, 0, .95, 's'), ('a', 'r', -116, '31%', 152, 0, 0, .95, 'm'), ('b', 'l', -108, '56%', 146, -4, 0, .95, 'm'), ('c', 'r', -96, '79%', 150, -8, 0, .95, 's'),
+              ('a', 'L', 26, '30%', 196, 8, 1, .8, 'x'), ('b', 'R', 30, '55%', 190, 0, 1, .8, 'x')),
+    'gate_4': (('a', 'L', 78, '-16px', 158, 6, 0, 1, 's'), ('c', 'c', -44, '30px', 108, -12, 1, .8, 'm')),
+    'gallery': (('leaf-1', 'c', 44, '62px', 64, 4, 0, .8, 'm'), ('a', 'l', 14, '56%', 196, 6, 0, 1, 'm'), ('b', 'r', -110, '34%', 146, 0, 1, .95, 'm'), ('d', 'l', -142, '30%', 150, 0, 0, .9, 'm'),
+                ('c', 'R', 24, '64%', 196, 10, 1, .8, 'x')),
+    'gate_5': (('d', 'R', 84, '-34px', 158, 6, 0, 1, 's'), ('leaf-2', 'c', 96, '56px', 60, 14, 0, .8, 'm')),
+    'install': (('c', 'l', 210, '64%', 190, -6, 0, 1, 'm'), ('b', 'l', -64, '78%', 150, 0, 0, .9, 'm'), ('a', 'r', -114, '20%', 150, 4, 0, .95, 's'), ('d', 'L', 20, '12%', 188, -8, 0, .8, 'x')),
+    'appendix': (('d', 'R', 34, '-6px', 160, 0, 0, .9, 'm'), ('d', 'R', -10, '-70px', 150, 0, 0, .9, 'p'), ('a', 'c', -110, '34%', 140, -8, 0, .75, 'm'), ('leaf-1', 'r', 210, '70%', 62, 10, 0, .8, 'm'), ('b', 'l', -118, '56%', 150, 6, 0, .9, 'm')),
 }
+def grove(name):
+    out = ''
+    for i, (kind, side, inset, top, width, turn, mirrored, ink, size) in enumerate(GROVE[name]):
+        x, y, w, h, (fx, fy) = SPRIGS[kind]
+        cx, cy, lean = x + w / 2, y + h / 2, math.radians(turn)
+        dx, dy = (cx - fx if mirrored else fx - cx), fy - cy
+        root = (cx + dx * math.cos(lean) - dy * math.sin(lean) - x) / w, (cy + dx * math.sin(lean) + dy * math.cos(lean) - y) / h
+        edge = f'min({inset}px,7vw)' if inset > 0 else f'{inset}px'
+        place = {'L': f'left:{edge}', 'R': f'right:{edge}', 'c': f'left:calc(50% + {inset}px)',
+                 'l': f'left:calc(50% - var(--wrap) + {inset}px)', 'r': f'right:calc(50% - var(--wrap) + {inset}px)'}[side].replace('+ -', '- ')
+        pose = f'rotate({turn} {_num(cx)} {_num(cy)})' * bool(turn) + f'matrix(-1 0 0 1 {_num(2 * cx)} 0)' * bool(mirrored)
+        out += (f'<span class="bamboo-sprig" data-size="{size}" style="{place};top:{top};--w:{width}px;--ink:{_num(ink, 2)};--i:{i};--root:{root[0]:.0%} {root[1]:.0%}">'
+                f'<svg viewBox="{x} {y} {w} {h}"><use href="#sprig-{kind}"{f""" transform="{pose}" """.rstrip() if pose else ""}/></svg></span>')
+    return f'<div class="bamboo{" bamboo--gate" if name.startswith("gate") else ""}" aria-hidden="true">{out}</div>'
 craft_boundary_svg=inline_svg('docs/assets/craft-boundary.svg')
 craft_layer_visuals = (
     '<span class="cl-swatches"><i style="background:#F8F7F4"></i><i style="background:#E6CFA1"></i><i style="background:#AC4B2B"></i><i style="background:#1B1A18"></i></span>',
@@ -260,6 +223,48 @@ for fname in font_files+['OFL.txt','OFL-LXGWWenKai.txt','OFL-MapleMono.txt']:
     dest=font_out/fname
     if not dest.exists() or dest.read_bytes()!=payload:dest.write_bytes(payload)
 
+# The language switch happens in place. Each page carries the other language's words in a <template>, one entry for every
+# element that reads differently: [slot, words, …], where a number is the n-th written text node and a name is an attribute.
+# Both pages mark those elements with the same data-i, in document order.
+TOKEN = re.compile(r'<(script|style|noscript)\b.*?</\1>|<!--.*?-->|<[^>]+>|[^<]+', re.S)
+VOID = set('area base br col embed hr img input link meta source track wbr'.split())
+def pair_languages(pages):
+    a, b = ([m[0] for m in TOKEN.finditer(pages[lang])] for lang in ('en', 'zh'))
+    assert ''.join(a) == pages['en'] and ''.join(b) == pages['zh'] and len(a) == len(b)
+    words, texts, open_tags = {}, {}, []
+    def note(at, slot, x, y):
+        if x != y: words.setdefault(at, ([], []))[0].extend((slot, html.unescape(x))); words[at][1].extend((slot, html.unescape(y)))
+    for n, (x, y) in enumerate(zip(a, b)):
+        if x.startswith('</'):
+            assert x == y; open_tags.pop()
+        elif x.startswith('<'):
+            tag = re.match(r'<[\w!-]+', x)[0][1:].lower()
+            assert y.lower().startswith('<' + tag)
+            if tag in ('script', 'style', 'noscript') or tag.startswith('!'): continue
+            # <html lang>, the font preload and the family terms (categories and colors) have their own handling.
+            if not (tag == 'html' or 'rel="preload"' in x or 'class="style-pills"' in x):
+                for (name, v), (other, w) in zip(*(re.findall(r'([\w:-]+)="([^"]*)"', t) for t in (x, y)), strict=True):
+                    assert name == other
+                    if name not in ('data-c', 'data-f'): note(n, name, v, w)
+            if tag not in VOID and not x.endswith('/>'): open_tags.append(n)
+        elif x.strip():
+            at = open_tags[-1]
+            texts[at] = texts.get(at, -1) + 1
+            if 'class="style-meta"' not in a[at]: note(at, texts[at], x, y)
+    for k, at in enumerate(sorted(words)):
+        for page in (a, b): page[at] = re.sub(r'\s*/?>$', lambda m: f' data-i="{k}"{m[0]}', page[at])
+    def terms(name, own, other):
+        pairs = {fmt(copy[own][name][key]): fmt(copy[other][name][key]) for key in copy[own][name]}
+        assert len(set(pairs.values())) == len(pairs) == len(copy[own][name]), name
+        return pairs
+    for page, own, other, side in ((a, 'en', 'zh', 1), (b, 'zh', 'en', 0)):
+        pack = {'lang': copy[other]['lang'], 'here': copy[own]['filename'], 'page': copy[other]['filename'],
+                'words': [words[at][side] for at in sorted(words)], 'c': terms('categories', own, other), 'f': terms('colors', own, other)}
+        body = html.escape(json.dumps(pack, ensure_ascii=False, separators=(',', ':')), quote=False)
+        yield own, ''.join(page).replace('</body>', f'<template id="other-language">{body}</template>\n</body>')
+    print(f'Paired {len(words)} bilingual elements')
+
+pages = {}
 for lang, strings in copy.items():
     data = {k: esc(fmt(v)) for k, v in strings.items() if isinstance(v, str)}
     cats = strings['categories']
@@ -282,7 +287,7 @@ for lang, strings in copy.items():
         + '</ol>'
     )
     data['craft_boundary_svg']=craft_boundary_svg
-    data.update(BAMBOO_SVGS)
+    data.update({'bamboo_ink': BAMBOO_INK, **{'bamboo_' + name: grove(name) for name in GROVE}})
     stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
     stars=stats.get('githubStars') if stats else None
     data['gh_stars_snapshot']=str(stars) if type(stars) is int and stars >= 0 else ''
@@ -383,5 +388,7 @@ for lang, strings in copy.items():
     markup = re.sub(r'<script\b[^>]*>.*?</script>', '', out, flags=re.S)
     fields = set(re.findall(r'\{(\w+)\}', markup))
     assert fields == {'f', 'i', 'label', 'n', 'p', 'pattern', 'q'}, fields
-    (SITE_ROOT / 'docs' / strings['filename']).write_text(out, encoding='utf-8', newline='\n')
+    pages[lang] = out
+for lang, out in pair_languages(pages):
+    (SITE_ROOT / 'docs' / copy[lang]['filename']).write_text(out, encoding='utf-8', newline='\n')
 print(f'Built both languages: {len(copy["en"]["scenes"])} paired scenes, {len(style_groups)} icon families and {len(catalogue)} file patterns')

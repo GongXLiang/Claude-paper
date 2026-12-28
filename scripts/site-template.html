@@ -18,12 +18,12 @@
 <header class="nav" id="nav">
  <div class="nav-bar">
   <a class="brand" href="#main"><img src="assets/icon.png" width="26" height="26" alt=""><span>Claude Paper</span><small>THEME</small></a>
-  <nav class="nav-links" aria-label="{{navigation}}"><a href="#focus-story">{{nav_details}}</a><a href="#files">{{icons_nav}}</a><a href="#craft">{{nav_craft}}</a><a href="#gallery">{{preview}}</a></nav>
+  <nav class="nav-links" aria-label="{{navigation}}"><a href="#focus-story">{{nav_details}}</a><a href="#files">{{icons_nav}}</a><a href="#craft">{{nav_craft}}</a><a href="#gallery">{{preview}}</a><span class="paper-tab" aria-hidden="true"></span></nav>
   <div class="nav-actions">
-   <a class="nav-chip language-switch" data-language-link href="{{other_page}}" lang="{{other_lang}}" hreflang="{{other_lang}}" aria-label="{{switch_label}}"><span class="lang-reel"><span class="lang-curr">{{other_language}}</span><span class="lang-next" aria-hidden="true">{{current_language_short}}</span></span></a>
-   <button type="button" class="icon-btn" id="nav-theme-toggle" data-theme-toggle data-label-light="{{theme_toggle_light}}" data-label-dark="{{theme_toggle_dark}}" aria-label="{{theme_toggle_dark}}" hidden><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
-   <a class="btn btn-primary btn-sm nav-cta" href="#install">{{install}}</a>
-   <button type="button" class="icon-btn nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-drawer" aria-label="{{nav_menu}}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <a class="lang-switch" data-language-link href="{{other_page}}" lang="{{other_lang}}" hreflang="{{other_lang}}" aria-label="{{switch_label}}"><span class="paper-tab" aria-hidden="true"></span><span class="lang-words" aria-hidden="true"><b lang="en">EN</b><b lang="zh-CN">中</b></span></a>
+   <button type="button" class="icon-btn theme-toggle" id="nav-theme-toggle" data-theme-toggle data-label-light="{{theme_toggle_light}}" data-label-dark="{{theme_toggle_dark}}" aria-label="{{theme_toggle_dark}}"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+   <a class="btn btn-primary btn-sm nav-cta" href="#install"><span>{{install}}</span></a>
+   <button type="button" class="icon-btn nav-menu-btn" id="nav-menu-btn" aria-expanded="false" aria-controls="nav-drawer" aria-label="{{nav_menu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
   </div>
  </div>
  <nav class="nav-drawer" id="nav-drawer" aria-label="{{nav_menu}}" hidden>
@@ -35,6 +35,7 @@
  </nav>
 </header>
 <main id="main">
+{{bamboo_ink}}
 <section class="hero" aria-labelledby="title">
  {{bamboo_hero}}
  <div class="wrap hero-grid">
@@ -68,14 +69,15 @@
   </div>
  </div>
 </section>
+{{bamboo_gate_1}}
 <div class="fold-gate" data-gate="focus" data-dir="1" data-from=".hero-action" data-to="#focus-story .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
- {{bamboo_gate_1}}
  <span class="gate-emboss">{{gate_1_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
 <article class="focus-story sheet-plane-alt" id="focus-story" data-focus-mode="light" aria-labelledby="focus-title">
  <svg class="gate-trail" data-trail-for="focus" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ {{bamboo_focus}}
  <div class="wrap focus-pin">
   <div class="focus-head">
    <div class="focus-title-col">
@@ -161,16 +163,15 @@
   </div>
  </div>
 </article>
+{{bamboo_gate_2}}
 <div class="fold-gate" data-gate="files" data-dir="-1" data-from="#focus-story .lens-frame" data-to="#files .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
- {{bamboo_gate_2}}
  <span class="gate-emboss">{{gate_2_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
 <section class="specimens" id="files" aria-labelledby="files-title">
  <svg class="gate-trail" data-trail-for="files" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
- {{bamboo_files_top}}
- {{bamboo_files_bot}}
+ {{bamboo_files}}
  <div class="wrap">
   <div class="section-heading"><div><p class="eyebrow">{{files_eyebrow}}</p><h2 id="files-title">{{files_title_one}}<em class="ink-em">{{files_title_two}}</em></h2></div><p>{{files_intro}}</p></div>
   <div class="specimen-sheet">
@@ -203,15 +204,15 @@
   </div>
  </div>
 </section>
+{{bamboo_gate_3}}
 <div class="fold-gate" data-gate="craft" data-dir="1" data-from="#files .specimen-sheet" data-to="#craft .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
- {{bamboo_gate_3}}
  <span class="gate-emboss">{{gate_3_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
 <section class="craft-section sheet-plane-alt" id="craft" aria-labelledby="craft-heading">
  <svg class="gate-trail" data-trail-for="craft" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
- {{bamboo_craft_flank}}
+ {{bamboo_craft}}
  <div class="wrap craft-showcase">
   <div class="craft-hero">
    <div class="craft-copy">
@@ -250,14 +251,15 @@
   </div>
  </div>
 </section>
+{{bamboo_gate_4}}
 <div class="fold-gate" data-gate="gallery" data-dir="-1" data-from="#craft .craft-bento" data-to="#gallery .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
- {{bamboo_gate_4}}
  <span class="gate-emboss">{{gate_4_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
 <section class="showcase" id="gallery" aria-label="{{gallery_label}}">
  <svg class="gate-trail" data-trail-for="gallery" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
+ {{bamboo_gallery}}
  <div class="wrap section-heading showcase-heading"><div><p class="eyebrow">{{gallery_eyebrow}}</p><h2>{{gallery_heading_one}}<em class="ink-em">{{gallery_heading_two}}</em></h2></div><p>{{gallery_intro}}</p></div>
  <div class="wrap folded-layout">
   <div class="plate-index scene-tabs" role="tablist" aria-label="{{scenes_label}}">{{tabs_html}}</div>
@@ -277,15 +279,15 @@
  </div>
  <noscript><div class="static-scenes"><p>{{static_gallery}}</p>{{static_links_html}}</div></noscript>
 </section>
+{{bamboo_gate_5}}
 <div class="fold-gate fold-gate--short" data-gate="install" data-dir="1" data-from="#gallery .plate-frame" data-to="#install .eyebrow" aria-hidden="true">
  <div class="gate-band"></div>
- {{bamboo_gate_5}}
  <span class="gate-emboss">{{gate_5_num}}</span>
  <svg class="gate-svg"><path class="gate-path"/><path class="gate-hi"/><path class="gate-arrow"/></svg>
 </div>
 <section class="install-band sheet-plane-alt" id="install" aria-labelledby="install-title">
  <svg class="gate-trail" data-trail-for="install" aria-hidden="true"><path class="gate-path"/><path class="gate-arrow"/></svg>
- {{bamboo_install_flank}}
+ {{bamboo_install}}
  <div class="wrap install-layout">
   <div class="install-intro">
    <p class="eyebrow">{{install_eyebrow}}</p>
@@ -312,6 +314,7 @@
  </div>
 </section>
 <section class="appendix" aria-labelledby="refs-title">
+ {{bamboo_appendix}}
  <div class="wrap appendix-refs">
   <p class="eyebrow refs-eyebrow" id="refs-title">{{refs_eyebrow}}</p>
   <details id="scope"><summary>{{scope_title}}</summary><p>{{scope_intro}}</p><div class="table-scroll"><table><caption class="sr-only">{{scope_caption}}</caption><thead><tr><th>{{scope}}</th><th>Claude Paper</th></tr></thead><tbody>{{scope_rows_html}}</tbody></table></div></details>

@@ -96,8 +96,8 @@ changes releases. Browser/native visual acceptance remains a separate check.
 Run browser checks on both language pages with the local preview open.
 
 - Evaluate `scripts/check-browser.js` in the page to check the purpose and color lenses over the 180 icon families, the file search, the 16/20 px toggle and the optical loupe. Test the floating loupe on desktop, its dock at 360 px and the listbox with a keyboard.
-- Evaluate `scripts/check-motion.js` with normal motion. Run `scripts/check-plate-motion.js` in the page with normal and reduced motion for ten checks of the Folded Light crease and 103° develop sweep.
-- Run `node scripts/check-language-hop.js` separately for nine cross-page Bookmark Hop and theme-lock scenarios. It resolves Playwright via `PLAYWRIGHT_MODULE` or Node module resolution, accepts `CHROME_PATH` for Chrome and starts and stops its own local server over `docs/`.
+- Evaluate `scripts/check-motion.js` with normal motion. It follows the theme sweep frame by frame in both directions, the shadows of the Hero cards inside it, and the color transitions that replace it in browsers without view transitions. Run `scripts/check-plate-motion.js` in the page with normal and reduced motion for ten checks of the Folded Light crease and 103° develop sweep.
+- Run `node scripts/check-language-hop.js` separately for eleven language and theme-lock scenarios. English and Chinese switch inside the page (both texts ship in each file), so it checks that nothing reloads or dims, that no box of the menu moves and that the reading position holds. Pages whose text was rewritten by a browser translation still take the Bookmark Hop to the other file. It resolves Playwright via `PLAYWRIGHT_MODULE` or Node module resolution, accepts `CHROME_PATH` for Chrome and starts and stops its own local server over `docs/`.
 
 Also verify native captures, 360 px layout, no-JS, reduced motion, actual keyboard input, image-load failure, slow decode, manual scene selection during pinned scroll, and lightbox zoom. Observe icon recognizability at 16/20 px; geometry uniqueness is not proof of perceptual distinction.
 

@@ -54,7 +54,9 @@
         await new Promise(requestAnimationFrame);
       }
       assert(monotone(values,dir), scene + ' monotonic sweep');
-      if (toggle) assert(new Set(folds).size > 2 && crease() === 44,'theme changes crease without restarting sweep');
+      // Phones rest the crease in the middle under both themes; wider pages move it to the night position.
+      if (toggle) assert(innerWidth <= 700 ? folds.every(v => v === 50) : new Set(folds).size > 2 && crease() === 44,
+        'theme changes crease without restarting sweep');
     }
     await rest(scene);
   }
