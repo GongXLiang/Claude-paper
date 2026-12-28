@@ -37,13 +37,14 @@
     clearTimeout(statusTimer); status.classList.toggle('is-error', error); status.textContent = text;
     statusTimer = setTimeout(() => {status.textContent = ''; status.classList.remove('is-error');}, 5000);
   }
-  async function syncFocusImage(mode) {
+  async function syncFocusImage(mode, {initial = false} = {}) {
     const focusEl = $('#focus-story');
     if (focusEl) focusEl.dataset.focusMode = mode;
     if (!focusImage) return;
     const seq = ++focusImgSeq;
-    const targetRel = mode === 'dark' ? 'assets/cover-scene-large.png' : 'assets/cover-scene-light-large.png';
+    const targetRel = mode === 'dark' ? 'assets/cover-scene-large.webp' : 'assets/cover-scene-light-large.webp';
     if (focusImage.getAttribute('src') === targetRel) return;
+    if (initial) {focusImage.src = targetRel; return;}
     const probe = new Image();
     probe.src = targetRel;
     try {
@@ -96,13 +97,55 @@
   });
   range.addEventListener('keydown', stopScrub);
 
-  function applyTheme(mode) {
+  const heroSheetsWrap = $('.hero-sheets');
+  const heroSheetButtons = [...document.querySelectorAll('[data-hero-sheet]')];
+  let heroDrag = null, heroSwapTimer = 0, heroSwapSeq = 0, suppressHeroClick = false;
+  const heroRubberBand = (delta, limit) => limit * Math.tanh(delta / limit);
+  function cancelHeroDrag() {
+    if (!heroDrag) return;
+    const {card, pointerId, back} = heroDrag;
+    heroDrag = null;
+    card.removeAttribute('data-dragging');
+    card.style.removeProperty('transform');
+    if (back) back.style.removeProperty('transform');
+    if (card.hasPointerCapture?.(pointerId)) card.releasePointerCapture(pointerId);
+  }
+  function swapHero(dx = 0, dy = 0, restoreFocus = false) {
+    cancelHeroDrag();
+    clearTimeout(heroSwapTimer);
+    const seq = ++heroSwapSeq;
+    const currentMode = root.dataset.theme;
+    const nextMode = opposite();
+    const outCard = heroSheetButtons.find(b => b.dataset.heroSheet === currentMode);
+    const inCard = heroSheetButtons.find(b => b.dataset.heroSheet === nextMode);
+    heroSheetButtons.forEach(b => {b.removeAttribute('data-swapping'); b.style.removeProperty('transform');});
+    if (outCard && !reducedMotion.matches) {
+      const mag = Math.hypot(dx, dy);
+      const ax = mag > 8 ? (dx / mag) * 76 : 68;
+      const ay = mag > 8 ? (dy / mag) * 44 : -26;
+      const rot = ax >= 0 ? 5.5 : -5.5;
+      outCard.setAttribute('data-swapping', '');
+      outCard.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 24px) rotate(${rot}deg) scale(.99)`;
+      chooseTheme(nextMode);
+      heroSwapTimer = setTimeout(() => {
+        if (seq !== heroSwapSeq) return;
+        outCard.removeAttribute('data-swapping');
+        outCard.style.removeProperty('transform');
+      }, 150);
+    } else {
+      chooseTheme(nextMode);
+    }
+    if (restoreFocus && inCard) inCard.focus({preventScroll: true});
+  }
+
+  function applyTheme(mode, {initial = false} = {}) {
     if (mode !== root.dataset.theme) triggerLightSweep(mode);
     root.dataset.theme = panel.dataset.mode = mode;
     $('meta[name="theme-color"]').content = mode === 'light' ? '#F8F7F4' : '#1B1A18';
     navThemeToggle.setAttribute('aria-label', mode === 'dark' ? navThemeToggle.dataset.labelLight : navThemeToggle.dataset.labelDark);
     for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    syncFocusImage(mode);
+    for (const sheet of heroSheetButtons) sheet.toggleAttribute('data-front', sheet.dataset.heroSheet === mode);
+    syncFocusImage(mode, {initial});
     if (!userMoved) setCrease(rest());
     else updateLink();
   }
@@ -117,14 +160,60 @@
   navThemeToggle.addEventListener('click', () => chooseTheme(opposite()));
   for (const button of modes) {
     const warm = () => {
-      if (!navigator.connection?.saveData) new Image().src = $('[data-hero-sheet="' + button.dataset.mode + '"] img').src;
+      if (!navigator.connection?.saveData) {
+        new Image().src = button.dataset.mode === 'dark' ? 'assets/cover-scene-large.webp' : 'assets/cover-scene-light-large.webp';
+      }
     };
     button.addEventListener('pointerenter', warm, {once:true});
     button.addEventListener('focus', warm, {once:true});
     button.addEventListener('click', () => chooseTheme(button.dataset.mode));
   }
-  for (const button of document.querySelectorAll('[data-hero-sheet]')) {
-    button.addEventListener('click', () => chooseTheme(button.dataset.heroSheet === root.dataset.theme ? opposite() : button.dataset.heroSheet));
+  for (const button of heroSheetButtons) {
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || heroDrag || !button.hasAttribute('data-front')) return;
+      suppressHeroClick = false;
+      const w = heroSheetsWrap?.offsetWidth || 600;
+      const limit = clamp(w * 0.26, 96, 160);
+      const threshold = clamp(w * 0.13, 48, 82);
+      const back = heroSheetButtons.find(b => b !== button);
+      const cs = getComputedStyle(heroSheetsWrap);
+      const frontSlot = cs.getPropertyValue('--front-slot').trim();
+      const backSlot = cs.getPropertyValue('--back-slot').trim();
+      heroDrag = {card: button, back, pointerId: event.pointerId, x: event.clientX, y: event.clientY, start: performance.now(), limit, threshold, frontSlot, backSlot};
+      button.setAttribute('data-dragging', '');
+      if (event.isTrusted && button.setPointerCapture) button.setPointerCapture(event.pointerId);
+    });
+    button.addEventListener('pointermove', event => {
+      if (!heroDrag || event.pointerId !== heroDrag.pointerId) return;
+      const dx = event.clientX - heroDrag.x, dy = event.clientY - heroDrag.y;
+      const rx = heroRubberBand(dx, heroDrag.limit), ry = heroRubberBand(dy, heroDrag.limit);
+      heroDrag.card.style.transform = `${heroDrag.frontSlot} translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 14px) rotate(${(rx * 0.045).toFixed(2)}deg)`;
+      if (heroDrag.back) {
+        const pull = clamp(Math.hypot(rx, ry) / heroDrag.threshold, 0, 1);
+        const bx = -pull * 10, by = -pull * 10, br = -pull * 0.7;
+        heroDrag.back.style.transform = `${heroDrag.backSlot} translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, ${(pull * 16).toFixed(1)}px) rotate(${br.toFixed(2)}deg)`;
+      }
+    });
+    button.addEventListener('pointerup', event => {
+      if (!heroDrag || event.pointerId !== heroDrag.pointerId) return;
+      const dx = event.clientX - heroDrag.x, dy = event.clientY - heroDrag.y;
+      const dist = Math.hypot(dx, dy);
+      const speed = dist / Math.max(1, performance.now() - heroDrag.start);
+      const {threshold} = heroDrag;
+      cancelHeroDrag();
+      suppressHeroClick = true;
+      if (dist < 6 || dist > threshold || (speed > 0.55 && dist > 24)) swapHero(dx, dy, false);
+    });
+    for (const type of ['pointercancel', 'lostpointercapture']) {
+      button.addEventListener(type, event => {
+        if (heroDrag && event.pointerId === heroDrag.pointerId) cancelHeroDrag();
+      });
+    }
+    button.addEventListener('click', event => {
+      if (suppressHeroClick && event.detail) {suppressHeroClick = false; event.preventDefault(); return;}
+      suppressHeroClick = false;
+      swapHero(0, 0, event.detail === 0);
+    });
   }
   darkPreference.addEventListener('change', event => {
     if (!chosen) applyTheme(event.matches ? 'dark' : 'light');
@@ -503,7 +592,7 @@
     if (!touched) place();
   }
 
-  applyTheme(root.dataset.theme);
+  applyTheme(root.dataset.theme, {initial:true});
   go(tabs.find(tab => tab.dataset.scene === params.get('scene')) || tabs[0], {initial:true});
   languageLink.href = languageHref({withHash:true});
   // Navigation scrolled state, active chapter underline, and mobile frosted drawer
@@ -751,10 +840,44 @@
   const searchInput = $('#style-search'), resultLine = $('.style-result'), emptyLine = $('.style-empty');
   styleCards.forEach((card, i) => {card.dataset.slotIdx = i;});
 
-  // Keep icon cards settled (preserving ScrollTrigger.refresh) and highlight the active sticky index tab.
-  let gridRaf = 0;
+  // Sticky category index + R9 mobile collapsible groups + NeoRead fast bottom-edge scroll-to-settle
+  let gridOwner = null, gridRaf = 0;
+  const expandedMobileGroups = new Set();
+  const foldMoreText = styleStats.dataset.moreText || 'Show {n} more families';
+  const foldLessText = styleStats.dataset.lessText || 'Show fewer';
   function clearGridInline() {
     for (const el of styleCards) {el.style.removeProperty('transform'); el.style.removeProperty('opacity');}
+  }
+  function syncMobileFold() {
+    for (const btn of styleGrid.querySelectorAll('.style-more')) btn.remove();
+    for (const card of styleCards) card.classList.remove('is-folded');
+    if (!narrow.matches || searchInput.value.trim()) return;
+    const lens = styleGrid.dataset.lens;
+    const attr = lens === 'color' ? 'hue' : 'purpose';
+    for (const head of sectionHeads) {
+      if (head.hidden || head.dataset.lensFor !== lens) continue;
+      const key = head.dataset.key;
+      const cards = [...styleGrid.children].filter(el => el.classList.contains('style-card') && !el.hidden && el.dataset[attr] === key);
+      if (cards.length <= 6) continue;
+      const groupId = `${lens}:${key}`;
+      const isExpanded = expandedMobileGroups.has(groupId);
+      if (!isExpanded) {
+        for (let i = 6; i < cards.length; i++) cards[i].classList.add('is-folded');
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'style-more';
+      btn.dataset[attr] = key;
+      btn.setAttribute('aria-expanded', String(isExpanded));
+      btn.textContent = isExpanded ? foldLessText : foldMoreText.replace('{n}', String(cards.length - 6));
+      btn.addEventListener('click', () => {
+        if (expandedMobileGroups.has(groupId)) expandedMobileGroups.delete(groupId);
+        else expandedMobileGroups.add(groupId);
+        syncMobileFold();
+        scheduleGridRebuild();
+      });
+      cards.at(-1).after(btn);
+    }
   }
   const indexLinks = [...styleStats.querySelectorAll('.style-index a')];
   let activeIndexHash = '';
@@ -772,25 +895,76 @@
     }
     const hash = active ? '#' + active.id : '';
     for (const a of indexLinks) {
-      if (hash && a.hash === hash && !a.parentElement.hidden) a.setAttribute('aria-current', 'location');
+      const navHost = a.closest('.style-index');
+      if (hash && a.hash === hash && navHost && !navHost.hidden) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     }
-    if (nav && hash && hash !== activeIndexHash && nav.scrollWidth > nav.clientWidth) {
-      const cur = nav.querySelector('a[aria-current]');
-      if (cur) {
-        const targetLeft = cur.offsetLeft - (nav.clientWidth - cur.offsetWidth) / 2;
-        nav.scrollTo({left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+    if (nav && hash && hash !== activeIndexHash) {
+      const scroller = nav.querySelector('.style-index-pills') || nav;
+      if (scroller.scrollWidth > scroller.clientWidth) {
+        const cur = scroller.querySelector('a[aria-current]');
+        if (cur) {
+          const targetLeft = cur.offsetLeft - (scroller.clientWidth - cur.offsetWidth) / 2;
+          scroller.scrollTo({left: Math.max(0, targetLeft), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+        }
       }
     }
     activeIndexHash = hash;
   }
   window.addEventListener('scroll', updateStyleIndex, {passive: true});
   window.addEventListener('resize', updateStyleIndex, {passive: true});
+  narrow.addEventListener('change', () => {syncMobileFold(); scheduleGridRebuild();});
+  syncMobileFold();
   updateStyleIndex();
   function rebuildGrid() {
     gridRaf = 0;
+    gridOwner?.revert();
+    gridOwner = null;
     clearGridInline();
-    window.ScrollTrigger?.refresh();
+    const st = window.ScrollTrigger;
+    if (!window.gsap || !st || reducedMotion.matches || navigator.connection?.saveData || searchInput.value.trim()) {
+      st?.refresh();
+      updateStyleIndex();
+      return;
+    }
+    const visible = [...styleGrid.children].filter(el => el.classList.contains('style-card') && !el.hidden && !el.classList.contains('is-folded'));
+    if (!visible.length || !styleGrid.clientWidth) {st.refresh(); updateStyleIndex(); return;}
+    const base = styleGrid.getBoundingClientRect();
+    // Tight NeoRead-style settle band: enter tilted near 97% vh, 100% straight by 75% vh.
+    const travel = Math.max(120, innerHeight * 0.22);
+    const span = base.height + travel;
+    const dur = Math.max(0.03, travel / span);
+    const items = [];
+    for (let i = 0; i < visible.length; i++) {
+      const card = visible[i];
+      if (card.open) continue;
+      const r = card.getBoundingClientRect();
+      const x0 = r.left - base.left;
+      const slot = Number(card.dataset.slotIdx ?? i);
+      const a = slot * 2.39996;
+      let rawDx = Math.cos(a) * Math.min(18, 0.02 * base.width);
+      if (x0 < 20 && rawDx < 0) rawDx = Math.abs(rawDx);
+      if (base.width - x0 - r.width < 20 && rawDx > 0) rawDx = -Math.abs(rawDx);
+      const dx = Math.max(-x0, Math.min(base.width - x0 - r.width, rawDx));
+      const dy = 18 + 16 * Math.abs(Math.sin(a));
+      const rot = (3.5 + 3.0 * Math.abs(Math.cos(a * 1.7))) * (Math.sin(a) >= 0 ? 1 : -1);
+      const at = Math.max(0, Math.min(1 - dur, (r.top - base.top) / span));
+      items.push({target: card, at, from: {x: dx, y: dy, rotation: rot, opacity: 0.78}});
+    }
+    if (!items.length) {st.refresh(); updateStyleIndex(); return;}
+    gridOwner = gsap.context(() => {
+      const tl = gsap.timeline({paused: true});
+      tl.to({v: 0}, {v: 1, duration: 1, ease: 'none'}, 0);
+      for (const item of items) {
+        tl.fromTo(item.target, item.from, {x: 0, y: 0, rotation: 0, opacity: 1, duration: dur, ease: 'power2.out'}, item.at);
+      }
+      st.create({
+        trigger: styleGrid, start: 'top 97%', end: 'bottom 75%',
+        animation: tl, scrub: true, invalidateOnRefresh: true
+      });
+    });
+    st.sort();
+    st.refresh();
     updateStyleIndex();
   }
   function scheduleGridRebuild() {
@@ -882,6 +1056,7 @@
     emptyLine.hidden = !q || !!families;
     const note = emptyLine.querySelector('span');
     note.textContent = note.dataset.text.replace('{q}', raw);
+    syncMobileFold();
     scheduleGridRebuild();
   }
   searchInput.addEventListener('input', applySearch);
@@ -899,6 +1074,7 @@
 
   function setupLoupe(sheet) {
     const loupe = $('#loupe'), toggle = $('#loupe-toggle'), hint = $('.loupe-hint'), close = $('.loupe-close');
+    const toggles = [...sheet.querySelectorAll('[data-loupe-toggle]')];
     const coarse = matchMedia('(hover: none), (max-width: 700px)');
     const separator = ' · ';
     let on = false, pinned, active, target, hideTimer, announcement, raf;
@@ -931,7 +1107,7 @@
     }
     function setEnabled(value) {
       on = value;
-      toggle.setAttribute('aria-pressed', String(on));
+      for (const btn of toggles) btn.setAttribute('aria-pressed', String(on));
       sheet.toggleAttribute('data-loupe', on);
       hint.hidden = !on;
       if (!on) hide(true);
@@ -941,7 +1117,7 @@
       setEnabled(false);
       toggle.focus({preventScroll:true});
     }
-    toggle.addEventListener('click', () => setEnabled(!on));
+    for (const btn of toggles) btn.addEventListener('click', () => setEnabled(!on));
     close.addEventListener('click', dismiss);
     coarse.addEventListener('change', () => {hide(true); syncLayout();});
     syncLayout();
@@ -1009,7 +1185,7 @@
       hideTimer = setTimeout(() => hide(), 80);
     });
     document.addEventListener('click', event => {
-      if (!on || loupe.contains(event.target)) return;
+      if (!on || loupe.contains(event.target) || event.target.closest('[data-loupe-toggle]')) return;
       const t = event.target.closest('[data-k]') || event.target.closest('summary')?.querySelector('.style-row');
       const same = t && t === pinned;
       unpin();
@@ -1116,12 +1292,23 @@
         if (dy > B + 8 && dy < B + 260) H = dy;
       }
       const s = Number(st.gate.dataset.dir) || 1;
-      const m = clampX(W * 0.5 + s * Math.min(0.24 * W, 280));
-      const u = Math.min(0.036 * W, 0.08 * H, 30);
-      const c1 = clampX(m - 1.2 * s * u), c2 = clampX(m + 0.9 * s * u), c3 = clampX(m + 0.3 * s * u);
+      const spanX = x0 - x1;
+      const cx1 = clampX(x0 + s * Math.min(0.08 * W, 96));
+      const cy1 = 0.44 * H;
+      const cx2 = clampX(x1 + Math.sign(spanX || 1) * Math.min(Math.abs(spanX) * 0.36 + 24, 0.14 * W));
+      const cy2 = 0.52 * H;
+      const d = `M ${x0.toFixed(1)},0 C ${cx1.toFixed(1)},${cy1.toFixed(1)} ${cx2.toFixed(1)},${cy2.toFixed(1)} ${x1.toFixed(1)},${H.toFixed(1)}`;
       const yc = x => s === 1 ? B * (1 - x / W) : B * x / W;
-      const d = `M ${x0.toFixed(1)},0 C ${x0.toFixed(1)},${(.5 * yc(m)).toFixed(1)} ${c1.toFixed(1)},${(.78 * yc(m)).toFixed(1)} ${m.toFixed(1)},${yc(m).toFixed(1)} L ${c2.toFixed(1)},${yc(c2).toFixed(1)} C ${c3.toFixed(1)},${(.68 * H).toFixed(1)} ${x1.toFixed(1)},${(.78 * H).toFixed(1)} ${x1.toFixed(1)},${H.toFixed(1)}`;
-      const hiX0 = clampX(m - 3.0 * s * u), hiX1 = clampX(m + 3.2 * s * u);
+      const bezX = t => (1 - t) ** 3 * x0 + 3 * (1 - t) ** 2 * t * cx1 + 3 * (1 - t) * t ** 2 * cx2 + t ** 3 * x1;
+      const bezY = t => 3 * (1 - t) ** 2 * t * cy1 + 3 * (1 - t) * t ** 2 * cy2 + t ** 3 * H;
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        if (bezY(mid) < yc(bezX(mid))) lo = mid; else hi = mid;
+      }
+      const mx = bezX((lo + hi) / 2);
+      const halfSpan = Math.min(0.11 * W, 110);
+      const hiX0 = clampX(mx - halfSpan), hiX1 = clampX(mx + halfSpan);
       const hiD = `M ${hiX0.toFixed(1)},${yc(hiX0).toFixed(1)} L ${hiX1.toFixed(1)},${yc(hiX1).toFixed(1)}`;
       st.B = B;
       st.gateSvg.setAttribute('viewBox', `0 0 ${W} ${B}`);
@@ -1274,16 +1461,15 @@
         ));
       }
 
-      // Craft 4-layer stationery stack (sequentially stacks onto SVG base Y)
+      // Craft 4-layer pure-data HTML card stack
       if (craftLayers.length === 4) {
-        const baseY = [0, 8, 18, 26];
         const stackTl = gsap.timeline({
           scrollTrigger: {trigger: '.craft-stage', start: 'top 92%', end: 'top 34%', scrub: true, invalidateOnRefresh: true}
         });
         craftLayers.forEach((layer, i) => {
           stackTl.fromTo(layer,
-            {x: 16, y: baseY[i] - 38, scale: 0.94, opacity: 0.12, transformOrigin: 'center center'},
-            {x: 0, y: baseY[i], scale: 1, opacity: 1, duration: 0.44, ease: 'power2.out'},
+            {x: 14, y: -24, scale: 0.96, opacity: 0.2, transformOrigin: 'center center'},
+            {x: 0, y: 0, scale: 1, opacity: 1, duration: 0.44, ease: 'power2.out'},
             i * 0.22
           );
         });
@@ -1333,7 +1519,101 @@
     scheduleGridRebuild();
   }
 
+  // Add-on #8 · Interactive pale-gold bamboo sprigs (pointer parallax + click rustle + drifting leaf motes)
+  const bambooSprigs = [...document.querySelectorAll('.bamboo-sprig')];
+  if (bambooSprigs.length) {
+    const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+    let moteLayer = null, parallaxRaf = 0, lastPx = 0, lastPy = 0;
+    const ensureMoteLayer = () => {
+      if (!moteLayer) {
+        moteLayer = document.createElement('div');
+        moteLayer.className = 'bamboo-motes';
+        moteLayer.setAttribute('aria-hidden', 'true');
+        document.body.append(moteLayer);
+      }
+      return moteLayer;
+    };
+    const spawnLeafMotes = (cx, cy) => {
+      if (reducedMotion.matches) return;
+      const host = ensureMoteLayer();
+      const count = 2 + Math.floor(Math.random() * 2);
+      while (host.childElementCount + count > 12 && host.firstElementChild) host.firstElementChild.remove();
+      for (let i = 0; i < count; i++) {
+        const mote = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        mote.setAttribute('viewBox', '0 0 24 12');
+        mote.setAttribute('class', 'bamboo-mote');
+        mote.setAttribute('aria-hidden', 'true');
+        const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        leaf.setAttribute('d', 'M1 6 Q10 1 23 6 Q11 11 1 6 Z');
+        leaf.setAttribute('fill', 'currentColor');
+        mote.append(leaf);
+        const dir = i % 2 === 0 ? -1 : 1;
+        const dx = dir * (22 + Math.random() * 22);
+        const dy = 88 + Math.random() * 56;
+        const r0 = -18 + Math.random() * 36;
+        const r1 = r0 + dir * (22 + Math.random() * 18);
+        const r2 = r1 + dir * (26 + Math.random() * 24);
+        const dur = 2.1 + Math.random() * 0.7;
+        mote.style.left = (cx - 9 + (Math.random() - 0.5) * 28).toFixed(1) + 'px';
+        mote.style.top = (cy - 5 + (Math.random() - 0.5) * 18).toFixed(1) + 'px';
+        mote.style.setProperty('--dx', dx.toFixed(1) + 'px');
+        mote.style.setProperty('--dy', dy.toFixed(1) + 'px');
+        mote.style.setProperty('--r0', r0.toFixed(1) + 'deg');
+        mote.style.setProperty('--r1', r1.toFixed(1) + 'deg');
+        mote.style.setProperty('--r2', r2.toFixed(1) + 'deg');
+        mote.style.setProperty('--dur', dur.toFixed(2) + 's');
+        mote.style.setProperty('--mote-op', (0.36 + Math.random() * 0.12).toFixed(2));
+        const cleanup = () => mote.remove();
+        mote.addEventListener('animationend', cleanup, {once: true});
+        setTimeout(cleanup, Math.ceil(dur * 1000) + 120);
+        host.append(mote);
+      }
+    };
+    const rustleTimers = new WeakMap();
+    bambooSprigs.forEach(sprig => {
+      sprig.addEventListener('click', event => {
+        if (reducedMotion.matches) return;
+        const prev = rustleTimers.get(sprig);
+        if (prev) clearTimeout(prev);
+        sprig.classList.remove('is-rustling');
+        void sprig.offsetWidth;
+        sprig.classList.add('is-rustling');
+        rustleTimers.set(sprig, setTimeout(() => sprig.classList.remove('is-rustling'), 720));
+        const rect = sprig.getBoundingClientRect();
+        const cx = event.clientX || (rect.left + rect.width * 0.5);
+        const cy = event.clientY || (rect.top + rect.height * 0.45);
+        spawnLeafMotes(cx, cy);
+      });
+    });
+    const resetParallax = () => {
+      for (const s of bambooSprigs) {s.style.removeProperty('--px'); s.style.removeProperty('--py');}
+    };
+    window.addEventListener('pointermove', event => {
+      if (!finePointer.matches || reducedMotion.matches) return;
+      lastPx = event.clientX / Math.max(1, innerWidth) - 0.5;
+      lastPy = event.clientY / Math.max(1, innerHeight) - 0.5;
+      if (parallaxRaf) return;
+      parallaxRaf = requestAnimationFrame(() => {
+        parallaxRaf = 0;
+        for (let i = 0; i < bambooSprigs.length; i++) {
+          const sign = bambooSprigs[i].closest('[data-dir="-1"]') ? -1 : 1;
+          bambooSprigs[i].style.setProperty('--px', (lastPx * 10 * sign).toFixed(2) + 'px');
+          bambooSprigs[i].style.setProperty('--py', (lastPy * 8).toFixed(2) + 'px');
+        }
+      });
+    }, {passive: true});
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) {
+        resetParallax();
+        for (const s of bambooSprigs) s.classList.remove('is-rustling');
+        moteLayer?.replaceChildren();
+      }
+    });
+  }
+
   reducedMotion.addEventListener('change', event => {
+    gridOwner?.revert();
+    gridOwner = null;
     scheduleGridRebuild();
     if (event.matches) {
       activeSweep?.finish();

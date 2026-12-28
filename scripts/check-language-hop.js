@@ -24,7 +24,7 @@ function chrome() {
 async function serve() {
   const docs = resolve(__dirname, '../docs');
   const mime = {'.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'text/javascript',
-    '.woff2':'font/woff2', '.svg':'image/svg+xml', '.png':'image/png', '.json':'application/json'};
+    '.woff2':'font/woff2', '.svg':'image/svg+xml', '.png':'image/png', '.webp':'image/webp', '.json':'application/json'};
   const server = createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const path = resolve(docs, '.' + (url.pathname === '/' ? '/index.html' : url.pathname));

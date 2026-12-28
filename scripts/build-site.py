@@ -70,8 +70,13 @@ def fmt(value): return value.format_map(Keep(counts))
 def inline_svg(path):
     raw=(SITE_ROOT/path).read_text(encoding='utf-8').strip()
     return re.sub(r'^<svg\b[^>]*?>',lambda m:m.group(0).replace(' xmlns="http://www.w3.org/2000/svg"',''),raw,count=1)
-craft_layers_svg=inline_svg('docs/assets/craft-layers.svg')
 craft_boundary_svg=inline_svg('docs/assets/craft-boundary.svg')
+craft_layer_visuals = (
+    '<span class="cl-swatches"><i style="background:#F8F7F4"></i><i style="background:#E6CFA1"></i><i style="background:#AC4B2B"></i><i style="background:#1B1A18"></i></span>',
+    '<span class="cl-diff"><span class="cl-diff-add">+24</span><span class="cl-diff-del">-12</span></span><span class="cl-bars"><i></i><i></i><i></i></span>',
+    '<span class="cl-icons">' + ''.join(f'<span class="cl-icon">{glyph(p)}</span>' for p in ('icons/folder.svg', 'icons/files/extension-ts.svg', 'icons/files/extension-md.svg')) + '</span>',
+    '<span class="cl-type"><span class="cl-han">纸</span><code class="cl-fn">fn()</code></span>',
+)
 
 FACES={
     'IBMPlexSans':('Regular','Medium','SemiBold','Bold'),
@@ -92,7 +97,21 @@ for lang, strings in copy.items():
     data['mapping_count'] = str(counts['mapping_count'])
     data['hero_font_1'] = 'WenKaiPaper-Site-Bold.woff2'
     data['hero_font_2'] = 'WenKaiPaper-Site-Regular.woff2' if lang == 'zh' else 'IBMPlexSans-Regular.woff2'
-    data['craft_layers_svg']=craft_layers_svg
+    data['craft_layers_html'] = (
+        f'<ol class="craft-stack" aria-label="{data["craft_layers_label"]}">'
+        + ''.join(
+            f'<li class="craft-layer craft-layer-{i}">'
+            f'<div class="craft-layer-copy">'
+            f'<span class="craft-layer-kicker">{esc(fmt(item["kicker"]))}</span>'
+            f'<strong class="craft-layer-title">{esc(fmt(item["title"]))}</strong>'
+            f'<span class="craft-layer-detail">{esc(fmt(item["detail"]))}</span>'
+            f'</div>'
+            f'<div class="craft-layer-visual" aria-hidden="true">{craft_layer_visuals[i - 1]}</div>'
+            f'</li>'
+            for i, item in enumerate(strings['craft_layers'], 1)
+        )
+        + '</ol>'
+    )
     data['craft_boundary_svg']=craft_boundary_svg
     stats=json.loads((SITE_ROOT/'docs/install-stats.json').read_text(encoding='utf-8')) if (SITE_ROOT/'docs/install-stats.json').exists() else None
     stars=stats.get('githubStars') if stats else None
@@ -152,9 +171,14 @@ for lang, strings in copy.items():
                 f'{chip}<span>{esc(name)}</span><small>{count(members)}</small>{code}</h3>')
     data['style_index_html'] = ''.join(
         f'<nav class="style-index" data-lens-for="{lens}" aria-label="{data["style_index_label"]}"{"" if lens == "purpose" else " hidden"}>'
+        '<div class="style-index-pills">'
         + ''.join(f'<a href="#fam-{key}">{"" if lens == "purpose" else f"<i style=\"background:{PALETTE[key]}\"></i>"}'
                   f'<span>{esc(purposes[key] if lens == "purpose" else hues[key])}</span><b>{len(members)}</b></a>' for key, members in sections.items())
-        + '</nav>' for lens, sections in lenses.items())
+        + '</div>'
+        f'<button type="button" class="loupe-toggle style-index-loupe" data-loupe-toggle aria-pressed="false" aria-controls="loupe" aria-label="{data["loupe_label"]}">'
+        f'<svg class="loupe-glyph" viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg>'
+        f'<span>{data["loupe_label"]}</span></button>'
+        '</nav>' for lens, sections in lenses.items())
     data['style_empty_html'] = (f'<p class="style-result" role="status" data-text="{data["style_search_result"]}" hidden></p>'
                                 f'<p class="style-empty" hidden>{glyph("icons/file.svg")}<span data-text="{data["style_search_empty"]}"></span></p>')
     cards = {}

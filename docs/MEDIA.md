@@ -23,7 +23,9 @@ The `site` branch keeps all original PNGs. With `PLUGIN_ROOT` pointing at the pl
 
 ## Asset inventory
 
-- **`cover-scene-light-large.png` & `cover-scene-large.png`** (`2880×1800`, light & dark): Hero & Fold I Focus Lens composition combining Claude Code CLI (left), Native Chat with a 6-file public extension turn & translucent paper grain (middle), and expanded Explorer (right).
+- **`cover-scene-light-large.png` & `cover-scene-large.png`** (`2880×1800`, light & dark): Hero & Fold I Focus Lens composition combining Claude Code CLI (left), Native Chat with a 6-file public extension turn & translucent paper grain (middle), and expanded Explorer (right). Originals stay intact for PNG master verification.
+- **`cover-scene-light-hero.webp` & `cover-scene-dark-hero.webp`** (`1440×900`, quality 86, static metadata-free WebP): First-screen Hero CardSwap derivatives of `cover-scene-light-large.png` and `cover-scene-large.png` for fast initial load.
+- **`cover-scene-light-large.webp` & `cover-scene-large.webp`** (`2880×1800`, quality 88, static metadata-free WebP): Full-resolution Fold I Focus Lens derivatives of `cover-scene-light-large.png` and `cover-scene-large.png` (lazy-loaded at low priority so magnification stays razor-sharp).
 - **`cover-chat-light-large.png` & `cover-chat-dark-large.png`** (`2880×1800`, light & dark): Dual Native Chat split composition (left read-only explanation turn + JavaScript code block over open Bamboo Laid paper, right 6-file public turn + expanded Explorer over Ink Bamboo paper).
 - **Fold IV 4-plate showcase (`{chat,diff,agents,files}-{light,dark}.png` at `1600×1000`, `-large.png` at `2880×1800`)**:
   - `chat`: `examples/DateBadge.tsx` TSX editor (left, PR #65093 semantic TSX coloring) + Native Chat with `6 changed files` card (middle) + expanded `date-kit` Explorer (right). Redundant standalone editor scene was retired in favor of this richer unified plate.

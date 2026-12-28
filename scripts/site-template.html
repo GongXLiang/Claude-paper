@@ -58,11 +58,11 @@
   </div>
   <div class="hero-visual">
    <div class="hero-sheets">
-    <button type="button" class="hero-sheet hero-sheet-light" data-hero-sheet="light" aria-label="{{light}} · {{hero_sheet_toggle}}">
-     <img src="assets/cover-scene-light-large.png" width="2880" height="1800" fetchpriority="high" alt="{{hero_alt_light}}">
+    <button type="button" class="hero-sheet hero-sheet-light" data-hero-sheet="light" data-front aria-label="{{light}} · {{hero_sheet_toggle}}">
+     <img src="assets/cover-scene-light-hero.webp" width="1440" height="900" fetchpriority="high" decoding="async" draggable="false" alt="{{hero_alt_light}}">
     </button>
     <button type="button" class="hero-sheet hero-sheet-dark" data-hero-sheet="dark" aria-label="{{dark}} · {{hero_sheet_toggle}}">
-     <img src="assets/cover-scene-large.png" width="2880" height="1800" alt="{{hero_alt_dark}}">
+     <img src="assets/cover-scene-dark-hero.webp" width="1440" height="900" decoding="async" draggable="false" alt="{{hero_alt_dark}}">
     </button>
    </div>
   </div>
@@ -111,7 +111,7 @@
    <div class="lens-frame">
     <div class="lens-canvas">
      <div class="lens-world">
-      <img id="focus-image" src="assets/cover-scene-light-large.png" width="2880" height="1800" fetchpriority="high" alt="{{focus_alt}}">
+      <img id="focus-image" src="assets/cover-scene-light-large.webp" width="2880" height="1800" loading="lazy" decoding="async" fetchpriority="low" alt="{{focus_alt}}">
       <svg class="lens-reticle-svg" viewBox="0 0 1200 750" aria-hidden="true">
        <rect class="lens-box" x="181" y="50" width="407" height="540" rx="10"/>
       </svg>
@@ -176,11 +176,11 @@
     {{style_controls_html}}
     <div class="specimen-tools">
      <div id="icon-size" class="size-seg" role="group" aria-label="{{icon_size}}"><button type="button" data-icon-size="16" aria-pressed="false">16 px</button><button type="button" data-icon-size="20" aria-pressed="true">20 px</button></div>
-     <button type="button" class="loupe-toggle" id="loupe-toggle" aria-pressed="false" aria-controls="loupe"><svg class="loupe-glyph" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg><span>{{loupe_label}}</span></button>
+     <button type="button" class="loupe-toggle" id="loupe-toggle" data-loupe-toggle aria-pressed="false" aria-controls="loupe"><svg class="loupe-glyph" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.25"/><path d="M11.4 11.4 16 16"/></svg><span>{{loupe_label}}</span></button>
      <span class="loupe-hint" data-fine="{{loupe_hint}}" data-coarse="{{loupe_hint_touch}}" aria-hidden="true" hidden></span>
     </div>
    </div>
-   <div class="style-stats" id="icon-style-stats" data-size="20"><div class="style-stats-head"><p>{{style_stats_summary}}</p></div>{{style_index_html}}{{style_empty_html}}{{style_stats_grid_html}}</div>
+   <div class="style-stats" id="icon-style-stats" data-size="20" data-more-text="{{style_show_more}}" data-less-text="{{style_show_less}}"><div class="style-stats-head"><p>{{style_stats_summary}}</p></div>{{style_index_html}}{{style_empty_html}}{{style_stats_grid_html}}</div>
    <div class="loupe" id="loupe" data-state="hidden" data-layout="float" aria-hidden="true" data-files="{{loupe_files}}" data-announce="{{loupe_announce}}" data-announce-single="{{loupe_announce_single}}" data-label-vector="{{loupe_vector}}" data-label-pixels="{{loupe_pixels}}">
     <div class="loupe-lens-wrap">
      <span class="loupe-handle"></span>
@@ -220,7 +220,7 @@
      <div><dt>{{craft_stat_scripts}}</dt><dd>0</dd></div>
     </dl>
    </div>
-   <div class="craft-stage">{{craft_layers_svg}}</div>
+   <div class="craft-stage">{{craft_layers_html}}</div>
   </div>
   <div class="craft-bento">
    <article class="craft-card craft-type-card">

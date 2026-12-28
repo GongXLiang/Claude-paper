@@ -37,7 +37,7 @@
   for (let i=0; i<9; i++) $('#nav-theme-toggle').click();
   await sleep(400);
   check(all('.plate img').length === 2 && root.dataset.theme === 'dark' && crease() === (mobile ? 50 : 44), 'theme burst and rest value');
-  await waitFor(() => $('#focus-image').src.endsWith('cover-scene-large.png'), 'focus image follows theme');
+  await waitFor(() => $('#focus-image').src.endsWith('cover-scene-large.webp'), 'focus image follows theme');
   check(all('[data-focus-stop]').length === 6 && $('#focus-story').dataset.focusMode === 'dark', '6 focus stops and dark macro');
   check(all('.bamboo-sprig').length >= 1 && $('.grain-swatch-dark') !== null && root.scrollWidth <= innerWidth, 'bamboo and grain swatch');
   for (let i=0; i<8; i++) {

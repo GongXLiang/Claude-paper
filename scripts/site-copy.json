@@ -13,7 +13,7 @@
     "nav_menu": "Sections menu",
     "nav_details": "Up Close",
     "icons_nav": "Icons",
-    "nav_craft": "Four Sheets",
+    "nav_craft": "Craft",
     "preview": "Two Lights",
     "install": "Install",
     "other_language": "中文",
@@ -89,6 +89,8 @@
     "style_search_empty": "No icon matches “{q}”; Orca shows such files with the plain file icon.",
     "style_index_label": "Sections",
     "style_section_count": "{n} families",
+    "style_show_more": "Show {n} more families",
+    "style_show_less": "Show fewer",
     "specimen_note": "Shown at actual 16 / 20 px · {extension_count} extensions, {filename_count} file names, 3 base marks",
     "coverage_link": "See every file type covered",
     "loupe_label": "Loupe",
@@ -157,10 +159,33 @@
       "plum": "Plum",
       "indigo": "Indigo"
     },
-    "craft_eyebrow": "FOLD III · FOUR SHEETS",
-    "craft_title_one": "Four sheets, ",
+    "craft_eyebrow": "FOLD III · CRAFT",
+    "craft_title_one": "Layered craft, ",
     "craft_title_two": "one theme.",
-    "craft_body": "Colors, syntax, icons and type, stacked like four sheets of paper: 79 color tokens, {syntax_rule_count} syntax color rules, {mapping_count} icon mappings and four open fonts.",
+    "craft_body": "Colors, syntax, icons and type work together as one pure-data bundle: 79 color tokens, {syntax_rule_count} syntax color rules, {mapping_count} icon mappings and four open fonts.",
+    "craft_layers_label": "Four pure-data layers",
+    "craft_layers": [
+      {
+        "kicker": "01 · SURFACE & PAPER GRAIN",
+        "title": "Four coordinated themes",
+        "detail": "Plain Xuan & Bamboo Laid (#F8F7F4) · Pine Ink & Ink Bamboo (#1B1A18) · 79 tokens"
+      },
+      {
+        "kicker": "02 · SYNTAX & BOTANICAL DIFF",
+        "title": "{syntax_rule_count} fine-grained TextMate scopes",
+        "detail": "Control vs storage · TSX tags vs components · WCAG >= 4.5:1"
+      },
+      {
+        "kicker": "03 · PAPER FOLD ICONS",
+        "title": "{style_family_count} icon families · {icon_count} files",
+        "detail": "Honey-kraft folders · {shape_count} outlines · {mapping_count} mappings"
+      },
+      {
+        "kicker": "04 · BUNDLED OPEN FONTS",
+        "title": "WenKai Paper & Maple Mono CN",
+        "detail": "{cjk_count} CJK glyphs · 2:1 mono alignment · SIL OFL 1.1"
+      }
+    ],
     "craft_stat_tokens": "Orca color tokens",
     "craft_stat_icons": "Icon mappings",
     "craft_stat_fonts": "Bundled OFL fonts",
@@ -324,7 +349,7 @@
     "nav_menu": "章节目录",
     "nav_details": "细部",
     "icons_nav": "图标",
-    "nav_craft": "四层纸",
+    "nav_craft": "工艺",
     "preview": "两种光",
     "install": "安装",
     "other_language": "English",
@@ -400,6 +425,8 @@
     "style_search_empty": "没有与“{q}”对应的图标，Orca 会用通用文件图标显示这类文件。",
     "style_index_label": "分区",
     "style_section_count": "{n} 组",
+    "style_show_more": "展开其余 {n} 组",
+    "style_show_less": "收起其余分组",
     "specimen_note": "按实际 16 / 20 px 显示 · {extension_count} 个扩展名、{filename_count} 个文件名、3 枚基础图标",
     "coverage_link": "查看完整文件覆盖表",
     "loupe_label": "放大镜",
@@ -468,10 +495,33 @@
       "plum": "梅紫",
       "indigo": "靛蓝"
     },
-    "craft_eyebrow": "第三折 · 四层纸",
-    "craft_title_one": "四层纸，",
+    "craft_eyebrow": "第三折 · 工艺",
+    "craft_title_one": "四道工艺，",
     "craft_title_two": "叠成一套主题。",
-    "craft_body": "颜色、语法、图标、字体，像四张纸叠在一起：79 个色彩令牌、{syntax_rule_count} 条语法配色、{mapping_count} 条图标映射、四套开源字体。",
+    "craft_body": "颜色、语法、图标、字体四道工艺彼此配合：79 个色彩令牌、{syntax_rule_count} 条语法配色、{mapping_count} 条图标映射、四套开源字体。",
+    "craft_layers_label": "四道纯数据工艺",
+    "craft_layers": [
+      {
+        "kicker": "01 · 纸面与色彩",
+        "title": "四款协同纸本主题",
+        "detail": "素宣与竹笺 #F8F7F4 · 松烟与墨竹 #1B1A18 · 79 个色彩令牌"
+      },
+      {
+        "kicker": "02 · 语法与差异配色",
+        "title": "{syntax_rule_count} 条细粒度语法规则",
+        "detail": "区分控制流与声明 · TSX 标签与组件着色 · 对比度 >= 4.5:1"
+      },
+      {
+        "kicker": "03 · 纸折文件图标",
+        "title": "{style_family_count} 个样式族 · {icon_count} 枚文件图标",
+        "detail": "统一牛皮纸文件夹 · {shape_count} 种轮廓 · {mapping_count} 条映射"
+      },
+      {
+        "kicker": "04 · 内置开源字体",
+        "title": "WenKai Paper 与 Maple Mono CN",
+        "detail": "{cjk_count} 个汉字 · 中英 2:1 等宽对齐 · SIL OFL 1.1"
+      }
+    ],
     "craft_stat_tokens": "Orca 色彩令牌",
     "craft_stat_icons": "图标映射",
     "craft_stat_fonts": "内置开源字体",
