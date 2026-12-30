@@ -52,7 +52,7 @@ Solid editions lead each mode so a fresh install selects calm solid surfaces fir
 | `Claude Paper · 竹笺 (Light Grain)` | Light | Paper grain (`0.78`) | `#F8F7F4` / `#F1F0EC` / `#F8F7F4` / `#FFFFFF` | `terminal-light.json` |
 | `Claude Paper · 松烟 (Dark)` | Dark | Solid (default) | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
 | `Claude Paper · 墨竹 (Dark Grain)` | Dark | Paper grain (`0.78`) | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
-| `Claude Paper · 玄墨 (Dark OLED)` | Dark | Ultra-deep solid | `#0A0908` / `#0F0E0D` / `#151412` / `#1A1917` | `terminal-dark-oled.json` |
+| `Claude Paper · 玄墨 (Dark OLED)` | Dark | Ultra-deep solid | `#040303` / `#0F0E0D` / `#0F0E0D` / `#151311` | `terminal-dark-oled.json` |
 
 Leave **Editor theme** on **Same as app theme**; any other choice brings its own code colors. Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually.
 

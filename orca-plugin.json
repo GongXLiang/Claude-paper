@@ -1,4 +1,5 @@
 {
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
   "manifestVersion": 2,
   "id": "claude-paper",
   "name": "Claude Paper Theme",
@@ -217,7 +218,7 @@
     },
     {
       "path": "docs/assets/store-dark-oled.webp",
-      "alt": "Dark OLED (玄墨) in Orca: solid ultra-deep warm charcoal (#0A0908 / #0F0E0D / #151412) with seamless CLI, Native Chat, and 180-family file tree.",
+      "alt": "Dark OLED (玄墨) in Orca: seamless ultra-deep warm charcoal (#040303 / #0F0E0D) uniting sidebar, CLI, Native Chat, and 180-family file tree.",
       "caption": "玄墨 · 超深暗色终端、对话与 180 族文件树 / Dark OLED · CLI, Chat & Files"
     },
     {

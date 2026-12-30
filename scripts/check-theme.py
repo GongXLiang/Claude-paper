@@ -57,6 +57,11 @@ def contrast(a,b):
 def lightness(value):
     """CIE L*, from 0 (black) to 100 (white)."""
     y=lum(value);return 116*y**(1/3)-16 if y>.008856 else 903.3*y
+def chat_canvas(tokens,mode):
+    """Orca's --chat-canvas: 5 % --foreground over --background in dark mode, --background in light mode, whole 8-bit channels."""
+    share=.05 if mode=='dark' else 0
+    fg,bg=(parse_color(tokens[k])[0] for k in ('--foreground','--background'))
+    return '#'+''.join(f'{int(f*share+b*(1-share)+.49):02X}' for f,b in zip(fg,bg))
 def check_terminal_theme(rel,expected_mode,app_theme):
     """Validate terminal theme schema, app-surface alignment and ANSI contrast."""
     data=load_theme(rel.removeprefix('themes/'))
@@ -84,6 +89,8 @@ def check_palette(name,theme,mode,base_rules,base_tokens,terminal_path):
     t=theme['tokens'];assert len(t)==79 and t.keys()==base_tokens.keys(),(name,len(t))
     assert t['--sidebar']==t['--worktree-sidebar']==t['--tab-bar']==t['--tab-inactive'],(name,'sidebar/tab-bar frame mismatch')
     chat=t['--editor-surface']
+    assert chat_canvas(t,mode)==chat.upper(),(name,'chat canvas',chat_canvas(t,mode),'is not --editor-surface',chat)
+    if name=='dark-oled': assert chat==t['--sidebar'],(name,'pane and frame must share one ground',chat,t['--sidebar'])
     pairs=[(t['--chat-bold-foreground'],b) for b in (chat,t['--chat-user-message'],t['--chat-code-block'])]
     pairs += [(t['--chat-muted-foreground'],b) for b in (chat,t['--chat-code-block'],t['--chat-inline-code'])]
     pairs += [(t['--chat-inline-code-foreground'],t['--chat-inline-code']),(t['--text-link'],t['--chat-inline-code']),(t['--chat-selection-foreground'],t['--chat-selection'])]
@@ -93,9 +100,9 @@ def check_palette(name,theme,mode,base_rules,base_tokens,terminal_path):
     pairs += [(t['--primary-foreground'],b) for b in (t['--primary'],hover)]
     pairs += [(t['--muted-foreground'],t[b]) for b in ('--background','--card','--popover','--muted')]
     pairs += [(t['--host-badge-foreground'],t['--host-badge'])]
-    # --accent is also the focused row of menus, pickers and the command palette: it must stand off the popover.
+    # --accent is the focused row of select pickers and the command palette (context/dropdown menus use Orca's fixed white overlay): keep it distinct from --popover.
     step=abs(lightness(t['--accent'])-lightness(t['--popover']))
-    assert step>=4,(name,'focused menu row is too close to --popover: L* step',round(step,2))
+    assert step>=4,(name,'focused picker row is too close to --popover: L* step',round(step,2))
     assert t['--chat-inline-code-border']=='transparent' or parse_color(t['--chat-inline-code-border'])
     theme_rules=theme['tokenColors']
     assert len(theme_rules)==len(base_rules)==26,(name,len(theme_rules))
@@ -141,7 +148,7 @@ def check_palette(name,theme,mode,base_rules,base_tokens,terminal_path):
     for fg,bg in git_rows: assert contrast(fg,bg)>=4,(name,'git color on a selected row',fg,bg,contrast(fg,bg))
     low=lambda group:round(min(contrast(*p) for p in group),2)
     print(name,'minimum contrast: all',low(all_pairs),'| syntax',low(syntax),'| on current line',low(on_line),'| in selection',low(on_selection),
-          '| tabs',low(tabs),'| diff',low(diff_pairs),'| git on sidebar',low(git),'| git on selected rows',low(git_rows),'| menu focus L* step',round(step,1))
+          '| tabs',low(tabs),'| diff',low(diff_pairs),'| git on sidebar',low(git),'| git on selected rows',low(git_rows),'| picker focus L* step',round(step,1))
     return [t['--sidebar'],t['--sidebar-accent'],t['--worktree-sidebar-active'],t['--editor-surface'],t['--tab-bar']]
 themes={mode:load_theme(f'{mode}.json') for mode in ('light','dark')}
 rules={mode:theme['tokenColors'] for mode,theme in themes.items()}

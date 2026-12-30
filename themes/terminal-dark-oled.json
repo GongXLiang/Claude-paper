@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "mode": "dark",
   "terminal": {
-    "background": "#151412",
+    "background": "#0F0E0D",
     "foreground": "#DFDCD4",
     "cursor": "#D97757",
-    "selectionBackground": "#392A22",
+    "selectionBackground": "#33251E",
     "selectionForeground": "#DFDCD4",
     "black": "#403F3C",
     "red": "#E28687",

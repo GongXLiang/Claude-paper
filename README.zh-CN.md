@@ -52,7 +52,7 @@ orca plugin install GongXLiang/Claude-paper --json
 | `Claude Paper · 竹笺 (Light Grain)` | 浅色 | 纸纹（建议 `0.78`） | `#F8F7F4` / `#F1F0EC` / `#F8F7F4` / `#FFFFFF` | `terminal-light.json` |
 | `Claude Paper · 松烟 (Dark)` | 深色 | 纯色（默认） | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
 | `Claude Paper · 墨竹 (Dark Grain)` | 深色 | 纸纹（建议 `0.78`） | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
-| `Claude Paper · 玄墨 (Dark OLED)` | 深色 | 超深纯色（无壁纸） | `#0A0908` / `#0F0E0D` / `#151412` / `#1A1917` | `terminal-dark-oled.json` |
+| `Claude Paper · 玄墨 (Dark OLED)` | 深色 | 超深纯色（无壁纸） | `#040303` / `#0F0E0D` / `#0F0E0D` / `#151311` | `terminal-dark-oled.json` |
 
 「编辑器主题」保持「与应用主题相同」，换成其他选项会改用别的代码配色。Orca 不会自动改动你原本的字体，所以字体需要手动选一次。
 
