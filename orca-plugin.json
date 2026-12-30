@@ -3,7 +3,7 @@
   "id": "claude-paper",
   "name": "Claude Paper Theme",
   "version": "0.8.2",
-  "description": "Paper-grain (Bamboo Laid / Ink Bamboo — set Background opacity to 0.78 to reveal grain & bamboo) & solid Orca themes, 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
+  "description": "5 warm Orca themes (solid light/dark, paper-grain at 0.78 Background opacity & ultra-deep Dark OLED), 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"
   },
@@ -12,45 +12,55 @@
     "themes": [
       {
         "id": "claude-paper-light",
-        "title": "Claude Paper · 素宣",
+        "title": "Claude Paper · 素宣 (Light)",
         "path": "themes/light.json"
       },
       {
         "id": "claude-paper-light-paper",
-        "title": "Claude Paper · 竹笺",
+        "title": "Claude Paper · 竹笺 (Light Grain)",
         "path": "themes/light-paper.json"
       },
       {
         "id": "claude-paper-dark",
-        "title": "Claude Paper · 松烟",
+        "title": "Claude Paper · 松烟 (Dark)",
         "path": "themes/dark.json"
       },
       {
         "id": "claude-paper-dark-paper",
-        "title": "Claude Paper · 墨竹",
+        "title": "Claude Paper · 墨竹 (Dark Grain)",
         "path": "themes/dark-paper.json"
+      },
+      {
+        "id": "claude-paper-dark-oled",
+        "title": "Claude Paper · 玄墨 (Dark OLED)",
+        "path": "themes/dark-oled.json"
       }
     ],
     "terminalThemes": [
       {
         "id": "claude-paper-terminal-light",
-        "title": "Claude Paper · 素宣",
+        "title": "Claude Paper · 素宣 (Light)",
         "path": "themes/terminal-light.json"
       },
       {
         "id": "claude-paper-terminal-light-paper",
-        "title": "Claude Paper · 竹笺",
+        "title": "Claude Paper · 竹笺 (Light Grain)",
         "path": "themes/terminal-light.json"
       },
       {
         "id": "claude-paper-terminal-dark",
-        "title": "Claude Paper · 松烟",
+        "title": "Claude Paper · 松烟 (Dark)",
         "path": "themes/terminal-dark.json"
       },
       {
         "id": "claude-paper-terminal-dark-paper",
-        "title": "Claude Paper · 墨竹",
+        "title": "Claude Paper · 墨竹 (Dark Grain)",
         "path": "themes/terminal-dark.json"
+      },
+      {
+        "id": "claude-paper-terminal-dark-oled",
+        "title": "Claude Paper · 玄墨 (Dark OLED)",
+        "path": "themes/terminal-dark-oled.json"
       }
     ],
     "iconThemes": [

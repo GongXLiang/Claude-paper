@@ -4,7 +4,7 @@
 
 # Claude Paper Theme
 
-**Bamboo Laid & Ink Bamboo (Paper-Grain) + Plain Xuan & Pine Ink Themes, 455 Original File Icons & Bundled CJK Fonts for Orca**
+**5 Warm Orca Themes — Solid (`素宣` / `松烟`), Paper-Grain (`竹笺` / `墨竹`), & Ultra-Deep `玄墨` (Dark OLED) — plus 455 Original File Icons & Bundled CJK Fonts**
 
 [![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
 [![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
@@ -20,9 +20,9 @@
 ![Claude Paper Theme in Orca](https://gongxliang.github.io/Claude-paper/assets/cover.png)
 
 > [!IMPORTANT]
-> **Using the paper-grain themes (`竹笺` Bamboo Laid / `墨竹` Ink Bamboo)? Set `Background opacity` to `0.78` (`0.75–0.80`).**
+> **Using the paper-grain themes (`竹笺 (Light Grain)` / `墨竹 (Dark Grain)`)? Set `Background opacity` to `0.78` (`0.75–0.80`).**
 >
-> Orca defaults to **`1.0` (100% opaque)**, which completely hides the `960 × 960` tiled paper grain and pale-gold bamboo strokes so `竹笺` / `墨竹` look indistinguishable from solid `素宣` / `松烟`. Open **Settings → Appearance → Terminal → Advanced** (or search the settings for `opacity`), set **Background opacity** to **`0.78` (`0.75–0.80`)**, and keep **Sidebar appearance** under **Window & sidebar** on **Default**. Because Orca caps Native Chat translucency near `0.80`, **`0.75–0.80`** reveals balanced 1:1 grain across both Terminal and Chat while sidebars, code editors, diffs, cards, and composers stay opaque.
+> Orca defaults to **`1.0` (100% opaque)**, which completely hides the `960 × 960` tiled paper grain and pale-gold bamboo strokes so `竹笺` / `墨竹` look indistinguishable from solid `素宣` / `松烟`. Open **Settings → Appearance → Terminal → Advanced** (or search the settings for `opacity`), set **Background opacity** to **`0.78` (`0.75–0.80`)**, and keep **Sidebar appearance** under **Window & sidebar** on **Default**. Because Orca caps Native Chat translucency near `0.80`, **`0.75–0.80`** reveals balanced 1:1 grain across both Terminal and Chat while sidebars, code editors, diffs, cards, and composers stay opaque. Solid editions — **`素宣 (Light)`**, **`松烟 (Dark)`**, and **`玄墨 (Dark OLED)`** — have no wallpaper and need no opacity adjustment.
 
 ## Installation
 
@@ -34,13 +34,25 @@ orca plugin install GongXLiang/Claude-paper --json
 
 After installing, open **Settings → Appearance** and select:
 
-- **Interface → Light theme:** `Claude Paper · 竹笺` (*Bamboo Laid*, paper grain) or solid `Claude Paper · 素宣` (*Plain Xuan*)
-- **Interface → Dark theme:** `Claude Paper · 墨竹` (*Ink Bamboo*, paper grain) or solid `Claude Paper · 松烟` (*Pine Ink*)
-- **Terminal colors:** if **Use theme colors** appears below a theme, click it to pick the terminal theme with the same name
+- **Interface → Light theme:** `Claude Paper · 素宣 (Light)` (solid, default) or `Claude Paper · 竹笺 (Light Grain)` (paper grain)
+- **Interface → Dark theme:** `Claude Paper · 松烟 (Dark)` (solid, default), `Claude Paper · 墨竹 (Dark Grain)` (paper grain), or `Claude Paper · 玄墨 (Dark OLED)` (ultra-deep warm charcoal, no wallpaper)
+- **Terminal colors:** if **Use theme colors** appears below a theme, click it to pick the 1:1 identically named terminal theme
 - **Interface → Icon theme:** `Claude Paper · 纸折图标`
 - **Interface → Interface font:** `WenKai Paper` (or `IBM Plex Sans`)
 - **Terminal → Font family:** `Maple Mono CN` (or `IBM Plex Mono`); the editor follows the terminal font by default
 - **Terminal → Advanced → Background opacity** (`竹笺` / `墨竹` only): `0.78` (`0.75–0.80`), with **Window & sidebar → Sidebar appearance** on **Default**
+
+### Theme lineup & 1:1 terminal mirror
+
+Solid editions lead each mode so a fresh install selects calm solid surfaces first. All five terminal themes mirror their app theme titles verbatim so Orca's **Use theme colors** matches every edition precisely (existing theme IDs and font families remain unchanged).
+
+| Theme title | Mode | Style | Core surfaces (`bg` / `frame` / `pane` / `card`) | Terminal palette |
+| --- | --- | --- | --- | --- |
+| `Claude Paper · 素宣 (Light)` | Light | Solid (default) | `#F8F7F4` / `#F1F0EC` / `#F8F7F4` / `#FFFFFF` | `terminal-light.json` |
+| `Claude Paper · 竹笺 (Light Grain)` | Light | Paper grain (`0.78`) | `#F8F7F4` / `#F1F0EC` / `#F8F7F4` / `#FFFFFF` | `terminal-light.json` |
+| `Claude Paper · 松烟 (Dark)` | Dark | Solid (default) | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
+| `Claude Paper · 墨竹 (Dark Grain)` | Dark | Paper grain (`0.78`) | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
+| `Claude Paper · 玄墨 (Dark OLED)` | Dark | Ultra-deep solid | `#0A0908` / `#0F0E0D` / `#151412` / `#1A1917` | `terminal-dark-oled.json` |
 
 Leave **Editor theme** on **Same as app theme**; any other choice brings its own code colors. Orca never overwrites your existing font choices automatically, so fonts need to be picked once manually.
 
@@ -90,10 +102,10 @@ The icon pack covers 340 file extensions and 115 exact filenames (`package.json`
 
 | Area | Included |
 | --- | --- |
-| App, Chat, editor & diffs | 79 Orca color tokens, including colors for E′ capsule tabs and rounded split cards in Orca 1.4.310+, plus optional cotton-paper grain |
+| App, Chat, editor & diffs | 5 themes (solid Light/Dark, Paper-Grain Light/Dark, and solid Dark OLED), each with 79 Orca color tokens for E′ capsule tabs and rounded split cards in Orca 1.4.310+ |
 | Code highlighting | 26 editor syntax highlight rules with finer JS, TS, JSX, TSX and JSON scopes |
 | File icons | 455 file icons, neutral fallback, and closed/open honey-kraft folders (507 mappings) |
-| Terminal | Background, foreground, cursor, selection, and 16 ANSI colors |
+| Terminal | 5 identically named terminal themes (`terminal-light`, `terminal-dark`, `terminal-dark-oled`) covering background, foreground, cursor, selection, and 16 ANSI colors |
 | Bundled fonts | `WenKai Paper`, `IBM Plex Sans`, `Maple Mono CN`, and `IBM Plex Mono` |
 | Out of scope | Explicit 24-bit CLI truecolor, window layout, and Orca host behaviors |
 

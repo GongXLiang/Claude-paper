@@ -1,41 +1,57 @@
-# Current direction · Orca 1.4.310+ & Round 3 (2026-12)
+# Current direction · 5-theme lineup & Dark OLED (`玄墨`)
+
+## Unified naming & zero-breakage lineup
+
+All five app themes and five `terminalThemes` share identical titles in the exact same order so Orca's **Use theme colors** matches every edition precisely, while all existing contribution `id`s and bundled font `family` names remain unchanged for existing users. The solid everyday editions lead each mode so fresh installs default to solid surfaces:
+
+1. `Claude Paper · 素宣 (Light)` — solid light (`themes/light.json`, `terminal-light.json`)
+2. `Claude Paper · 竹笺 (Light Grain)` — light paper grain (`themes/light-paper.json`, `terminal-light.json`)
+3. `Claude Paper · 松烟 (Dark)` — solid dark (`themes/dark.json`, `terminal-dark.json`)
+4. `Claude Paper · 墨竹 (Dark Grain)` — dark paper grain (`themes/dark-paper.json`, `terminal-dark.json`)
+5. `Claude Paper · 玄墨 (Dark OLED)` — solid ultra-deep warm charcoal, no wallpaper (`themes/dark-oled.json`, `terminal-dark-oled.json`)
 
 ## E′ capsule tabs and rounded split panes
 
-The outer frame (`--sidebar`, `--worktree-sidebar`, `--tab-bar`, and `--tab-inactive`) uses `#F1F0EC` in Plain Xuan (`素宣`) and `#1B1A18` in Pine Ink (`松烟`) so the left sidebar and tab bar meet cleanly at the top-left corner in Default mode without a color step. The rounded editor and chat panes sit gently lifted at `#F8F7F4` and `#201F1D` (where Pine Ink anchors `--background` at `#161513` so Orca's `+5%` dark `--chat-canvas` mix derives `#201F1D`, matching Plain Xuan's `~2.5 L*` sidebar-to-center cadence), and the active capsule tab (`--tab-active`) rises to `#FFFFFF` and `#292724`. Quiet hairline borders (`#E4E1DB` / `#E7E4DE` in Plain Xuan; `#262522` / `#23221F` in Pine Ink) keep corners calm. Both palettes retain all 79 tokens, including `--tab-active-indicator` for older Orca releases.
+The outer frame (`--sidebar`, `--worktree-sidebar`, `--tab-bar`, and `--tab-inactive`) uses `#F1F0EC` in Plain Xuan (`素宣`), `#1B1A18` in Pine Ink (`松烟`), and `#0F0E0D` in Dark OLED (`玄墨`) so the left sidebar and tab bar meet cleanly at the top-left corner in Default mode without a color step. The rounded editor and chat panes sit gently lifted at `#F8F7F4`, `#201F1D`, and `#151412` (where Pine Ink anchors `--background` at `#161513` and Dark OLED anchors `--background` at `#0A0908` so Orca's `+5%` dark `--chat-canvas` mix derives `#201F1D` and `#151412` respectively with zero seam), and the active capsule tab (`--tab-active`) rises to `#FFFFFF`, `#292724`, and `#1E1D1B`. Quiet hairline borders (`#E4E1DB` / `#E7E4DE` in Plain Xuan; `#262522` / `#23221F` in Pine Ink) keep corners calm.
+
+### Dark OLED (`玄墨`)
+
+`themes/dark-oled.json` is a single-sided, solid dark variant with no `background` image. It pairs a warm near-black surface ladder (`--background #0A0908`, frame `#0F0E0D`, `--editor-surface` / terminal `#151412`, `--card` `#1A1917`, `--tab-active` `#1E1D1B`, `--popover` / `--chat-user-message` `#201E1C`, `--accent` `#292724` with a `4.3` L* menu focus step) with slightly softened ink hues to avoid halation on OLED panels. Dark dividers are intentionally kept ultra-low-contrast (`--split-divider #1D1C1A`, `--worktree-sidebar-section-divider #191816`, `--menu-separator #232220`) to avoid visual fragmentation between panes. Its matching `themes/terminal-dark-oled.json` aligns background (`#151412`), foreground (`#DFDCD4`), cursor (`#D97757`), and selection (`#392A22`) with the editor and chat panes.
+
+All five palettes retain all 79 tokens, including `--tab-active-indicator` for older Orca releases.
 
 ## Editor code
 
 The 26 `tokenColors` rules distinguish control flow from declarations, custom JSX/TSX components from native tags, and escapes from surrounding strings. Property keys also stand out in JSON. The rules reach the editor, diffs and notebooks. Orca colors code blocks in Chat itself; its light-mode colors are made for a white page, so `--chat-code-block` is white there.
 
-| Syntax role | Plain Xuan / Bamboo Laid | Pine Ink / Ink Bamboo |
-| --- | --- | --- |
-| Control flow, imports, native tags and decorators | `#A64728` | `#E08B6C` |
-| Declarations and arrows | `#785288` | `#C6AADC` |
-| Custom JSX/TSX components | `#256B6C` | `#84C4BE` |
-| Numbers, constants and primitive types | `#895B11` | `#DFB86C` |
-| Functions | `#28699E` | `#8DB8D6` |
-| Property keys | `#5E4B3C` | `#D1BEA8` |
-| Booleans and null | `#9B4A62` | `#E49CB2` |
-| Escapes | `#226A58` | `#7EC7A8` |
-| Comments and `markup.strikethrough` | `#696660` | `#9C9890` |
+| Syntax role | Plain Xuan / Bamboo Laid | Pine Ink / Ink Bamboo | Dark OLED (`玄墨`) |
+| --- | --- | --- | --- |
+| Control flow, imports, native tags and decorators | `#A64728` | `#E08B6C` | `#D98668` |
+| Declarations and arrows | `#785288` | `#C6AADC` | `#BEA3D4` |
+| Custom JSX/TSX components | `#256B6C` | `#84C4BE` | `#7EBDB7` |
+| Numbers, constants and primitive types | `#895B11` | `#DFB86C` | `#D8B26B` |
+| Functions | `#28699E` | `#8DB8D6` | `#87B1CE` |
+| Property keys | `#5E4B3C` | `#D1BEA8` | `#C9B6A0` |
+| Booleans and null | `#9B4A62` | `#E49CB2` | `#DC96AC` |
+| Escapes | `#226A58` | `#7EC7A8` | `#79C0A2` |
+| Comments and `markup.strikethrough` | `#696660` | `#9C9890` | `#918D85` |
 
-Every rule sets a `#RRGGBB` foreground and plain `constant` has a rule, because Orca fills any gap with its own default colors. `scripts/check-theme.py` enforces both. It checks each syntax color where Orca shows it: on the editor surface, on the current line (which Orca paints with `--accent`) and inside a selection. `--accent` also marks the focused row in menus, so it must stay at least 4 L* away from `--popover` (now 9.4 in light, 4.3 in dark).
+Every rule sets a `#RRGGBB` foreground and plain `constant` has a rule, because Orca fills any gap with its own default colors. `scripts/check-theme.py` enforces both, along with all three terminal theme files (`terminal-light.json`, `terminal-dark.json`, `terminal-dark-oled.json`) and their ANSI contrast floors. It checks each syntax color where Orca shows it: on the editor surface, on the current line (which Orca paints with `--accent`) and inside a selection. `--accent` also marks the focused row in menus, so it must stay at least 4 L* away from `--popover` (now 9.4 in light, 4.3 in dark, 4.3 in Dark OLED).
 
 Lowest WCAG contrast per group. The solid and paper variants score the same.
 
-| Group | Light | Dark | Floor |
-| --- | ---: | ---: | ---: |
-| Syntax on the editor surface | 5.25 | 5.73 | 4.5 |
-| Syntax on the current line | 4.50 | 4.50 | 4.5 |
-| Underlined links on the current line | 4.42 | 5.15 | 4.4 |
-| Syntax inside a selection | 4.19 | 3.99 | 3.9 |
-| Tab text | 5.67 | 8.05 | 4.5 |
-| Diff text | 4.68 | 5.12 | 4.5 |
-| Other text: chat, buttons, labels, badges, cursor | 4.62 | 4.85 | 4.5 |
-| Git colors on the sidebar | 3.81 | 4.85 | 3 |
-| Git colors on hovered and selected rows, without ignored files | 4.05 | 5.32 | 4 |
-| File icons on every sidebar and tab surface | 3.06 | 3.11 | 3 |
+| Group | Light | Dark | Dark OLED (`玄墨`) | Floor |
+| --- | ---: | ---: | ---: | ---: |
+| Syntax on the editor surface | 5.25 | 5.73 | 5.57 | 4.5 |
+| Syntax on the current line | 4.50 | 4.50 | 4.51 | 4.5 |
+| Underlined links on the current line | 4.42 | 5.15 | 5.66 | 4.4 |
+| Syntax inside a selection | 4.19 | 3.99 | 4.04 | 3.9 |
+| Tab text | 5.67 | 8.05 | 7.95 | 4.5 |
+| Diff text | 4.68 | 5.12 | 5.49 | 4.5 |
+| Other text: chat, buttons, labels, badges, cursor | 4.62 | 4.85 | 4.99 | 4.5 |
+| Git colors on the sidebar | 3.81 | 4.85 | 4.57 | 3 |
+| Git colors on hovered and selected rows, without ignored files | 4.05 | 5.32 | 5.67 | 4 |
+| File icons on every sidebar and tab surface | 3.06 | 3.68 | 4.16 | 3 |
 
 A selection is brief and has to stay visible itself, so its floor is lower. Ignored files are dimmed on purpose.
 

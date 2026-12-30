@@ -4,7 +4,7 @@
 
 # Claude Paper Theme
 
-**面向 Orca 的「竹笺 / 墨竹」纸纹与「素宣 / 松烟」纯色主题、455 枚原创文件图标与四组内置中英文字体**
+**面向 Orca 的 5 套暖调主题（「素宣 / 松烟」纯色、「竹笺 / 墨竹」纸纹、「玄墨」超深 OLED）、455 枚原创文件图标与四组内置中英文字体**
 
 [![Check](https://img.shields.io/github/actions/workflow/status/GongXLiang/Claude-paper/check.yml?branch=main&label=check)](https://github.com/GongXLiang/Claude-paper/actions/workflows/check.yml)
 [![License](https://img.shields.io/github/license/GongXLiang/Claude-paper?label=license)](LICENSE)
@@ -20,9 +20,9 @@
 ![Claude Paper Theme 在 Orca 中的整体效果](https://gongxliang.github.io/Claude-paper/assets/cover.png)
 
 > [!IMPORTANT]
-> **使用纸纹主题（`竹笺` / `墨竹`）必看：请将「背景不透明度」设为 `0.78`（推荐 `0.75–0.80`）。**
+> **使用纸纹主题（`竹笺 (Light Grain)` / `墨竹 (Dark Grain)`）必看：请将「背景不透明度」设为 `0.78`（推荐 `0.75–0.80`）。**
 >
-> Orca 默认的**背景不透明度为 `1.0`（完全不透明）**，会彻底遮住底层 `960 × 960` 无缝纸纹与淡金竹叶，导致 `竹笺` / `墨竹` 看上去与纯色 `素宣` / `松烟` 几乎没有区别。请在 **设置 → 外观 → 终端 → 高级** 中将**背景不透明度**（Background opacity）调至 **`0.78`（`0.75–0.80`）**，也可以在设置里直接搜索 `opacity`；**窗口和侧边栏**中的**侧边栏外观**保持**默认**（避免浅色侧栏混色发灰）。由于 Orca 将原生对话的不透明度下限限制在 `0.80` 附近，设在 **`0.75–0.80`** 正好能让终端与对话以接近 **1:1** 的均衡质感透出竹帘横纹/棉纤维与淡金竹叶，而侧栏、代码编辑器、差异审阅、卡片和输入框仍保持 100% 不透明。若偏爱素面纯底色，可随时切换为 `素宣` / `松烟`。
+> Orca 默认的**背景不透明度为 `1.0`（完全不透明）**，会彻底遮住底层 `960 × 960` 无缝纸纹与淡金竹叶，导致 `竹笺` / `墨竹` 看上去与纯色 `素宣` / `松烟` 几乎没有区别。请在 **设置 → 外观 → 终端 → 高级** 中将**背景不透明度**（Background opacity）调至 **`0.78`（`0.75–0.80`）**，也可以在设置里直接搜索 `opacity`；**窗口和侧边栏**中的**侧边栏外观**保持**默认**（避免浅色侧栏混色发灰）。由于 Orca 将原生对话的不透明度下限限制在 `0.80` 附近，设在 **`0.75–0.80`** 正好能让终端与对话以接近 **1:1** 的均衡质感透出竹帘横纹/棉纤维与淡金竹叶，而侧栏、代码编辑器、差异审阅、卡片和输入框仍保持 100% 不透明。纯色版 **`素宣 (Light)`**、**`松烟 (Dark)`** 和超深 **`玄墨 (Dark OLED)`** 均无壁纸，无需调整不透明度。
 
 ## 安装与设置
 
@@ -34,13 +34,25 @@ orca plugin install GongXLiang/Claude-paper --json
 
 安装完成后，打开「设置 → 外观」依次选好：
 
-- **界面 → 浅色主题**：纸纹版 `Claude Paper · 竹笺`，或纯色 `Claude Paper · 素宣`
-- **界面 → 深色主题**：纸纹版 `Claude Paper · 墨竹`，或纯色 `Claude Paper · 松烟`
-- **终端配色**：主题下方如果出现「使用主题配色」，点一下即可选中同名的终端主题（纸纹版与纯色版的终端配色相同）
+- **界面 → 浅色主题**：`Claude Paper · 素宣 (Light)`（默认纯色），或 `Claude Paper · 竹笺 (Light Grain)`（纸纹）
+- **界面 → 深色主题**：`Claude Paper · 松烟 (Dark)`（默认纯色）、`Claude Paper · 墨竹 (Dark Grain)`（纸纹），或 `Claude Paper · 玄墨 (Dark OLED)`（超深暖炭纯色，无壁纸）
+- **终端配色**：主题下方如果出现「使用主题配色」，点一下即可选中 **1:1 严格同名**的终端主题
 - **界面 → 图标主题**：`Claude Paper · 纸折图标`
 - **界面 → 界面字体**：`WenKai Paper`（或 `IBM Plex Sans`）
 - **终端 → 字体家族**：`Maple Mono CN`（或 `IBM Plex Mono`），编辑器默认跟随终端字体
 - **终端 → 高级 → 背景不透明度**（仅 `竹笺` / `墨竹`）：`0.78`（`0.75–0.80`），同时「窗口和侧边栏」中的「侧边栏外观」保持「默认」
+
+### 5 套主题命名与 1:1 终端镜像
+
+纯色日常版排在浅色、深色各自首位，新安装默认即选中 `素宣` / `松烟`；全部既有主题 `id` 与字体 `family` 保持不变，老用户升级零破坏。5 套终端主题与对应应用主题逐字同名，确保 Orca 的「使用主题配色」在每一套下都能精确匹配。
+
+| 主题名称 | 明暗 | 风格 | 核心色阶（`背景` / `框架` / `内容` / `卡片`） | 终端配色文件 |
+| --- | --- | --- | --- | --- |
+| `Claude Paper · 素宣 (Light)` | 浅色 | 纯色（默认） | `#F8F7F4` / `#F1F0EC` / `#F8F7F4` / `#FFFFFF` | `terminal-light.json` |
+| `Claude Paper · 竹笺 (Light Grain)` | 浅色 | 纸纹（建议 `0.78`） | `#F8F7F4` / `#F1F0EC` / `#F8F7F4` / `#FFFFFF` | `terminal-light.json` |
+| `Claude Paper · 松烟 (Dark)` | 深色 | 纯色（默认） | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
+| `Claude Paper · 墨竹 (Dark Grain)` | 深色 | 纸纹（建议 `0.78`） | `#161513` / `#1B1A18` / `#201F1D` / `#242320` | `terminal-dark.json` |
+| `Claude Paper · 玄墨 (Dark OLED)` | 深色 | 超深纯色（无壁纸） | `#0A0908` / `#0F0E0D` / `#151412` / `#1A1917` | `terminal-dark-oled.json` |
 
 「编辑器主题」保持「与应用主题相同」，换成其他选项会改用别的代码配色。Orca 不会自动改动你原本的字体，所以字体需要手动选一次。
 
@@ -90,10 +102,10 @@ orca plugin install GongXLiang/Claude-paper --json
 
 | 范围 | 说明 |
 | --- | --- |
-| 应用、对话、编辑器与差异 | 79 项 Orca 配色令牌，适配 Orca 1.4.310+ 的 E′ 胶囊标签与圆角分屏卡片，可选棉纸纹理 |
+| 应用、对话、编辑器与差异 | 5 套主题（浅/深纯色、浅/深纸纹、超深 OLED），各含 79 项 Orca 配色令牌，适配 Orca 1.4.310+ 的 E′ 胶囊标签与圆角分屏卡片 |
 | 代码高亮 | 26 组编辑器语法高亮规则，细分 JS、TS、JSX、TSX 和 JSON 语法 |
 | 文件与文件夹图标 | 455 枚文件图标、中性默认图标与统一开合文件夹，共 507 条映射 |
-| 终端色板 | 背景、前景、光标、选区与 16 色 ANSI 色板 |
+| 终端色板 | 5 套 1:1 同名终端主题（复用 `terminal-light`、`terminal-dark` 及新建 `terminal-dark-oled`），覆盖背景、前景、光标、选区与 16 色 ANSI 色板 |
 | 内置字体 | `WenKai Paper`、`IBM Plex Sans`、`Maple Mono CN`、`IBM Plex Mono` |
 | 不干预部分 | CLI 程序自行输出的 24 位真彩色、窗口布局与宿主功能开关 |
 

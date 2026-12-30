@@ -6,6 +6,13 @@ HEX6=re.compile(r'#[0-9A-Fa-f]{6}')
 FONT_STYLE=re.compile(r'(?:(?:italic|bold|underline|strikethrough)(?: (?:italic|bold|underline|strikethrough))*)?')
 PNG_SIGNATURE=b'\x89PNG\r\n\x1a\n'
 METADATA_CHUNKS={b'tEXt',b'zTXt',b'iTXt',b'eXIf',b'acTL'}
+TERMINAL_KEYS={
+    'background','foreground','cursor','cursorAccent','selectionBackground','selectionForeground',
+    'black','red','green','yellow','blue','magenta','cyan','white',
+    'brightBlack','brightRed','brightGreen','brightYellow','brightBlue','brightMagenta','brightCyan','brightWhite',
+}
+PAIRED_TEXTURE_VARIANTS={'paper'}
+SOLID_DARK_VARIANTS={'oled'}
 def load_theme(name):
     data=(ROOT/'themes'/name).read_bytes();assert len(data)<=16384,(name,len(data))
     return json.loads(data.decode('utf-8'))
@@ -50,7 +57,28 @@ def contrast(a,b):
 def lightness(value):
     """CIE L*, from 0 (black) to 100 (white)."""
     y=lum(value);return 116*y**(1/3)-16 if y>.008856 else 903.3*y
-def check_palette(name,theme,mode,base_rules,base_tokens):
+def check_terminal_theme(rel,expected_mode,app_theme):
+    """Validate terminal theme schema, app-surface alignment and ANSI contrast."""
+    data=load_theme(rel.removeprefix('themes/'))
+    assert set(data)=={'schemaVersion','mode','terminal'},(rel,set(data))
+    assert data['schemaVersion']==1 and data['mode']==expected_mode,(rel,data['schemaVersion'],data['mode'])
+    term=data['terminal']
+    assert isinstance(term,dict) and set(term)==TERMINAL_KEYS,(rel,set(term) if isinstance(term,dict) else type(term))
+    for key,value in term.items():
+        assert isinstance(value,str) and HEX6.fullmatch(value),(rel,key,value)
+    tokens=app_theme['tokens']
+    for tk,ak in (('background','--editor-surface'),('foreground','--foreground'),('cursor','--primary'),
+                  ('selectionBackground','--chat-selection'),('selectionForeground','--chat-selection-foreground')):
+        assert term[tk]==tokens[ak],(rel,tk,term[tk],ak,tokens[ak])
+    assert contrast(term['foreground'],term['background'])>=4.5,(rel,'foreground',term['foreground'],term['background'])
+    assert contrast(term['cursorAccent'],term['cursor'])>=4.5,(rel,'cursorAccent',term['cursorAccent'],term['cursor'])
+    assert contrast(term['selectionForeground'],term['selectionBackground'])>=4.5,(rel,'selection',term['selectionForeground'],term['selectionBackground'])
+    for key in ('red','green','yellow','blue','magenta','cyan','brightBlack'):
+        assert contrast(term[key],term['background'])>=4.5,(rel,key,term[key],term['background'],contrast(term[key],term['background']))
+    for key in ('brightRed','brightGreen','brightYellow','brightBlue','brightMagenta','brightCyan'):
+        assert contrast(term[key],term['background'])>=3.0,(rel,key,term[key],term['background'],contrast(term[key],term['background']))
+    return term
+def check_palette(name,theme,mode,base_rules,base_tokens,terminal_path):
     """Validate structural parity and contrast (WCAG 4.5:1 unless noted) for one theme (base or variant)."""
     assert theme.get('schemaVersion')==1 and theme.get('base')==mode,(name,theme.get('schemaVersion'),theme.get('base'))
     t=theme['tokens'];assert len(t)==79 and t.keys()==base_tokens.keys(),(name,len(t))
@@ -98,7 +126,7 @@ def check_palette(name,theme,mode,base_rules,base_tokens):
     diff_pairs=[(t['--diff-added'],b) for b in (t['--diff-added-background'],t['--diff-added-gutter'],t['--diff-added-emphasis'])]
     diff_pairs += [(t['--diff-removed'],b) for b in (t['--diff-removed-background'],t['--diff-removed-gutter'],t['--diff-removed-emphasis'])]
     diff_pairs += [(t['--foreground'],t['--diff-added-background']),(t['--foreground'],t['--diff-removed-background'])]
-    terminal=json.loads((ROOT/f'themes/terminal-{mode}.json').read_text())['terminal']
+    terminal=check_terminal_theme(terminal_path,mode,theme)
     all_pairs=pairs+syntax+tabs+diff_pairs+[(terminal['cursorAccent'],terminal['cursor'])]
     for fg,bg in all_pairs: assert contrast(fg,bg)>=4.5,(name,fg,bg,contrast(fg,bg))
     # Git file-state colours mark sidebar entries: WCAG 3:1 floor.
@@ -122,27 +150,48 @@ for light_rule,dark_rule in zip(rules['light'],rules['dark']):
     assert light_rule['scope']==dark_rule['scope'],(light_rule['scope'],dark_rule['scope'])
     assert light_rule['settings'].keys()==dark_rule['settings'].keys(),light_rule['scope']
     assert light_rule['settings'].get('fontStyle')==dark_rule['settings'].get('fontStyle'),light_rule['scope']
+manifest=json.loads((ROOT/'orca-plugin.json').read_text(encoding='utf-8'))
+app_entries=manifest['contributes']['themes']
+term_entries=manifest['contributes']['terminalThemes']
+assert len({e['id'] for e in app_entries})==len(app_entries) and len({e['title'] for e in app_entries})==len(app_entries),'Duplicate theme id or title'
+assert len({e['id'] for e in term_entries})==len(term_entries) and len({e['title'] for e in term_entries})==len(term_entries),'Duplicate terminalTheme id or title'
+# Orca's "Use theme colors" picks the terminal palette titled like the selected app theme, within its mode.
+app_titled=[(e['title'],load_theme(e['path'].removeprefix('themes/'))['base']) for e in app_entries]
+term_titled=[(e['title'],load_theme(e['path'].removeprefix('themes/'))['mode']) for e in term_entries]
+assert app_titled==term_titled,(app_titled,term_titled)
+first_light=next(e['path'] for e in app_entries if load_theme(e['path'].removeprefix('themes/'))['base']=='light')
+first_dark=next(e['path'] for e in app_entries if load_theme(e['path'].removeprefix('themes/'))['base']=='dark')
+assert first_light=='themes/light.json' and first_dark=='themes/dark.json',(first_light,first_dark)
+term_by_title={e['title']:e['path'] for e in term_entries}
+term_by_app_path={e['path']:term_by_title[e['title']] for e in app_entries}
+manifest_theme_paths={e['path'] for e in app_entries}
+manifest_term_paths={e['path'] for e in term_entries}
+assert manifest_term_paths=={f'themes/{p.name}' for p in (ROOT/'themes').glob('terminal-*.json')},manifest_term_paths
+assert {'themes/light.json','themes/dark.json'}<=manifest_theme_paths,manifest_theme_paths
 icon_surfaces=[]
 for mode,theme in themes.items():
     assert 'background' not in theme,'Base themes stay solid colour; textures live in *-paper.json'
-    icon_surfaces += check_palette(mode,theme,mode,rules[mode],theme['tokens'])
-manifest=json.loads((ROOT/'orca-plugin.json').read_text(encoding='utf-8'))
-manifest_theme_paths={entry['path'] for entry in manifest['contributes']['themes']}
-assert {'themes/light.json','themes/dark.json'}<=manifest_theme_paths,manifest_theme_paths
-# Orca's "Use theme colors" picks the terminal palette titled like the selected app theme, within its mode.
-titled=lambda kind,key:sorted((e['title'],load_theme(e['path'].removeprefix('themes/'))[key]) for e in manifest['contributes'][kind])
-assert titled('themes','base')==titled('terminalThemes','mode'),(titled('themes','base'),titled('terminalThemes','mode'))
+    icon_surfaces += check_palette(mode,theme,mode,rules[mode],theme['tokens'],term_by_app_path[f'themes/{mode}.json'])
 variant_slugs=sorted({p.stem.split('-',1)[1] for p in (ROOT/'themes').glob('light-*.json')}|{p.stem.split('-',1)[1] for p in (ROOT/'themes').glob('dark-*.json')})
 checked_themes={'themes/light.json','themes/dark.json'}
 for slug in variant_slugs:
     pair=[mode for mode in ('light','dark') if (ROOT/f'themes/{mode}-{slug}.json').exists()]
+    if slug in SOLID_DARK_VARIANTS:
+        assert pair==['dark'],(slug,'solid dark variants must only exist for dark mode')
+        rel=f'themes/dark-{slug}.json'
+        checked_themes.add(rel)
+        variant=load_theme(f'dark-{slug}.json')
+        assert 'background' not in variant,(slug,'solid dark variant must not include background')
+        assert set(variant)==set(themes['dark']),('dark',slug,'unexpected keys',set(variant)-set(themes['dark']))
+        icon_surfaces += check_palette(f'dark-{slug}',variant,'dark',rules['dark'],themes['dark']['tokens'],term_by_app_path[rel])
+        continue
     assert pair==['light','dark'],(slug,'variants must ship as a light/dark pair')
     for mode in pair:
         rel=f'themes/{mode}-{slug}.json'
         checked_themes.add(rel)
         variant=load_theme(f'{mode}-{slug}.json');background=variant.get('background')
         assert set(variant)<=set(themes[mode])|{'background'},(mode,slug,'unexpected keys',set(variant)-set(themes[mode]))
-        icon_surfaces += check_palette(f'{mode}-{slug}',variant,mode,rules[mode],themes[mode]['tokens'])
+        icon_surfaces += check_palette(f'{mode}-{slug}',variant,mode,rules[mode],themes[mode]['tokens'],term_by_app_path[rel])
         assert isinstance(background,dict) and set(background)<={'path','size','opacity','position'},background
         opacity=background.get('opacity')
         assert background.get('size') in ('cover','contain','tile') and type(opacity) in (int,float) and 0<opacity<=1,background
@@ -150,6 +199,7 @@ for slug in variant_slugs:
         width,height,size=check_png(background['path'])
         print(f'{mode}-{slug}:',background['path'],f'{width}x{height},',size,'bytes,',background['size'],'at opacity',opacity)
 assert manifest_theme_paths==checked_themes,(manifest_theme_paths,checked_themes)
+print(f'{len(term_entries)} terminalThemes ({len(manifest_term_paths)} files) schema & ANSI contrast checked')
 icons=json.loads((ROOT/'icons/theme.json').read_text())
 catalogue=json.loads((ROOT/'icons/catalogue.json').read_text())
 maps=[icons[k] for k in ('icons','fileNames','fileExtensions','folderNames','folderNamesExpanded')]
