@@ -11,7 +11,7 @@ manifest = json.loads((root / "orca-plugin.json").read_text(encoding="utf8"))
 assert not manifest.get("source", {}).get("path")
 assert manifest["execution"] == "data" and not manifest.get("main") and not manifest.get("capabilities")
 assert manifest["homepage"].startswith("https://")
-names = "cover store-paper-light store-paper-dark agents-light store-code-diff-dark files-dark icons".split()
+names = "cover store-paper-light store-paper-dark agents-light store-code-diff-dark store-dark-oled icons".split()
 paths = [f"docs/assets/{name}.webp" for name in names]
 items = [manifest["cover"], *manifest["screenshots"]]
 assert [item["path"] for item in items] == paths
