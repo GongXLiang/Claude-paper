@@ -1980,18 +1980,34 @@
 
   const dialog = document.querySelector('#lightbox');
   if (typeof dialog.showModal !== 'function') return;
-  let opener, lightboxSide, lightboxSequence = 0, closingTimer;
+  let opener, lightboxSide, lightboxSolo = null, lightboxSequence = 0, closingTimer;
   const dialogImage = dialog.querySelector('img');
   const zoom = document.querySelector('#zoom-preview');
   const imageArea = dialogImage.parentElement;
   function setDetail(enabled) {
     dialog.classList.toggle('detail', enabled);
     zoom.textContent = enabled ? zoom.dataset.fit : zoom.dataset.detail;
-    imageArea.scrollLeft = enabled ? (rendered.dataset.scene === 'files' ? imageArea.scrollWidth : imageArea.scrollWidth * .15) : 0;
+    const focusLeft = lightboxSolo ? imageArea.scrollWidth * .15 : (rendered.dataset.scene === 'files' ? imageArea.scrollWidth : imageArea.scrollWidth * .15);
+    imageArea.scrollLeft = enabled ? focusLeft : 0;
     imageArea.scrollTop = 0;
   }
   zoom.addEventListener('click', () => setDetail(!dialog.classList.contains('detail')));
   const previous = document.querySelector('#previous-preview'), next = document.querySelector('#next-preview');
+  function showSolo(anchor) {
+    const id = ++lightboxSequence;
+    const full = anchor.href;
+    const thumb = anchor.querySelector('img') || anchor.closest('figure')?.querySelector('img');
+    const caption = anchor.dataset.caption || thumb?.alt || '';
+    dialogImage.src = thumb?.currentSrc || thumb?.src || full;
+    dialogImage.alt = caption;
+    dialog.querySelector('p').textContent = caption;
+    $('#original-preview').href = full;
+    const large = new Image();
+    large.src = full;
+    decode(large).then(() => {
+      if (id === lightboxSequence && dialog.open) dialogImage.src = full;
+    }).catch(() => {});
+  }
   function showLarge() {
     const id = ++lightboxSequence;
     const spec = specFor(rendered);
@@ -2016,18 +2032,26 @@
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     opener = anchor;
-    lightboxSide = anchor.dataset.side || dominantSide();
-    previous.hidden = next.hidden = false;
+    if (anchor.hasAttribute('data-lightbox-solo')) {
+      lightboxSolo = anchor;
+      lightboxSide = null;
+      previous.hidden = next.hidden = true;
+    } else {
+      lightboxSolo = null;
+      lightboxSide = anchor.dataset.side || dominantSide();
+      previous.hidden = next.hidden = false;
+    }
     activeSweep?.finish();
     clearTimeout(closingTimer);
     dialog.classList.remove('is-closing');
     dialog.showModal();
-    showLarge();
+    if (lightboxSolo) showSolo(lightboxSolo);
+    else showLarge();
     setDetail(narrow.matches);
     requestAnimationFrame(() => dialog.classList.add('is-open'));
   });
   async function pageImage(direction) {
-    if (!dialog.open) return;
+    if (!dialog.open || lightboxSolo) return;
     const id = ++lightboxSequence;
     if (!await go(relative(wanted, direction), {instant:true, direction}) || !dialog.open || id !== lightboxSequence) return;
     showLarge();
@@ -2044,7 +2068,7 @@
   dialog.addEventListener('close', () => {
     // The event comes after the fact: by then another picture may already be open.
     if (dialog.open) return;
-    ++lightboxSequence; clearTimeout(closingTimer); dialog.classList.remove('is-closing','is-open'); opener?.focus({preventScroll:true});
+    lightboxSolo = null; ++lightboxSequence; clearTimeout(closingTimer); dialog.classList.remove('is-closing','is-open'); opener?.focus({preventScroll:true});
   });
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return;

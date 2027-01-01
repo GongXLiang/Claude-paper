@@ -277,6 +277,35 @@
    <figcaption class="stage-foot"><p><span class="plate-number" aria-hidden="true">01 / 04</span><span id="scene-caption">{{chat_caption}}</span></p><a class="enlarge" data-enlarge data-lightbox href="assets/chat-light-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a></figcaption>
   </figure>
  </div>
+ <div class="wrap edition-showcase" id="themes" aria-labelledby="editions-title">
+  <div class="edition-head">
+   <div><p class="eyebrow">{{editions_eyebrow}}</p><h3 id="editions-title">{{editions_title}}</h3></div>
+   <p>{{editions_intro}}</p>
+  </div>
+  {{editions_grid_html}}
+  <article class="oled-feature" aria-labelledby="oled-title">
+   <div class="oled-copy">
+    <p class="eyebrow">{{oled_eyebrow}}</p>
+    <h4 id="oled-title">{{oled_title}}</h4>
+    <p class="oled-body">{{oled_body}}</p>
+    <dl class="oled-specs">{{oled_specs_html}}</dl>
+    <div class="oled-swatches" role="group" aria-label="{{oled_palette_label}}">
+     <span title="Background #040303"><i aria-hidden="true" style="background:#040303"></i><code>#040303</code></span>
+     <span title="Unified ground #0F0E0D"><i aria-hidden="true" style="background:#0F0E0D"></i><code>#0F0E0D</code></span>
+     <span title="Card #151311"><i aria-hidden="true" style="background:#151311"></i><code>#151311</code></span>
+     <span title="Active tab #1E1C1A"><i aria-hidden="true" style="background:#1E1C1A"></i><code>#1E1C1A</code></span>
+     <span title="Terracotta #D97757"><i aria-hidden="true" style="background:#D97757"></i><code>#D97757</code></span>
+     <span title="Link blue #6BA5D6"><i aria-hidden="true" style="background:#6BA5D6"></i><code>#6BA5D6</code></span>
+    </div>
+   </div>
+   <figure class="oled-figure">
+    <a class="oled-frame" data-lightbox data-lightbox-solo data-caption="{{oled_caption}}" href="assets/store-dark-oled-large.png">
+     <img src="assets/store-dark-oled.webp" srcset="assets/store-dark-oled.webp 1600w, assets/store-dark-oled-large.png 2880w" sizes="(max-width:960px) calc(100vw - 40px), 680px" width="1600" height="1000" loading="lazy" decoding="async" alt="{{oled_alt}}">
+    </a>
+    <figcaption class="oled-foot"><span>{{oled_caption}}</span><a class="enlarge" data-lightbox data-lightbox-solo data-caption="{{oled_caption}}" href="assets/store-dark-oled-large.png">{{enlarge}} <span aria-hidden="true">↗</span></a></figcaption>
+   </figure>
+  </article>
+ </div>
  <noscript><div class="static-scenes"><p>{{static_gallery}}</p>{{static_links_html}}</div></noscript>
 </section>
 {{bamboo_gate_5}}
@@ -295,9 +324,11 @@
    <p class="install-summary"><span>{{install_summary_1}}</span><span>{{install_summary_2}}</span></p>
    <a class="store-link" href="{{store_url}}">{{store_install}} ↗</a>{{stats_html}}
    <div class="palette" role="group" aria-label="{{palette_label}}">
-    <span><i aria-hidden="true" style="background:#F8F7F4"></i><span class="swatch-label">{{light}}<code>#F8F7F4</code></span></span>
-    <span><i aria-hidden="true" style="background:#1B1A18"></i><span class="swatch-label">{{dark}}<code>#1B1A18</code></span></span>
+    <span><i aria-hidden="true" style="background:#F8F7F4"></i><span class="swatch-label">{{palette_light}}<code>#F8F7F4</code></span></span>
+    <span><i aria-hidden="true" style="background:#1B1A18"></i><span class="swatch-label">{{palette_dark}}<code>#1B1A18</code></span></span>
+    <span><i aria-hidden="true" style="background:#0F0E0D"></i><span class="swatch-label">{{palette_oled}}<code>#0F0E0D</code></span></span>
     <span><i aria-hidden="true" style="background:#AC4B2B"></i><span class="swatch-label">{{clay}}<code>#AC4B2B</code></span></span>
+    <span><i aria-hidden="true" style="background:#266BA6"></i><span class="swatch-label">{{palette_link}}<code>#266BA6</code></span></span>
     <span><i aria-hidden="true" style="background:#C49354"></i><span class="swatch-label">{{honey_kraft}}<code>#C49354</code></span></span>
    </div>
   </div>

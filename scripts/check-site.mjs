@@ -45,6 +45,7 @@ png('docs/assets/cover-scene-large.png',2880,1800,4*1024*1024);
 png('docs/assets/cover-chat-light-large.png',2880,1800,4*1024*1024);
 png('docs/assets/cover-chat-dark-large.png',2880,1800,4*1024*1024);
 png('docs/assets/store-code-diff-dark-large.png',2880,1800,4*1024*1024);
+png('docs/assets/store-dark-oled-large.png',2880,1800,4*1024*1024);
 for(const mode of ['light','dark']){
   png(`docs/assets/site-paper-${mode}.png`,320,320,256*1024);
   png(`docs/assets/grain-macro-${mode}.png`,640,400,512*1024);
@@ -79,6 +80,8 @@ assert.equal([...html.matchAll(/class="style-pill"/g)].length,455,page);
 assert.equal([...html.matchAll(/class="style-sec"/g)].length,25,page);
 assert.equal([...html.matchAll(/class="style-index"/g)].length,2,page);
 assert.equal([...html.matchAll(/data-focus-stop="/g)].length,6,page);
+assert.equal([...html.matchAll(/class="edition-card"/g)].length,5,page);
+assert.ok(html.includes('assets/store-dark-oled.webp')&&html.includes('assets/store-dark-oled-large.png'),page);
 assert.ok(html.includes('class="grain-swatch"')&&html.includes('assets/grain-macro-light.png')&&html.includes('assets/grain-macro-dark.png'),page);
 assert.ok(!html.includes('id="icon-stage"')&&!html.includes('class="specimen"'),page);
 const runtime=new Set(['f','i','label','n','p','pattern','q']);

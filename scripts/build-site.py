@@ -13,8 +13,10 @@ catalogue = json.loads((ROOT / 'icons/catalogue.json').read_text(encoding='utf-8
 icons = json.loads((ROOT / 'icons/theme.json').read_text(encoding='utf-8'))
 light = json.loads((ROOT / 'themes/light.json').read_text(encoding='utf-8'))
 dark = json.loads((ROOT / 'themes/dark.json').read_text(encoding='utf-8'))
+dark_oled = json.loads((ROOT / 'themes/dark-oled.json').read_text(encoding='utf-8'))
 assert copy['en'].keys() == copy['zh'].keys()
-assert len(light['tokenColors']) == len(dark['tokenColors'])
+assert len(light['tokenColors']) == len(dark['tokenColors']) == len(dark_oled['tokenColors'])
+assert len(manifest['contributes']['themes']) == len(manifest['contributes']['terminalThemes']) == 5
 
 PRIORITY_NAMES = ['.gitignore', 'package.json', '.env', 'agents.md', 'readme.md', 'dockerfile', 'license']
 REP_ORDER = 'py ipynb c cpp f90 js ts jsx tsx md docx xlsx pptx pdf svg html dockerfile json toml yaml yml rs go java sh ps1 css vue csv parquet png zip'.split() + PRIORITY_NAMES
@@ -249,7 +251,7 @@ def grove(name):
     return f'<div class="bamboo{" bamboo--gate" if name.startswith("gate") else ""}" aria-hidden="true">{out}</div>'
 craft_boundary_svg=inline_svg('docs/assets/craft-boundary.svg')
 craft_layer_visuals = (
-    '<span class="cl-swatches"><i style="background:#F8F7F4"></i><i style="background:#E6CFA1"></i><i style="background:#AC4B2B"></i><i style="background:#1B1A18"></i></span>',
+    '<span class="cl-swatches"><i style="background:#F8F7F4"></i><i style="background:#E6CFA1"></i><i style="background:#1B1A18"></i><i style="background:#0F0E0D"></i><i style="background:#AC4B2B"></i></span>',
     '<span class="cl-diff"><span class="cl-diff-add">+24</span><span class="cl-diff-del">-12</span></span><span class="cl-bars"><i></i><i></i><i></i></span>',
     '<span class="cl-icons">' + ''.join(f'<span class="cl-icon">{glyph(p)}</span>' for p in ('icons/folder.svg', 'icons/files/extension-ts.svg', 'icons/files/extension-md.svg')) + '</span>',
     '<span class="cl-type"><span class="cl-han">纸</span><code class="cl-fn">fn()</code></span>',
@@ -351,7 +353,26 @@ for lang, strings in copy.items():
         tabs.append(f'<button id="tab-{scene}" role="tab" aria-controls="scene-panel" aria-selected="{str(sel).lower()}" tabindex="{0 if sel else -1}" data-scene="{scene}" data-file="{scene}" data-caption="{esc(caption)}"><span class="plate-no">{i:02d}</span><span class="plate-label">{esc(label)}</span></button>')
         links.append(f'<a href="assets/{scene}-light-large.png">{esc(label)} · {data["light"]}</a><a href="assets/{scene}-dark-large.png">{esc(label)} · {data["dark"]}</a>')
     data['tabs_html'] = '\n'.join(tabs)
+    links.append(f'<a href="assets/store-dark-oled-large.png">{esc(strings["editions"][-1]["name"])}</a>')
     data['static_links_html'] = '\n'.join(links)
+    data['editions_grid_html'] = (
+        '<ol class="edition-grid">'
+        + ''.join(
+            f'<li class="edition-card" data-edition="{esc(item["id"])}">'
+            f'<div class="ed-head"><span class="ed-swatch ed-swatch--{esc(item["id"])}" aria-hidden="true"></span>'
+            f'<span class="ed-tag">{esc(fmt(item["badge"]))}</span></div>'
+            f'<strong class="ed-name">{esc(fmt(item["name"]))}</strong>'
+            f'<p class="ed-note">{esc(fmt(item["note"]))}</p>'
+            f'<div class="ed-meta"><code>{esc(item["hex"])}</code><span>{esc(fmt(item["terminal"]))}</span></div>'
+            f'</li>'
+            for item in strings['editions']
+        )
+        + '</ol>'
+    )
+    data['oled_specs_html'] = ''.join(
+        f'<div><dt>{esc(fmt(label))}</dt><dd>{esc(fmt(value))}</dd></div>'
+        for label, value in strings['oled_specs']
+    )
     chat_caption = fmt(strings['scenes']['chat'][1])
     data['chat_alt'] = esc(chat_caption)
     data['chat_caption'] = esc(chat_caption)

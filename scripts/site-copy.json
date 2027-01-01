@@ -7,7 +7,7 @@
     "other_lang": "zh-CN",
     "example_url": "https://github.com/GongXLiang/Claude-paper/blob/main/examples/README.md",
     "page_title": "Claude Paper — One paper, two lights",
-    "description": "Plain Xuan & Bamboo Laid (#F8F7F4) alongside Pine Ink & Ink Bamboo (#1B1A18): pure-data Orca themes with {icon_count} file icons and four optional OFL fonts.",
+    "description": "Five pure-data Orca themes — Plain Xuan & Bamboo Laid (#F8F7F4), Pine Ink & Ink Bamboo (#1B1A18), and ultra-deep Dark OLED (#0F0E0D) — with 1:1 mirrored terminal themes, {icon_count} file icons, and four optional OFL fonts.",
     "skip": "Skip to content",
     "navigation": "Main navigation",
     "nav_menu": "Sections menu",
@@ -22,10 +22,10 @@
     "theme_toggle_light": "Switch to Bamboo Laid",
     "theme_toggle_dark": "Switch to Ink Bamboo",
     "github_label": "GitHub",
-    "wordmark_sub": "ORCA · PLAIN XUAN · BAMBOO LAID · PINE INK · INK BAMBOO",
+    "wordmark_sub": "ORCA · 5 THEMES · SOLID · PAPER GRAIN · DARK OLED",
     "title_one": "One paper, ",
     "title_two": "two lights.",
-    "lead": "Four coordinated Orca sheets — Plain Xuan, Bamboo Laid, Pine Ink and Ink Bamboo — paired with {icon_count} Paper Fold icons and four optional fonts.",
+    "lead": "Five coordinated Orca themes — solid light & dark, paper grain, and ultra-deep Dark OLED — paired with 1:1 mirrored terminals, {icon_count} Paper Fold icons, and four optional OFL fonts.",
     "hero_badge": "Pure data · MIT",
     "install_product": "Install Theme",
     "hero_sheet_toggle": "Switch between Bamboo Laid and Ink Bamboo previews",
@@ -52,13 +52,13 @@
     "focus_stop_4": "Paper Grain",
     "focus_stop_5": "Explorer",
     "focus_cap_0": "One live Orca workspace in Bamboo Laid at 0.78 opacity. Five details follow, left to right.",
-    "focus_cap_1": "Terminal: 16-color palette drawn from the paper sheet; Maple Mono CN aligns CJK glyphs cleanly at 2:1 width.",
+    "focus_cap_1": "Terminal: five 1:1 mirrored terminal palettes drawn from the app surfaces; Maple Mono CN aligns CJK glyphs cleanly at 2:1 width.",
     "focus_cap_2": "Chat & Fonts: WenKai Paper prose, ink-blue file links and unboxed terracotta inline code.",
     "focus_cap_3": "Changed files: six distinct Paper Fold icons across .ts, .tsx, .py, .json, .yaml and .md with muted +/− deltas.",
     "focus_cap_4": "Paper grain: Orca defaults to 1.0 (opaque); lowering Background opacity to 0.78 (0.75–0.80) aligns Terminal & Chat 1:1 so ribs, sumi fibres and gold bamboo show through.",
     "focus_cap_5": "Explorer: quiet honey-kraft folders keep hierarchy calm while {icon_count} file marks stay crisp at 16 px.",
     "focus_note_1_title": "CLAUDE CODE CLI",
-    "focus_note_1_l1": "16 ANSI colors, light and dark",
+    "focus_note_1_l1": "5 mirrored terminal themes (16 ANSI)",
     "focus_note_1_l2": "Maple Mono CN, 2:1 CJK width",
     "focus_note_2_title": "CHAT · LINKS · FONTS",
     "focus_note_2_l1": "Prose in WenKai Paper",
@@ -165,13 +165,13 @@
     "craft_eyebrow": "FOLD III · CRAFT",
     "craft_title_one": "Layered craft, ",
     "craft_title_two": "one theme.",
-    "craft_body": "Colors, syntax, icons and type work together as one pure-data bundle: 79 color tokens, {syntax_rule_count} syntax color rules, {mapping_count} icon mappings and four open fonts.",
+    "craft_body": "Five themes (with 1:1 mirrored terminal palettes), syntax, icons and type work together as one pure-data bundle: 79 color tokens per theme, {syntax_rule_count} syntax rules, {mapping_count} icon mappings, and four open fonts.",
     "craft_layers_label": "Four pure-data layers",
     "craft_layers": [
       {
         "kicker": "01 · SURFACE & PAPER GRAIN",
-        "title": "Four coordinated themes",
-        "detail": "Plain Xuan & Bamboo Laid (#F8F7F4) · Pine Ink & Ink Bamboo (#1B1A18) · 79 tokens"
+        "title": "Five coordinated themes",
+        "detail": "Light #F8F7F4 · Dark #1B1A18 · OLED #0F0E0D · 79 tokens"
       },
       {
         "kicker": "02 · SYNTAX & BOTANICAL DIFF",
@@ -246,10 +246,75 @@
         "Rendered WenKai Paper Markdown preview alongside the expanded 180-family file tree"
       ]
     },
+    "editions_eyebrow": "FIVE EDITIONS · 1:1 TERMINAL MIRROR",
+    "editions_title": "Five sheets, one unified system.",
+    "editions_intro": "Solid editions lead each mode for calm daily reading; paper-grain variants reveal subtle ribs and bamboo at 0.78 opacity; Dark OLED lowers the ground to solid warm charcoal. Every edition carries an identically named terminal theme.",
+    "editions": [
+      {
+        "id": "light",
+        "name": "素宣 (Light)",
+        "badge": "Solid · Default",
+        "note": "Warm unbleached xuan paper, no wallpaper",
+        "hex": "#F8F7F4",
+        "terminal": "1:1 Terminal"
+      },
+      {
+        "id": "light-paper",
+        "name": "竹笺 (Light Grain)",
+        "badge": "Paper Grain · 0.78",
+        "note": "Laid paper ribs with pale-gold bamboo",
+        "hex": "#F8F7F4",
+        "terminal": "1:1 Terminal"
+      },
+      {
+        "id": "dark",
+        "name": "松烟 (Dark)",
+        "badge": "Solid · Default",
+        "note": "Calm warm pine-ink charcoal, no wallpaper",
+        "hex": "#1B1A18",
+        "terminal": "1:1 Terminal"
+      },
+      {
+        "id": "dark-paper",
+        "name": "墨竹 (Dark Grain)",
+        "badge": "Paper Grain · 0.78",
+        "note": "Sumi cotton fibres with champagne bamboo",
+        "hex": "#1B1A18",
+        "terminal": "1:1 Terminal"
+      },
+      {
+        "id": "dark-oled",
+        "name": "玄墨 (Dark OLED)",
+        "badge": "OLED Solid · v0.8.3",
+        "note": "Ultra-deep warm charcoal One Pool, no wallpaper",
+        "hex": "#0F0E0D",
+        "terminal": "1:1 OLED Terminal"
+      }
+    ],
+    "oled_eyebrow": "NEW IN v0.8.3 · SOLID DARK OLED",
+    "oled_title": "玄墨 — One Pool of warm charcoal.",
+    "oled_body": "A dedicated single-sided solid dark theme with no wallpaper and no opacity tuning. Anchored at #040303 so Orca’s canvas mix aligns sidebar, tab bar, chat, editor and terminal seamlessly on #0F0E0D, paired with low-contrast dark dividers and softened OLED syntax hues.",
+    "oled_specs": [
+      [
+        "Unified ground",
+        "#0F0E0D zero-step One Pool (#040303 base)"
+      ],
+      [
+        "Wallpaper",
+        "None — solid surface, no 0.78 adjustment"
+      ],
+      [
+        "Terminal & contrast",
+        "Dedicated terminal-dark-oled · >= 4.95 UI / 5.83 syntax"
+      ]
+    ],
+    "oled_palette_label": "Dark OLED key colors",
+    "oled_alt": "Claude Paper Dark OLED (玄墨) in Orca: seamless ultra-deep warm charcoal (#0F0E0D) uniting sidebar, Claude Code CLI, Native Chat, and 180-family file tree",
+    "oled_caption": "玄墨 (Dark OLED) — zero-step #0F0E0D workspace uniting CLI, Native Chat, and 180-family Explorer with no wallpaper.",
     "install_eyebrow": "SIGN-OFF · INSTALL",
     "install_title": "A fresh sheet for Orca.",
-    "install_summary_1": "Plain Xuan & Bamboo Laid, Pine Ink & Ink Bamboo",
-    "install_summary_2": "180 icon families, four optional OFL fonts",
+    "install_summary_1": "Five themes: 素宣 · 竹笺 · 松烟 · 墨竹 · 玄墨 (Dark OLED)",
+    "install_summary_2": "1:1 mirrored terminals · 180 icon families · four optional OFL fonts",
     "store_install": "Install from the Orca community store",
     "installs_prefix": "Orca store: ",
     "installs_unit": " installs",
@@ -262,25 +327,25 @@
     "step_two": "02 / SETTINGS → APPEARANCE",
     "step_two_items": [
       [
-        "Light & dark",
-        "Select Claude Paper · 竹笺 (light) and Claude Paper · 墨竹 (dark) — or 素宣 / 松烟 for solid paper"
+        "Light theme",
+        "Select Claude Paper · 素宣 (Light) for solid paper, or Claude Paper · 竹笺 (Light Grain) for paper grain"
       ],
       [
-        "Theme colors",
-        "Click Use theme colors if shown below the theme"
+        "Dark theme",
+        "Select Claude Paper · 松烟 (Dark), Claude Paper · 墨竹 (Dark Grain), or Claude Paper · 玄墨 (Dark OLED) for solid ultra-deep warm charcoal"
       ],
       [
-        "Icons",
-        "Select Claude Paper · 纸折图标"
+        "Terminal",
+        "Click Use theme colors below the theme to match the 1:1 identically named terminal theme"
       ],
       [
-        "Sidebar",
-        "Leave Sidebar appearance on Default"
+        "Icons & sidebar",
+        "Select Claude Paper · 纸折图标 and leave Sidebar appearance on Default"
       ]
     ],
     "step_three": "03 / TERMINAL → ADVANCED",
-    "step_three_lead": "Set Background opacity to 0.78 (recommended range: 0.75–0.80).",
-    "step_three_body": "Orca’s default 1.0 is fully opaque and conceals the paper grain and bamboo leaves.",
+    "step_three_lead": "For paper-grain editions (竹笺 / 墨竹), set Background opacity to 0.78 (0.75–0.80).",
+    "step_three_body": "Orca’s default 1.0 is fully opaque and conceals the paper grain and bamboo leaves. Solid editions — 素宣 (Light), 松烟 (Dark), and 玄墨 (Dark OLED) — have no wallpaper and need no opacity change.",
     "step_four": "04 / CHAT APPEARANCE",
     "step_four_body": "Under Settings → Chat UI, leave Match terminal interface off for the Chat colors shown here, or turn it on to use your terminal font in Chat.",
     "requirements": "Requires Orca 1.4.255 or later. The four fonts are optional; choose them in Appearance. Orca's layout is unchanged.",
@@ -290,6 +355,10 @@
     "codex_link": "Codex setup and theme files",
     "font_body": "Bundles WenKai Paper (a subset of LXGW WenKai GB, {cjk_count} Simplified Chinese characters), IBM Plex Sans, Maple Mono CN (2:1 CJK width, ligatures) and IBM Plex Mono, all under SIL OFL 1.1.",
     "palette_label": "Key theme colors",
+    "palette_light": "Plain Xuan · Bamboo Laid",
+    "palette_dark": "Pine Ink · Ink Bamboo",
+    "palette_oled": "Dark OLED · 玄墨",
+    "palette_link": "Ink Blue",
     "clay": "Terracotta",
     "honey_kraft": "Honey Kraft",
     "seal_char": "纸",
@@ -301,7 +370,7 @@
     "scope_rows": [
       [
         "App, Chat, editor and diffs",
-        "79 color tokens and {syntax_rule_count} syntax color rules"
+        "5 coordinated themes (素宣 Light, 竹笺 Light Grain, 松烟 Dark, 墨竹 Dark Grain, 玄墨 Dark OLED), each with 79 color tokens and {syntax_rule_count} syntax rules"
       ],
       [
         "Files and folders",
@@ -309,7 +378,7 @@
       ],
       [
         "Terminal",
-        "Background, foreground, cursor, selection and 16 ANSI colors"
+        "5 identically named 1:1 terminal themes (light, dark, and dedicated Dark OLED #0F0E0D) covering background, foreground, cursor, selection and 16 ANSI colors"
       ],
       [
         "Codex CLI code & diff syntax",
@@ -346,7 +415,7 @@
     "other_lang": "en",
     "example_url": "https://github.com/GongXLiang/Claude-paper/blob/main/examples/README.zh-CN.md",
     "page_title": "Claude Paper — 一张纸，两种光",
-    "description": "素宣 / 竹笺（#F8F7F4）与松烟 / 墨竹（#1B1A18）纯数据 Orca 主题，附 {icon_count} 枚文件图标与四套开源字体。",
+    "description": "面向 Orca 的五套纯数据暖调主题——素宣与竹笺（#F8F7F4）、松烟与墨竹（#1B1A18）及超深纯色玄墨（#0F0E0D），配备 1:1 同名终端配色、{icon_count} 枚文件图标与四套可选开源字体。",
     "skip": "跳转到内容",
     "navigation": "主导航",
     "nav_menu": "章节目录",
@@ -361,10 +430,10 @@
     "theme_toggle_light": "切换到竹笺（浅色纸纹）",
     "theme_toggle_dark": "切换到墨竹（深色纸纹）",
     "github_label": "GitHub",
-    "wordmark_sub": "ORCA 主题 · 素宣 · 竹笺 · 松烟 · 墨竹",
+    "wordmark_sub": "ORCA 主题 · 素宣 · 竹笺 · 松烟 · 墨竹 · 玄墨",
     "title_one": "一张纸，",
     "title_two": "两种光。",
-    "lead": "素宣、竹笺、松烟、墨竹四款协同主题，搭配 {icon_count} 枚纸折图标与四套可选开源字体。",
+    "lead": "素宣、竹笺、松烟、墨竹与超深纯色玄墨五套协同主题，配备 1:1 同名终端配色、{icon_count} 枚纸折图标与四套可选开源字体。",
     "hero_badge": "纯数据 · MIT",
     "install_product": "安装主题",
     "hero_sheet_toggle": "切换竹笺与墨竹预览",
@@ -391,13 +460,13 @@
     "focus_stop_4": "纸纹",
     "focus_stop_5": "文件树",
     "focus_cap_0": "竹笺 0.78 不透明度下的真实工作区，以下从左至右逐一检视五处细节。",
-    "focus_cap_1": "终端：16 色 ANSI 取自同一纸本色板，Maple Mono CN 保持中英严格 2:1 等宽对齐。",
+    "focus_cap_1": "终端：五套 1:1 严格同名终端色板与界面底色一一对应，Maple Mono CN 保持中英 2:1 等宽对齐。",
     "focus_cap_2": "对话与字体：WenKai Paper 排印正文，墨蓝文件链接与无框陶土行内代码各自克制。",
     "focus_cap_3": "改动卡片：.ts / .tsx / .py / .json / .yaml / .md 六种图标并排，配低饱和增删统计。",
     "focus_cap_4": "纸纹基底：Orca 默认 1.0 不透明会遮住纹理；在「终端 → 高级」中将背景不透明度设为 0.78（0.75–0.80），即可让终端与对话以 1:1 手感透出纸纹与淡金竹叶。",
     "focus_cap_5": "文件树：牛皮纸目录统一视觉底色，{icon_count} 枚文件标在 16 px 小字号下依旧分明。",
     "focus_note_1_title": "CLAUDE CODE CLI",
-    "focus_note_1_l1": "素宣与松烟两套 16 色 ANSI",
+    "focus_note_1_l1": "五套 1:1 同名终端配色（16 色 ANSI）",
     "focus_note_1_l2": "Maple Mono CN：汉字严格占两格",
     "focus_note_2_title": "对话 · 链接 · 字体",
     "focus_note_2_l1": "正文：WenKai Paper",
@@ -504,13 +573,13 @@
     "craft_eyebrow": "第三折 · 工艺",
     "craft_title_one": "四道工艺，",
     "craft_title_two": "合为一套主题。",
-    "craft_body": "色彩、语法、图标与字体四层协同构成完整纯数据包：包含 79 个色彩令牌、{syntax_rule_count} 条语法规则、{mapping_count} 条图标映射与四套开源字体。",
+    "craft_body": "五套主题（配 1:1 同名终端配色）、语法、图标与字体四层协同，构成完整纯数据包：每套含 79 个色彩令牌与 {syntax_rule_count} 条语法规则，搭配 {mapping_count} 条图标映射与四套开源字体。",
     "craft_layers_label": "四道纯数据工艺",
     "craft_layers": [
       {
         "kicker": "01 · 纸面与色彩",
-        "title": "四款协同纸本主题",
-        "detail": "素宣与竹笺 #F8F7F4 · 松烟与墨竹 #1B1A18 · 79 个色彩令牌"
+        "title": "五套协同纸本主题",
+        "detail": "素宣 #F8F7F4 · 松烟 #1B1A18 · 玄墨 #0F0E0D · 79 令牌"
       },
       {
         "kicker": "02 · 语法与差异配色",
@@ -585,10 +654,75 @@
         "WenKai Paper 排版渲染的 Markdown 预览，右侧全展 180 族纸折图标文件树"
       ]
     },
+    "editions_eyebrow": "五套主题阵容 · 1:1 终端镜像",
+    "editions_title": "五套主题，一脉相承。",
+    "editions_intro": "纯色版居于明暗首位，适合专注长读；纸纹版在 0.78 不透明度下透出帘纹、棉纤维与淡金竹叶；玄墨进一步下探至无壁纸超深暖炭。五套主题均配有 1:1 严格同名的终端色板。",
+    "editions": [
+      {
+        "id": "light",
+        "name": "素宣 (Light)",
+        "badge": "纯色 · 默认",
+        "note": "温润素面宣纸底色，无壁纸",
+        "hex": "#F8F7F4",
+        "terminal": "1:1 同名终端"
+      },
+      {
+        "id": "light-paper",
+        "name": "竹笺 (Light Grain)",
+        "badge": "纸纹 · 0.78",
+        "note": "横向帘纹与淡金竹叶，建议 0.78 透明度",
+        "hex": "#F8F7F4",
+        "terminal": "1:1 同名终端"
+      },
+      {
+        "id": "dark",
+        "name": "松烟 (Dark)",
+        "badge": "纯色 · 默认",
+        "note": "温润松烟暖灰底色，无壁纸",
+        "hex": "#1B1A18",
+        "terminal": "1:1 同名终端"
+      },
+      {
+        "id": "dark-paper",
+        "name": "墨竹 (Dark Grain)",
+        "badge": "纸纹 · 0.78",
+        "note": "乌纸棉纤维与香槟金竹影，建议 0.78 透明度",
+        "hex": "#1B1A18",
+        "terminal": "1:1 同名终端"
+      },
+      {
+        "id": "dark-oled",
+        "name": "玄墨 (Dark OLED)",
+        "badge": "超深纯色 · v0.8.3",
+        "note": "零台阶暖炭「一池」底面，无壁纸",
+        "hex": "#0F0E0D",
+        "terminal": "1:1 专属终端"
+      }
+    ],
+    "oled_eyebrow": "v0.8.3 新增 · 超深暖炭纯色",
+    "oled_title": "玄墨 · 暖炭一池，零阶衔接。",
+    "oled_body": "专为暗室与 OLED 屏幕打造的单侧超深纯色主题，无壁纸、无需调整不透明度。以 #040303 为基底，经 Orca 暗色混色公式后将侧栏、标签栏、对话画布、编辑器与终端无缝统一于 #0F0E0D，辅以克制的低对比暗色分割线与微降刺眼度的 OLED 语法配色。",
+    "oled_specs": [
+      [
+        "统一底面",
+        "#0F0E0D 零台阶「一池」（基色 #040303）"
+      ],
+      [
+        "壁纸与透明度",
+        "纯色无壁纸，无需调整 0.78 不透明度"
+      ],
+      [
+        "终端与对比度",
+        "专属玄墨终端色板 · 界面 >= 4.95 / 语法 >= 5.83"
+      ]
+    ],
+    "oled_palette_label": "玄墨主题关键色",
+    "oled_alt": "玄墨 (Dark OLED) 主题下的完整 Orca 工作区：#0F0E0D 超深暖炭零台阶统一侧栏、Claude Code 终端、原生对话与 180 族文件树",
+    "oled_caption": "玄墨 (Dark OLED) — 无壁纸超深暖炭，#0F0E0D 零台阶统一终端、原生对话与 180 族文件树。",
     "install_eyebrow": "落款 · 安装",
     "install_title": "为 Orca 铺开新纸。",
-    "install_summary_1": "素宣 / 竹笺 · 松烟 / 墨竹",
-    "install_summary_2": "180 族纸折图标 · 四套 OFL 开源字体",
+    "install_summary_1": "五套主题：素宣 / 竹笺 · 松烟 / 墨竹 · 玄墨 (Dark OLED)",
+    "install_summary_2": "1:1 同名终端配色 · 180 族纸折图标 · 四套 OFL 开源字体",
     "store_install": "从 Orca 社区商店安装",
     "installs_prefix": "Orca 商店 ",
     "installs_unit": " 次安装",
@@ -601,25 +735,25 @@
     "step_two": "02 / 设置 → 外观",
     "step_two_items": [
       [
-        "浅色与深色",
-        "浅色选用「Claude Paper · 竹笺」，深色选用「Claude Paper · 墨竹」（偏好素面可选用「素宣 / 松烟」）"
+        "浅色主题",
+        "纯色选用「Claude Paper · 素宣 (Light)」，纸纹选用「Claude Paper · 竹笺 (Light Grain)」"
       ],
       [
-        "主题配色",
-        "若主题下方显示「使用主题配色」，点击启用即可"
+        "深色主题",
+        "可选「Claude Paper · 松烟 (Dark)」「Claude Paper · 墨竹 (Dark Grain)」，或无壁纸超深暖炭「Claude Paper · 玄墨 (Dark OLED)」"
       ],
       [
-        "文件图标",
-        "选用「Claude Paper · 纸折图标」"
+        "终端配色",
+        "点击主题下方的「使用主题配色」，即可自动匹配 1:1 严格同名的终端色板"
       ],
       [
-        "侧边栏外观",
-        "保持「默认」"
+        "图标与侧栏",
+        "文件图标选用「Claude Paper · 纸折图标」，侧边栏外观保持「默认」"
       ]
     ],
     "step_three": "03 / 终端 → 高级",
-    "step_three_lead": "将「背景不透明度」设为 0.78（推荐 0.75–0.80）。",
-    "step_three_body": "Orca 默认值 1.0 为完全不透明，会遮蔽纸纹与竹叶纹理。",
+    "step_three_lead": "使用纸纹主题（竹笺 / 墨竹）时，将「背景不透明度」设为 0.78（推荐 0.75–0.80）。",
+    "step_three_body": "Orca 默认值 1.0 为完全不透明，会遮蔽纸纹与竹叶；纯色「素宣」「松烟」与超深纯色「玄墨」均无壁纸，无需调整不透明度。",
     "step_four": "04 / 对话配色",
     "step_four_body": "在「设置 → 聊天界面」中保持「匹配终端外观」关闭，即可呈现本页对话配色；若偏好终端字体，也可开启。",
     "requirements": "需要 Orca 1.4.255 或更高版本。四套字体均为可选，在界面或终端字体设置中选择；Orca 的布局保持原样。",
@@ -629,6 +763,10 @@
     "codex_link": "Codex 配置说明与主题文件",
     "font_body": "随插件提供 WenKai Paper（取自霞鹜文楷 GB 的子集，含 {cjk_count} 个简体汉字）、IBM Plex Sans、Maple Mono CN（中英 2:1 等宽，支持连字）与 IBM Plex Mono，均采用 SIL OFL 1.1。",
     "palette_label": "主题关键色",
+    "palette_light": "素宣 · 竹笺",
+    "palette_dark": "松烟 · 墨竹",
+    "palette_oled": "玄墨 · Dark OLED",
+    "palette_link": "书卷墨蓝",
     "clay": "陶土朱砂",
     "honey_kraft": "牛皮纸金",
     "seal_char": "纸",
@@ -640,7 +778,7 @@
     "scope_rows": [
       [
         "应用、对话、编辑器与差异",
-        "79 个色彩令牌与 {syntax_rule_count} 条语法配色"
+        "5 套协同主题（素宣、竹笺、松烟、墨竹、玄墨），每套含 79 个色彩令牌与 {syntax_rule_count} 条语法配色"
       ],
       [
         "文件与文件夹",
@@ -648,7 +786,7 @@
       ],
       [
         "终端",
-        "背景、前景、光标、选区与 16 色 ANSI"
+        "5 套 1:1 严格同名终端主题（浅色、深色及玄墨专属 #0F0E0D），覆盖背景、前景、光标、选区与 16 色 ANSI"
       ],
       [
         "Codex CLI 代码与差异语法",

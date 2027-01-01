@@ -18,13 +18,13 @@
   <g font-size="11.5" fill="var(--ink, #262522)">
     <rect x="24" y="34" width="160" height="32" rx="7" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)"/>
     <circle cx="39" cy="50" r="3" fill="#D97757"/>
-    <text x="50" y="54">Themes · 79 tokens</text>
+    <text x="50" y="54">5 Themes · 79 tokens</text>
     <rect x="24" y="78" width="160" height="32" rx="7" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)"/>
     <circle cx="39" cy="94" r="3" fill="#A3763A"/>
-    <text x="50" y="98">Icons · 458 SVGs</text>
+    <text x="50" y="98">Icons · 507 mappings</text>
     <rect x="24" y="122" width="160" height="32" rx="7" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)"/>
     <circle cx="39" cy="138" r="3" fill="#6DA9DC"/>
-    <text x="50" y="142">Terminals · 16 ANSI</text>
+    <text x="50" y="142">5 Terminals · 1:1</text>
     <rect x="24" y="166" width="160" height="32" rx="7" fill="var(--paper, #FCFCFA)" stroke="var(--line, #DDDBD4)"/>
     <circle cx="39" cy="182" r="3" fill="#7CA86B"/>
     <text x="50" y="186">Fonts · 4 OFL</text>
