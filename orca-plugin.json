@@ -3,7 +3,7 @@
   "manifestVersion": 2,
   "id": "claude-paper",
   "name": "Claude Paper Theme",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "description": "5 warm Orca themes (solid light/dark, paper-grain at 0.78 Background opacity & ultra-deep Dark OLED), 455 original file icons, and 4 OFL fonts. Preview: https://gongxliang.github.io/Claude-paper/",
   "engines": {
     "orca": ">=1.4.255"

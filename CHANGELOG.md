@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.8.3 — Dark OLED (玄墨) theme, unified 5-theme naming & stricter validation
 
 - **New 5th theme — `Claude Paper · 玄墨 (Dark OLED)`:** Added solid ultra-deep warm charcoal app theme `themes/dark-oled.json` (no `background` wallpaper) and matching terminal palette `themes/terminal-dark-oled.json`. Using a zero-step unified ground ("One Pool" / 一池), `--background #040303` mixes with 5% `#DFDCD4` under Orca's dark `--chat-canvas` formula so the outer frame, `--chat-canvas`, `--editor-surface`, and terminal all land on `#0F0E0D` (with recessed `--chat-code-block #080706`, `--card #151311`, `--popover #191715`, `--tab-active` / `--chat-user-message #1E1C1A`, and `--accent #211F1D`). Dark dividers stay intentionally low-contrast (`--split-divider` / `--border #191715`, `--sidebar-border` / `--worktree-sidebar-section-divider #161412`, `--menu-separator #1E1C1A`) alongside slightly softened OLED syntax hues (`4.95` min UI contrast, `5.83` min syntax, `4.97` min current-line, `4.47` min selection, `4.0` picker focus L* step).
 - **Unified 5-theme naming & 1:1 terminal mirror (zero breaking changes):** Updated display `title`s across all 5 app themes and 5 `terminalThemes` in exact matching order (`素宣 (Light)`, `竹笺 (Light Grain)`, `松烟 (Dark)`, `墨竹 (Dark Grain)`, `玄墨 (Dark OLED)`), keeping solid editions first in each mode. All existing theme `id`s, `claude-paper-icons`, and the 4 bundled font `family` names remain unchanged.
